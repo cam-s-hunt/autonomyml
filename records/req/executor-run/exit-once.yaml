@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/exit-once
+status: proposed
+statement: An executor SHALL NOT send the command of an exit action a second time when the clean-up for a failure begins during the exit actions of a transition.

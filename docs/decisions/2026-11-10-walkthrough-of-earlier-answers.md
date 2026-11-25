@@ -2559,3 +2559,11 @@ From the Codex review (adversarial 9, edge cases 7, verification: `timeout`). Th
 - **Reworded in place (same identifier):** `/req/executor-run/timeout` now ends "... when the timeout's duration has elapsed since that state was entered and the run has not left that state." (it said "and no transition has been taken"). The test is unchanged: it already expects a mode's timeout to count from the mode's entry through a change of child. Gate stage 1: 415 records, no findings.
 - **Effect:** a transition between children inside a mode does not leave the mode, so the mode's timeout keeps counting; a transition out of the mode leaves it and the timeout stops applying.
 - **Gaps:** "left" has the meaning given in `/req/executor-run/transition-extent`; a mode transition to its own child leaves and re-enters the mode (so the timeout restarts), as stated there.
+
+## Review finding: replay of exit actions after a failure in a transition, 2026-11-25
+
+From the Codex review (adversarial 5, edge cases 13). The owner chose **carry on from where it stopped** (alternatives were starting the list again, and leaving it open). `status: proposed`.
+
+- **Written:** `/req/executor-run/exit-once` ("An executor SHALL NOT send the command of an exit action a second time when the clean-up for a failure begins during the exit actions of a transition.") with a test (A completes, B is rejected, C and the enclosing mode's D then run once each; cause B; ending fail; a repeat with an entry-action failure); added to the run class and its conformance class. Gate stage 1: 417 records, no findings.
+- **Not changed:** `action-failure` and `clean-up-failure` (the new rule limits what the clean-up sends; the cause is the failing action, as `cause-action` says).
+- **Gaps:** the rule says "a second time"; what is "the clean-up" when the failure is in an entry action after all exit actions have run (nothing to resend) is covered only by the test's repeat; a failure of the triggering exit action (B here) is not retried and is not recorded as a clean-up failure (it began the clean-up); a time-limited exit action whose late status arrives after the next one has started (review edge case 14) is still open.

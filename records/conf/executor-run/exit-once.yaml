@@ -1,0 +1,13 @@
+kind: abstract_test
+id: /conf/executor-run/exit-once
+status: proposed
+target: /req/executor-run/exit-once
+purpose: Verify that a failure part-way through the exit actions of a transition does not make the executor send an exit action again.
+steps:
+  - Use a capability specification with a state that has three exit actions A, B and C in this order, each sending a distinguishable command, inside a mode that has an exit action D, and a transition that leaves the state.
+  - Start a run, bring it to the state, and arrange that the command of A completes and the command of B is rejected.
+  - Cause the transition to be taken.
+  - Check that the executor sends the command of A once and the command of B once.
+  - Check that the executor then performs C and then D, each once, as the clean-up for the failure.
+  - Check that the cause of the run is the name of B and that the run ends with the ending fail.
+  - Repeat with a failure of the command of an entry action of the state being entered, and check that no exit action that the transition has already performed is sent again.

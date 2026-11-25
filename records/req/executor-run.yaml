@@ -54,6 +54,7 @@ requirements:
   - /req/executor-run/command-failure
   - /req/executor-run/data-error
   - /req/executor-run/clean-up-failure
+  - /req/executor-run/exit-once
   - /req/executor-run/clean-up-record
   - /req/executor-run/result-schema
   - /req/executor-run/record-in-result
