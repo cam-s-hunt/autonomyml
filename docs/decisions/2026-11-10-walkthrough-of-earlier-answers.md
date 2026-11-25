@@ -2526,3 +2526,11 @@ From the Codex review (edge cases 1). The owner chose **a request being checked 
 
 - **Reworded in place (same identifier):** `/req/executor-start/one-run` now reads "An executor SHALL reject a run request while another run request is being checked or another run is in progress." Its test gained an overlapping-start step (a slow first request, a second request during its checks, rejected with REJECTED, never both initial states entered). Gate stage 1: 413 records, no findings.
 - **Gaps:** "is being checked" is not defined (it begins when the request is received and ends when it is rejected or its run starts; the start of a run is the entry of the initial state, which `/term/in-progress` does not state); which of two requests that arrive at the same instant is "first" is the executor's choice; whether a request rejected on its own checks frees the slot at once is implied, not stated; the review's related finding (a cancel between the last start check and the first entry) is still open.
+
+## Review finding: a cancel between the last start check and the first entry, 2026-11-25
+
+From the Codex review (edge cases 2). The owner chose **treat it as a cancel in start: enter no state** (alternatives were entering the initial state and then halting it, and leaving it open). `status: proposed`.
+
+- **Reworded in place (same identifier):** `/req/executor-start/cancel-in-start` now reads "An executor SHALL, when the command of a run request is cancelled before the initial state of the run is entered, enter no state, perform no action and report no status code other than CANCELED." Its test gained a step for a cancel after the last check has passed. Gate stage 1: 413 records, no findings.
+- **Effect:** the start class owns every cancel up to the entry of the initial state; the run class's `halt` applies from then on. No cause and no CommandResult is created for a cancel in start (no run began), as decided on 2026-11-24.
+- **Gaps:** the purpose line of the test was reworded to match; "before the initial state is entered" is the Architect's wording for the boundary; a cancel arriving at the instant the initial state is entered is the executor's choice.
