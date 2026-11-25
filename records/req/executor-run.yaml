@@ -17,6 +17,7 @@ requirements:
   - /req/executor-run/entry-actions
   - /req/executor-run/exit-actions
   - /req/executor-run/transition-order
+  - /req/executor-run/transition-extent
   - /req/executor-run/first-match
   - /req/executor-run/evaluation
   - /req/executor-run/no-wait

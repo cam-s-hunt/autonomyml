@@ -10,6 +10,7 @@ tests:
   - /conf/executor-run/entry-actions
   - /conf/executor-run/exit-actions
   - /conf/executor-run/transition-order
+  - /conf/executor-run/transition-extent
   - /conf/executor-run/first-match
   - /conf/executor-run/evaluation
   - /conf/executor-run/no-wait

@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-run/transition-extent
+status: proposed
+target: /req/executor-run/transition-extent
+purpose: Verify which states an executor leaves and enters when a transition is taken, including a transition whose target is its own source state and one whose target encloses its source state.
+steps:
+  - Use a capability specification with modes nested two deep, a command state with exit actions and entry actions in each, and transitions of the kinds below, each state's entry, exit and command being observable.
+  - Take a transition between two states with the same enclosing mode, and check that the executor leaves the source, does not leave or enter the enclosing mode, and enters the target.
+  - Take a transition whose target is its own source state, and check that the executor leaves the state, performing its exit actions and cancelling its command, and enters it again, performing its entry actions, sending its command and restarting its timeout.
+  - Take a transition from a state nested in a mode to that mode, and check that the executor leaves the state and the mode and enters the mode again, with the initial state of the mode, and does not leave or enter any mode that encloses the target.
+  - Take a transition of a mode, while one of its children is current, to a state outside the mode, and check that the executor leaves the child and the mode.

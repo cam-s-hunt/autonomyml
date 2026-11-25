@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/transition-extent
+status: proposed
+statement: An executor SHALL, when a transition is taken, leave each state that the run is in that is the source state of the transition, is nested in it, or encloses it without enclosing the target, and SHALL enter the target and each mode that encloses the target and does not enclose the source state.
