@@ -8,3 +8,4 @@ steps:
   - Bring a run to a nested state and cancel its command.
   - Read the record of the run.
   - Check that its cause is the name of the innermost state the run was in when the cancel arrived.
+  - Repeat with a cancel during an ordinary transition from a nested state to another nested state, and check that the cause is the name of the innermost state that the transition enters, the state the run is in when the transition is complete.
