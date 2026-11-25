@@ -2551,3 +2551,11 @@ From the Codex review (edge cases 4, second half). The owner chose **leave the s
 - **Effect:** a self-transition leaves and re-enters the state (exit actions, command cancelled; entry actions, command sent again, timeout restarted), as an SCXML external transition. A transition to an enclosing mode leaves the source and the modes between, then enters that mode again, with its initial child (`enter-mode` applies, the mode being the target). A mode's own transition to one of its children also leaves and re-enters the mode.
 - **Not changed:** `transition-order` (it orders what this rule defines), `enter-mode`.
 - **Gaps:** the executor has no way for an author to write "stay without restart" as a transition (the author omits the transition); the rule covers a transition of a mode taken while a child is current (the child is "nested in" the source, so it is left); the "run is in" wording is the Architect's; how a mode's timeout restarts after a self-transition of the mode follows from re-entry; whether a transition into a descendant of the source restarts the source mode is a consequence of the wording, not tested separately.
+
+## Review finding: the mode-timeout rule against its own test, 2026-11-25
+
+From the Codex review (adversarial 9, edge cases 7, verification: `timeout`). The owner approved rewording the rule to say what was decided on 2026-11-13 (alternative: leaving it). `status: proposed`.
+
+- **Reworded in place (same identifier):** `/req/executor-run/timeout` now ends "... when the timeout's duration has elapsed since that state was entered and the run has not left that state." (it said "and no transition has been taken"). The test is unchanged: it already expects a mode's timeout to count from the mode's entry through a change of child. Gate stage 1: 415 records, no findings.
+- **Effect:** a transition between children inside a mode does not leave the mode, so the mode's timeout keeps counting; a transition out of the mode leaves it and the timeout stops applying.
+- **Gaps:** "left" has the meaning given in `/req/executor-run/transition-extent`; a mode transition to its own child leaves and re-enters the mode (so the timeout restarts), as stated there.
