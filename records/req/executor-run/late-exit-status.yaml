@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/late-exit-status
+status: proposed
+statement: An executor SHALL NOT begin a clean-up for a failure, change the ending of the run or change its cause because of a status that the command of an exit action reports after the executor has stopped waiting for that exit action.

@@ -36,6 +36,7 @@ tests:
   - /conf/executor-run/cause-halt
   - /conf/executor-run/halt
   - /conf/executor-run/exit-time-limit
+  - /conf/executor-run/late-exit-status
   - /conf/executor-run/second-halt
   - /conf/executor-run/halt-in-clean-up
   - /conf/executor-run/halt-in-transition
