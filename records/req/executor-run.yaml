@@ -47,6 +47,7 @@ requirements:
   - /req/executor-run/second-halt
   - /req/executor-run/halt-in-clean-up
   - /req/executor-run/halt-in-transition
+  - /req/executor-run/halt-and-failure-in-transition
   - /req/executor-run/halt-before-terminal
   - /req/executor-run/halt-before-invariants
   - /req/executor-run/halt-no-invariants

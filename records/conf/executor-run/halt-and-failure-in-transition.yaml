@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-run/halt-and-failure-in-transition
+status: proposed
+target: /req/executor-run/halt-and-failure-in-transition
+purpose: Verify that a run whose command is cancelled during a transition in which an action then fails ends as halted, without entering a further state.
+steps:
+  - Use a capability specification with a state A that has two exit actions, nested in a mode that has an exit action, a transition from A to a state B that has an entry action, and an exit action of A that the test can make slow.
+  - Start a run, bring it to A, and cause the transition to be taken.
+  - While the first exit action of A is in progress, cancel the run's command, and then make the second exit action of A be rejected.
+  - Check that the executor enters neither B nor sends its entry action, performs the remaining exit actions of the states the run is in, innermost first, without sending an exit action a second time, and ends the run as halted and not with the ending fail.
+  - Check that the cause of the run is the name of A, that the failed clean-up actions include the name of the rejected exit action, and that the status of the run's command is CANCELED.
+  - Repeat with the cancel during the transition and the failure in an entry action of B, and check that the executor then performs the exit actions of the states it has entered and of those it has not left, ends the run as halted, and records the same cause.

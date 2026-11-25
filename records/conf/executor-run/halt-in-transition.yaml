@@ -12,3 +12,4 @@ steps:
   - Check that the run ends as halted and that its cause is the name of the innermost state entered by the transition.
   - Check that the status of the run's command is CANCELED and that the executor reports no other status code.
   - Check that the transition used is not a transition into a terminal state; that case is tested under /conf/executor-run/halt-before-terminal.
+  - Check that no action fails during the transition; the case in which an action fails is tested under /conf/executor-run/halt-and-failure-in-transition.
