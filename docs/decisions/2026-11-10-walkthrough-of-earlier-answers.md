@@ -2510,3 +2510,12 @@ From the Codex review (adversarial 7, terms). The owner chose **stream names mus
 - **Written:** `/req/specification/stream-names` ("A capability specification SHALL NOT use the same local name for two of the data streams and control streams that it declares.") with a test; added to the specification class and its conformance class. Gate stage 1: 411 records, no findings.
 - **Not changed:** `state-names`. A stream name may still equal a state, invariant, action or postcondition name (none of those is a CEL variable).
 - **Gaps:** the JSON encoding already cannot repeat a name within `dataStreams`, but `controlStreams` is an array and can; the rule covers both. The binding is untouched (it maps the same names). The conforming examples comply (no shared names).
+
+## Review finding: a CEL error when a type-checked condition is evaluated, 2026-11-25
+
+From the Codex review (adversarial 11, edge cases 12). The owner chose **treat the error as no observation** (alternatives were failing the run like a data error, which needs a new cause, and leaving it open). `status: proposed`.
+
+- **Written:** `/req/executor-run/evaluation-error` ("An executor SHALL treat a condition whose evaluation results in an error of the Common Expression Language as reading no observation.") with a test (a division by zero in a transition, an invariant and a postcondition); added to the run class and its conformance class. Gate stage 1: 413 records, no findings. The decided rules then apply: a transition condition is not met, an invariant is broken, a postcondition is broken.
+- **Cost accepted:** an author's faulty expression is silent for a transition, which simply never fires; a state timeout is the author's backstop.
+- **Gaps:** the term 'no observation' is not reworded (it defines absence of a usable value, not an error); which CEL errors count (division by zero, overflow, a missing map key, index out of range) is whatever the pinned CEL defines as an error; whether CEL's short-circuit rules can hide an error (`false && x/0`) follows the pinned CEL.
+- **Also done this session:** branch `standard` pushed to `origin/standard` (`d62dd19..a795525`) at the owner's request; the repository is public.
