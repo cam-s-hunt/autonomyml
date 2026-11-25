@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/clean-up-no-events
+status: proposed
+statement: An executor SHALL NOT, from the moment it begins to halt a run or begins the clean-up for a failure until the run ends, take a transition, take the target of a timeout, or begin a further clean-up.

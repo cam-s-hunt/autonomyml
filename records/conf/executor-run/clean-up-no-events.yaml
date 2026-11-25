@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-run/clean-up-no-events
+status: proposed
+target: /req/executor-run/clean-up-no-events
+purpose: Verify that a transition, a timeout or a data error that arises while a run is being halted or cleaned up after a failure does not change what the executor does.
+steps:
+  - Use a capability specification with a mode that has a child state, a slow exit action, a transition to a state Recover whose condition reads a data stream, and a timeout, and a data stream whose result schema has a required field.
+  - Start a run and bring it to the child state, and cause an action failure so that the clean-up begins, with the exit action of the mode in progress.
+  - While the exit action is in progress, report an observation that meets the condition of the transition, let the timeout elapse, and report an observation that omits the required field that a condition reads.
+  - Check that the executor does not enter Recover, does not take the target of the timeout and begins no further clean-up.
+  - Check that the executor completes the exit actions and ends the run with the ending fail and the cause of the original failure.
+  - Repeat with a halt in place of the action failure, and check that the run ends as halted with the cause required for a halt.
