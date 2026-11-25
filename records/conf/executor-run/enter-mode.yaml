@@ -2,8 +2,11 @@ kind: abstract_test
 id: /conf/executor-run/enter-mode
 status: proposed
 target: /req/executor-run/enter-mode
-purpose: Verify that an executor enters the initial state of a mode when it enters the mode.
+purpose: Verify that an executor enters the initial state of a mode when it enters the mode, and does not when the mode only encloses the target of a transition.
 steps:
   - Use a capability specification with a mode that declares an initial state.
   - Cause the executor to enter the mode.
   - Check that the executor then enters the initial state the mode declares.
+  - Use a transition from a state outside the mode whose target is a child state of the mode that is not its initial state, the initial state having a command or an entry action that the test can observe.
+  - Cause the transition to be taken.
+  - Check that the executor enters the mode and then the target state, and that the executor does not enter the initial state of the mode and does not send its command or entry actions.

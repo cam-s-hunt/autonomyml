@@ -2534,3 +2534,11 @@ From the Codex review (edge cases 2). The owner chose **treat it as a cancel in 
 - **Reworded in place (same identifier):** `/req/executor-start/cancel-in-start` now reads "An executor SHALL, when the command of a run request is cancelled before the initial state of the run is entered, enter no state, perform no action and report no status code other than CANCELED." Its test gained a step for a cancel after the last check has passed. Gate stage 1: 413 records, no findings.
 - **Effect:** the start class owns every cancel up to the entry of the initial state; the run class's `halt` applies from then on. No cause and no CommandResult is created for a cancel in start (no run began), as decided on 2026-11-24.
 - **Gaps:** the purpose line of the test was reworded to match; "before the initial state is entered" is the Architect's wording for the boundary; a cancel arriving at the instant the initial state is entered is the executor's choice.
+
+## Review finding: a transition to a child that is not a mode's initial state, 2026-11-25
+
+From the Codex review (adversarial 2, edge cases 4). The owner chose **go straight to the named state** (alternatives were always passing through the initial child, and leaving it open). `status: proposed`.
+
+- **Reworded in place (same identifier):** `/req/executor-run/enter-mode` now reads "An executor SHALL, on entering a mode, enter the initial state of that mode, except where the mode only encloses the target of the transition being taken." Its test gained a step (a target that is a non-initial child, with an observable command on the initial child) and its purpose line was extended. Gate stage 1: 413 records, no findings.
+- **Effect:** a transition to B inside mode M enters M, then B; the initial child A is never entered and sends nothing. The initial child is a default for a mode that is itself the target, for a mode that is an initial child, and for the start of a run.
+- **Gaps:** a self-transition (whether it leaves and re-enters the state, restarting its timer and re-sending its command) is not covered (review edge case 4, second half); a target that is an ancestor of the source is not covered; `transition-order` is not reworded (its "states being entered" now means the modes enclosing the target plus the target).
