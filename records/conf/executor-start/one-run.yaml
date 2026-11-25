@@ -7,3 +7,6 @@ steps:
   - Start a run and check that it is in progress.
   - Send a second, valid run request.
   - Check that the executor rejects the second request.
+  - Send a run request whose checks take long enough to overlap, and while it is being checked send a second, valid run request.
+  - Check that the executor rejects the second request with the status code REJECTED and that the first request goes on to start its run, or is rejected on its own checks.
+  - Check that the executor never enters the initial state of both runs.

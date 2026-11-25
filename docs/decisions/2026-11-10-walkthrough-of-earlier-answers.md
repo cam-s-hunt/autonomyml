@@ -2519,3 +2519,10 @@ From the Codex review (adversarial 11, edge cases 12). The owner chose **treat t
 - **Cost accepted:** an author's faulty expression is silent for a transition, which simply never fires; a state timeout is the author's backstop.
 - **Gaps:** the term 'no observation' is not reworded (it defines absence of a usable value, not an error); which CEL errors count (division by zero, overflow, a missing map key, index out of range) is whatever the pinned CEL defines as an error; whether CEL's short-circuit rules can hide an error (`false && x/0`) follows the pinned CEL.
 - **Also done this session:** branch `standard` pushed to `origin/standard` (`d62dd19..a795525`) at the owner's request; the repository is public.
+
+## Review finding: two overlapping run requests, 2026-11-25
+
+From the Codex review (edge cases 1). The owner chose **a request being checked holds the slot** (alternatives were only a run that has begun holding it, with a Note, and leaving it open). `status: proposed`.
+
+- **Reworded in place (same identifier):** `/req/executor-start/one-run` now reads "An executor SHALL reject a run request while another run request is being checked or another run is in progress." Its test gained an overlapping-start step (a slow first request, a second request during its checks, rejected with REJECTED, never both initial states entered). Gate stage 1: 413 records, no findings.
+- **Gaps:** "is being checked" is not defined (it begins when the request is received and ends when it is rejected or its run starts; the start of a run is the entry of the initial state, which `/term/in-progress` does not state); which of two requests that arrive at the same instant is "first" is the executor's choice; whether a request rejected on its own checks frees the slot at once is implied, not stated; the review's related finding (a cancel between the last start check and the first entry) is still open.
