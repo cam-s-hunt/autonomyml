@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree/exclusive
+status: proposed
+statement: A capability specification SHALL define exactly one of a state machine and a behavior tree.

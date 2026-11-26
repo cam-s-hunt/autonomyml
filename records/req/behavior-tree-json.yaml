@@ -13,5 +13,6 @@ inherit:
   - /req/behavior-tree
 requirements:
   - /req/behavior-tree-json/tree
+  - /req/behavior-tree-json/top-level-form
   - /req/behavior-tree-json/node-type
   - /req/behavior-tree-json/node-children

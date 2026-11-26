@@ -1,0 +1,8 @@
+kind: abstract_test
+id: /conf/behavior-tree/exclusive
+status: proposed
+target: /req/behavior-tree/exclusive
+purpose: Verify that a capability specification defines exactly one of a state machine and a behavior tree.
+steps:
+  - Identify what the capability specification defines.
+  - Check that it defines exactly one of a state machine and a behavior tree, and not both and not neither.

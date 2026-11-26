@@ -5,6 +5,7 @@ status: proposed
 target: /req/behavior-tree
 tests:
   - /conf/behavior-tree/state-tree
+  - /conf/behavior-tree/exclusive
   - /conf/behavior-tree/root
   - /conf/behavior-tree/node-type
   - /conf/behavior-tree/node-children

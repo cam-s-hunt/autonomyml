@@ -12,6 +12,7 @@ inherit:
   - /req/specification
 requirements:
   - /req/behavior-tree/state-tree
+  - /req/behavior-tree/exclusive
   - /req/behavior-tree/root
   - /req/behavior-tree/node-type
   - /req/behavior-tree/node-children
