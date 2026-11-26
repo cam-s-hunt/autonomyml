@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/halt-in-clean-up-cause
+status: proposed
+statement: An executor SHALL, when the command of a run is cancelled while the executor performs the exit actions required by an action failure, a command failure or a data error, record as the cause of the run the name of the innermost state the run was in when that clean-up began.

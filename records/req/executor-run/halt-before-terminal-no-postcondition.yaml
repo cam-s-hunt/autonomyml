@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/halt-before-terminal-no-postcondition
+status: proposed
+statement: An executor SHALL, when the command of a run is cancelled while a transition into a terminal state is in progress, evaluate no postcondition.

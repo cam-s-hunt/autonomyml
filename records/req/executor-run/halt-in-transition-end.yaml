@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/halt-in-transition-end
+status: proposed
+statement: An executor SHALL, when it has completed a transition because the command of a run was cancelled while the transition was in progress, treat the cancel as a halt of the states the run is in after the transition.

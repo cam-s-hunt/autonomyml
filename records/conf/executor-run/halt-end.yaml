@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-run/halt-end
+status: proposed
+target: /req/executor-run/halt-end
+purpose: Verify that an executor ends a run as halted once it has performed the exit actions of a halt.
+steps:
+  - Use a capability specification with nested states that have exit actions.
+  - Start a run, bring it to a nested state and cancel the command of the run.
+  - Check that, once the exit actions are complete, the run ends as halted.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/command-schema-format
+status: proposed
+statement: An executor SHALL obtain the parameters schema and the result schema of each bound control stream from the schema resource of that control stream for the media type application/json.

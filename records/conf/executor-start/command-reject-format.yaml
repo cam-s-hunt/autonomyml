@@ -1,0 +1,8 @@
+kind: abstract_test
+id: /conf/executor-start/command-reject-format
+status: proposed
+target: /req/executor-start/command-reject-format
+purpose: Verify that an executor rejects a run request when a bound control stream does not list the media type application/json.
+steps:
+  - Prepare a capability specification and a binding to a control stream whose formats do not list application/json, for example only application/swe+json.
+  - Send a run request that names them, and check that the executor rejects the request.

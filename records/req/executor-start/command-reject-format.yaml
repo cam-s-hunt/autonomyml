@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/command-reject-format
+status: proposed
+statement: An executor SHALL reject a run request when a bound control stream does not list the media type application/json in its formats.

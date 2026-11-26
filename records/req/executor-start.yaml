@@ -17,8 +17,12 @@ requirements:
   - /req/executor-start/retrieve-specification
   - /req/executor-start/retrieve-binding
   - /req/executor-start/data-format
+  - /req/executor-start/data-schema-format
+  - /req/executor-start/data-reject-format
   - /req/executor-start/result-in-schema
   - /req/executor-start/command-format
+  - /req/executor-start/command-schema-format
+  - /req/executor-start/command-reject-format
   - /req/executor-start/parameters-value
   - /req/executor-start/binding-version
   - /req/executor-start/binding-complete
@@ -44,5 +48,6 @@ requirements:
   - /req/executor-start/one-run
   - /req/executor-start/no-early-entry
   - /req/executor-start/cancel-in-start
+  - /req/executor-start/cancel-in-start-status
   - /req/executor-start/kinds-supported
   - /req/executor-start/unsupported-kind

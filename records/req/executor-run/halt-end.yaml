@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/halt-end
+status: proposed
+statement: An executor SHALL, when it has performed the exit actions of a halt, end the run as halted.

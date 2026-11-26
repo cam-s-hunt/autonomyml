@@ -12,8 +12,12 @@ tests:
   - /conf/executor-start/retrieve-specification
   - /conf/executor-start/retrieve-binding
   - /conf/executor-start/data-format
+  - /conf/executor-start/data-schema-format
+  - /conf/executor-start/data-reject-format
   - /conf/executor-start/result-in-schema
   - /conf/executor-start/command-format
+  - /conf/executor-start/command-schema-format
+  - /conf/executor-start/command-reject-format
   - /conf/executor-start/parameters-value
   - /conf/executor-start/binding-version
   - /conf/executor-start/binding-complete
@@ -39,5 +43,6 @@ tests:
   - /conf/executor-start/one-run
   - /conf/executor-start/no-early-entry
   - /conf/executor-start/cancel-in-start
+  - /conf/executor-start/cancel-in-start-status
   - /conf/executor-start/kinds-supported
   - /conf/executor-start/unsupported-kind

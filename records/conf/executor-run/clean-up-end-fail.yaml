@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-run/clean-up-end-fail
+status: proposed
+target: /req/executor-run/clean-up-end-fail
+purpose: Verify that an executor ends a run with the ending fail once it has performed the exit actions required by an action failure, a command failure or a data error, unless the command of the run is cancelled before they are complete.
+steps:
+  - Use a capability specification with nested states that have exit actions.
+  - Bring a run to a nested state and cause an action failure.
+  - Check that, once the exit actions are complete, the run ends with the ending fail.
+  - Repeat with a command failure and with a data error in place of the action failure, and check the same.
+  - Repeat each, cancelling the command of the run before the exit actions are complete, and check that the run does not end with the ending fail (see the test of /req/executor-run/halt-in-clean-up).

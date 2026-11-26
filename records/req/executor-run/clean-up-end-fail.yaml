@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/clean-up-end-fail
+status: proposed
+statement: An executor SHALL, when it has performed the exit actions required by an action failure, a command failure or a data error, end the run with the ending fail, unless the command of the run is cancelled before those exit actions are complete.

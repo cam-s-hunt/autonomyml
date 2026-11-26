@@ -2628,3 +2628,17 @@ Owner decision: "Fix the concrete test defects; skip the stylistic ones" (contin
 - **`halt-before-invariants`:** added cancels during a slow entry action and as soon as the state is entered.
 - **Not changed:** the "cancel as soon as" trials depend on timing the test can only approximate; the tests say "as nearly as the test can arrange".
 - **Still open from the review:** the atomicity ("split this requirement") findings, which go to the owner separately; the halt tests' extra status-code checks (stylistic, skipped); the standalone behavior-tree form, tree node status values and the scope items.
+
+### Atomicity: split the high-severity requirements (Codex review), 2026-11-25
+
+Owner decisions: "Split only the high-severity ones (Recommended)", then "Yes, write these 13 (Recommended)" to the list of identifiers below. Each new requirement is a clause lifted out of an existing sentence, so no new behaviour is added; each has its own test. The originals keep their identifiers and their other duty. `status: proposed`. Gate stage 1: 449 records (423 + 13 requirements + 13 tests), no findings; every step parses as a string. Stage 2 (Metanorma build and baseline) not re-run after this change.
+
+- **Failure endings:** `action-failure`, `command-failure` and `data-error` now only require the exit actions, innermost first. New `/req/executor-run/clean-up-end-fail`: after those exit actions, end the run with the ending fail unless the run's command is cancelled first.
+- **Halt:** `halt` now only requires the exit actions, innermost first. New `/req/executor-run/halt-end`: end the run as halted afterwards.
+- **`clean-up-failure`:** now only "SHALL NOT treat that failure under `action-failure`". New `/req/executor-run/clean-up-continue` (perform the remaining exit actions) and `/req/executor-run/clean-up-keep-ending` (end with the ending already decided).
+- **`halt-before-terminal`:** now only "end the run as halted instead of entering that terminal state". New `/req/executor-run/halt-before-terminal-no-postcondition` and `/req/executor-run/halt-before-terminal-cause`.
+- **`halt-in-clean-up`:** now only "end the run as halted instead of with the ending fail". New `/req/executor-run/halt-in-clean-up-cause`.
+- **`halt-in-transition`:** now only "complete that transition". New `/req/executor-run/halt-in-transition-end`: then treat the cancel as a halt of the states the run is in after the transition. The test of the original no longer checks the halt, its cause or the CANCELED status; those moved to the new test.
+- **`cancel-in-start`:** now only "enter no state and perform no action". New `/req/executor-start/cancel-in-start-status`: report no status other than CANCELED.
+- **Media types:** `data-format` now only "read observations in application/json"; new `/req/executor-start/data-schema-format` and `/req/executor-start/data-reject-format`. `command-format` now only "send commands in application/json"; new `/req/executor-start/command-schema-format` and `/req/executor-start/command-reject-format`. The old tests are divided the same way; the command-format test now also brings a run to a state that sends a command, so that sending can be observed.
+- **Not done:** the medium and low atomicity findings stay bundled, as decided. The tests of `halt-before-invariants`, `halt-no-invariants` and `clean-up-no-invariants` still check the response and the cause together.

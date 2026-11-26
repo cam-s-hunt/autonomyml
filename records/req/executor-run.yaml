@@ -42,13 +42,18 @@ requirements:
   - /req/executor-run/cause-data-error
   - /req/executor-run/cause-halt
   - /req/executor-run/halt
+  - /req/executor-run/halt-end
   - /req/executor-run/exit-time-limit
   - /req/executor-run/late-exit-status
   - /req/executor-run/second-halt
   - /req/executor-run/halt-in-clean-up
+  - /req/executor-run/halt-in-clean-up-cause
   - /req/executor-run/halt-in-transition
+  - /req/executor-run/halt-in-transition-end
   - /req/executor-run/halt-and-failure-in-transition
   - /req/executor-run/halt-before-terminal
+  - /req/executor-run/halt-before-terminal-no-postcondition
+  - /req/executor-run/halt-before-terminal-cause
   - /req/executor-run/halt-before-invariants
   - /req/executor-run/halt-no-invariants
   - /req/executor-run/clean-up-no-invariants
@@ -56,7 +61,10 @@ requirements:
   - /req/executor-run/action-failure
   - /req/executor-run/command-failure
   - /req/executor-run/data-error
+  - /req/executor-run/clean-up-end-fail
   - /req/executor-run/clean-up-failure
+  - /req/executor-run/clean-up-continue
+  - /req/executor-run/clean-up-keep-ending
   - /req/executor-run/exit-once
   - /req/executor-run/clean-up-record
   - /req/executor-run/result-schema

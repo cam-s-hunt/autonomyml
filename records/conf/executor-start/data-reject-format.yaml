@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-start/data-reject-format
+status: proposed
+target: /req/executor-start/data-reject-format
+purpose: Verify that an executor rejects a run request when a bound data stream does not offer the media type application/json.
+steps:
+  - Prepare a capability specification and a binding to a data stream whose schema resource is offered only in another media type, for example application/swe+json.
+  - Check from the `formats` of the data stream that application/json is not offered.
+  - Send a run request that names them, and check that the executor rejects the request.

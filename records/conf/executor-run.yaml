@@ -35,13 +35,18 @@ tests:
   - /conf/executor-run/cause-data-error
   - /conf/executor-run/cause-halt
   - /conf/executor-run/halt
+  - /conf/executor-run/halt-end
   - /conf/executor-run/exit-time-limit
   - /conf/executor-run/late-exit-status
   - /conf/executor-run/second-halt
   - /conf/executor-run/halt-in-clean-up
+  - /conf/executor-run/halt-in-clean-up-cause
   - /conf/executor-run/halt-in-transition
+  - /conf/executor-run/halt-in-transition-end
   - /conf/executor-run/halt-and-failure-in-transition
   - /conf/executor-run/halt-before-terminal
+  - /conf/executor-run/halt-before-terminal-no-postcondition
+  - /conf/executor-run/halt-before-terminal-cause
   - /conf/executor-run/halt-before-invariants
   - /conf/executor-run/halt-no-invariants
   - /conf/executor-run/clean-up-no-invariants
@@ -49,7 +54,10 @@ tests:
   - /conf/executor-run/action-failure
   - /conf/executor-run/command-failure
   - /conf/executor-run/data-error
+  - /conf/executor-run/clean-up-end-fail
   - /conf/executor-run/clean-up-failure
+  - /conf/executor-run/clean-up-continue
+  - /conf/executor-run/clean-up-keep-ending
   - /conf/executor-run/exit-once
   - /conf/executor-run/clean-up-record
   - /conf/executor-run/result-schema
