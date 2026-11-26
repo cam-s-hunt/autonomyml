@@ -4,8 +4,9 @@ status: proposed
 target: /req/executor-run/cause
 purpose: Verify that a run that ends in a terminal state with no broken postcondition records that state's name as its cause.
 steps:
-  - Use a capability specification with a terminal state.
-  - Cause a run to enter the terminal state with every postcondition holding.
+  - Use a capability specification with a postcondition, a terminal state with the ending succeed and a terminal state with the ending fail.
+  - Cause a run to enter the terminal state with the ending succeed with every postcondition holding.
   - Read the record of the run.
   - Check that its cause is the name of that terminal state.
-  - Repeat with a broken postcondition and check that the cause is not the name of the terminal state.
+  - Repeat with the terminal state with the ending fail, and check the same.
+  - Repeat with the terminal state with the ending succeed and the postcondition broken, and check that the cause is not the name of the terminal state.

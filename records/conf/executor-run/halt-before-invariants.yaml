@@ -11,3 +11,5 @@ steps:
   - Check that the executor does not take the response of the invariant.
   - Check that the run ends as halted and that its cause is the name of the innermost state entered by the transition.
   - Check that the status of the run's command is CANCELED and that the executor reports no other status code.
+  - Repeat with the entry actions of the state being entered slow, and the cancel sent while an entry action is in progress, and check the same.
+  - Repeat with the cancel sent as soon as the state is entered and before its invariants are checked, as nearly as the test can arrange, and check the same.

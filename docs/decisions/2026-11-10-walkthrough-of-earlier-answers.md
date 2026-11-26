@@ -2613,3 +2613,18 @@ The owner chose to **fix the concrete test defects and skip the stylistic ones**
 - **`kinds-supported`:** no longer requires the run class's order of leaving and entering; it checks that the request is not rejected and that a state of each kind is entered (command sent, mode entered, run ended on a terminal state).
 - **`time-origin`:** the origin steps now use the unit with the UCUM code s throughout, so a rejection can only come from the origin (previously a tester could choose `min`, which `time-unit` already rejects).
 - **Not done yet (next batches):** `control-stream-variable`, `invariants-checked` and `no-wait` (no invariant on a command status), `postcondition-check` (success case only), the halt tests that only slow an exit action, the `cause` test that can pick a fail terminal.
+
+### Test fidelity, batch 2 (Codex review), 2026-11-25
+
+Owner decision: "Fix the concrete test defects; skip the stylistic ones" (continued). Test steps only; no requirement changed. `status: proposed`. Gate stage 1: 423 records, no findings; every test step parses as a string.
+
+- **`control-stream-variable`:** the run now sends two commands on the stream with different parameters and different reported statuses; the test checks the condition reads the second (last) command's status and parameters, not the first's, and still ignores a command posted by another party. Before, one command could not tell "last" from "first".
+- **`invariants-checked`:** added a state whose invariant reads the status of the command it sent; the test breaks it by reporting a new command status, with no new observation, and checks it is detected.
+- **`no-wait`:** the fixture now has an invariant with a response, and two added trials: the invariant broken by a new observation while commands are outstanding, and an invariant already broken on entry; the response is taken before the commands complete.
+- **`postcondition-check`:** at least three postconditions on different streams; added a trial with the first broken, checking the others are still each evaluated once. The ending is left to `end-succeed` and `postcondition-fail`.
+- **`cause`:** the success trial uses a succeed terminal state, a fail terminal state is added (same cause check), and the broken-postcondition trial uses a succeed terminal state (postconditions are only evaluated there).
+- **`halt-in-transition`:** added cancels during a slow entry action and as soon as the last exit action completes.
+- **`halt-before-terminal`:** added a cancel as soon as the last exit action completes; "no postcondition is evaluated" is now observed by a broken postcondition having no effect (not the cause, no ending fail), because reading a stream cannot show an evaluation (`read` is only about naming a stream).
+- **`halt-before-invariants`:** added cancels during a slow entry action and as soon as the state is entered.
+- **Not changed:** the "cancel as soon as" trials depend on timing the test can only approximate; the tests say "as nearly as the test can arrange".
+- **Still open from the review:** the atomicity ("split this requirement") findings, which go to the owner separately; the halt tests' extra status-code checks (stylistic, skipped); the standalone behavior-tree form, tree node status values and the scope items.

@@ -11,5 +11,7 @@ steps:
   - Check that the executor then performs the exit actions of the states it is in, innermost first.
   - Check that the run ends as halted and that its cause is the name of the innermost state entered by the transition.
   - Check that the status of the run's command is CANCELED and that the executor reports no other status code.
+  - Repeat with the cancel sent while an entry action of a state being entered is in progress, the entry action being slow, and check the same.
+  - Repeat with the cancel sent as soon as the last exit action of the transition has completed and before any state is entered, as nearly as the test can arrange, and check the same.
   - Check that the transition used is not a transition into a terminal state; that case is tested under /conf/executor-run/halt-before-terminal.
   - Check that no action fails during the transition; the case in which an action fails is tested under /conf/executor-run/halt-and-failure-in-transition.

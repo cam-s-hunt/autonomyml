@@ -4,8 +4,9 @@ status: proposed
 target: /req/executor-run/invariants-checked
 purpose: Verify when an executor checks invariants.
 steps:
-  - Use a capability specification with a mode that has an invariant and a child state, current, that has an invariant.
+  - Use a capability specification with a mode that has an invariant and a child state, current, that has an invariant, and a state, tracked, that sends a command and has an invariant whose condition reads the status of that command.
   - Cause the executor to enter the child state with both conditions holding.
   - Break the invariant of the mode by a new observation on a stream its condition reads, and check that the executor detects it.
   - Repeat for the invariant of the child state.
+  - Cause the executor to enter the state tracked with the invariant holding, and while the command is not complete report a new status of that command that breaks the invariant, with no new observation on any stream. Check that the executor detects it.
   - Use a state entered by a transition whose invariant is already broken and check that the executor detects it on entry.

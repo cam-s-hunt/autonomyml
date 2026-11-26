@@ -4,8 +4,10 @@ status: proposed
 target: /req/executor-run/no-wait
 purpose: Verify that an executor does not wait for the commands of a state before evaluating it.
 steps:
-  - Use a capability specification with a state whose command and entry action do not complete, and with a transition whose condition can become met and a timeout.
+  - Use a capability specification with a state whose command and entry action do not complete, with a transition whose condition can become met, a timeout, and an invariant whose response names another state, the invariant being one the test can break by a new observation.
   - Cause the executor to enter the state.
   - Check that the executor evaluates the transitions and invariants of the state at once, before the commands complete.
   - Cause the transition condition to become met while the commands are still not complete, and check that the executor takes the transition.
   - Repeat with no condition met, and check that the executor takes the timeout while the commands are still not complete.
+  - Repeat with the invariant broken by a new observation while the commands are still not complete, and check that the executor takes the response of the invariant at once.
+  - Repeat with an invariant that is already broken when the state is entered, and check that the executor takes its response before the commands complete.

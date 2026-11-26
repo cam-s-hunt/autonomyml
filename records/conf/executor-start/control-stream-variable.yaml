@@ -4,7 +4,8 @@ status: proposed
 target: /req/executor-start/control-stream-variable
 purpose: Verify that a condition that names the local name of a control stream sees the last command that the run sent on it, with the properties of the Command resource.
 steps:
-  - Prepare a capability specification with a condition that reads the currentStatus of a control stream by its local name, and a binding to a control stream.
-  - Start a run, bring it to a state that sends a command on the control stream, and report the status of the command as EXECUTING and then COMPLETED.
-  - Check that the condition reads the status of that command, that is EXECUTING and then COMPLETED.
+  - Prepare a capability specification with a condition that reads the currentStatus of a control stream by its local name and another property of the Command resource (for example its parameters), and a binding to a control stream.
+  - Prepare a state that sends two commands on that control stream, one after the other, with different parameters.
+  - Start a run, bring it to that state, and report a different status for each of the two commands, so that the status of the first and the status of the second are distinguishable.
+  - Check that the condition reads the status and the parameters of the second command, and not those of the first, and that it reads the status of the second command as it changes.
   - Have another party post a command on the same control stream, and check that the condition does not read it.
