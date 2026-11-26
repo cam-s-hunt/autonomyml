@@ -6,4 +6,4 @@ purpose: Verify that an executor supports states of kind command, mode and termi
 steps:
   - Use a capability specification with states of kind command, mode and terminal.
   - Start a run of it.
-  - Check that the executor runs the states of each of the three kinds as the run class requires.
+  - "Check that the executor does not reject the run request and that it enters a state of each of the three kinds: it sends the command of a state of kind command, it enters a state of kind mode, and it ends the run on entering a state of kind terminal. The order in which it leaves and enters states is tested under the run class."

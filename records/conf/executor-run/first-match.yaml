@@ -11,3 +11,5 @@ steps:
   - Cause the executor to evaluate them.
   - Check that the executor takes the transition of the mode.
   - Use a mode whose transition condition is not met while the child's is met, and check that the executor takes the child's transition.
+  - Use a state with three transitions stated in order, the first whose condition is not met and the second and third whose conditions are met by the same observation, and check that the executor takes the second.
+  - Use a mode nested in another mode, each with a transition, and a current child that has a transition, all three conditions met by the same observation, and check that the executor takes the transition of the outer mode, then repeat with the outer mode's condition not met and check that the executor takes the transition of the inner mode.

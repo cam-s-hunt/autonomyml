@@ -8,3 +8,4 @@ steps:
   - Bring a run to that terminal state with both postconditions broken.
   - Read the record of the run.
   - Check that its cause is the name of the postcondition stated first.
+  - Repeat with three postconditions stated in order, the first holding and the second and third broken, and check that the cause is the name of the second.

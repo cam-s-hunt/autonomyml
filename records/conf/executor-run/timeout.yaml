@@ -10,3 +10,4 @@ steps:
   - Use a mode that has a timeout and a child state, current, that changes to another child of the same mode before the duration has elapsed.
   - Check that the executor takes the mode's timeout target when the duration has elapsed since the mode was entered, not since the change of child.
   - Use a mode and its current child whose timeouts elapse at the same moment, and check that the executor takes the target of the mode's timeout.
+  - Use a mode nested in another mode, each with a timeout, and a current child with a timeout, all three elapsing at the same moment, and check that the executor takes the target of the outer mode's timeout.

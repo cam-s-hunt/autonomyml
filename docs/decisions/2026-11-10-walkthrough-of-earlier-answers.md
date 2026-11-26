@@ -2600,3 +2600,16 @@ From the Codex review (terms: "innermost state is sampled at different instants"
 - **Reworded in place (same identifier):** `/req/executor-run/cause-halt` now reads "An executor SHALL, for a run that is halted while it is in a state or after it has completed a transition, record as the cause of the run the name of the innermost state the run is in when it begins to halt the run." Its test gained a repeat with a cancel during an ordinary transition (cause: the state the transition enters). Gate stage 1: 423 records, no findings.
 - **Moments now stated:** halted in a state: that state; halted after a completed transition: the state reached; during failure clean-up (`halt-in-clean-up`), a transition into a terminal state (`halt-before-terminal`) or a failed transition (`halt-and-failure-in-transition`): each rule's own moment (start of the clean-up, start of the transition); unchanged.
 - **Gaps:** `halt-in-transition` does not state a cause itself (it relies on `cause-halt`); "begins to halt" is not defined (here: when the transition completes, or at the cancel when no transition is in progress); B's entry actions have been sent before the halt, as the owner was told.
+
+## Test fidelity, batch 1 (Codex review), 2026-11-25
+
+The owner chose to **fix the concrete test defects and skip the stylistic ones** (alternatives were one card per finding, and leaving them). Only test steps were changed; no requirement was reworded and no identifier changed. `status: proposed`. Gate stage 1: 423 records, no findings; every test step parses as a string.
+
+- **`invariant-no-observation`, `postcondition-no-observation`:** the cases now match `no-observation` (all seven kinds: stale, never reported, NaN, nil value, optional field omitted or null, over-size array, held out of band); they listed four.
+- **`first-match`:** added a state whose first transition is not met and the next two are (second is taken), and two enclosing modes (outer first, then inner when the outer's condition is not met).
+- **`invariant-order`:** same two additions for invariants.
+- **`timeout`:** added two enclosing modes with a child, all elapsing together (outer first).
+- **`postcondition-order`:** added three postconditions, the first holding.
+- **`kinds-supported`:** no longer requires the run class's order of leaving and entering; it checks that the request is not rejected and that a state of each kind is entered (command sent, mode entered, run ended on a terminal state).
+- **`time-origin`:** the origin steps now use the unit with the UCUM code s throughout, so a rejection can only come from the origin (previously a tester could choose `min`, which `time-unit` already rejects).
+- **Not done yet (next batches):** `control-stream-variable`, `invariants-checked` and `no-wait` (no invariant on a command status), `postcondition-check` (success case only), the halt tests that only slow an exit action, the `cause` test that can pick a fail terminal.
