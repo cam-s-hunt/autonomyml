@@ -2801,3 +2801,14 @@ The review (Medium) noted that the binding rules depend on "its capability speci
 
 - **Changed:** `/conf/binding/data-streams`, `/conf/binding/control-streams`, `/conf/binding-json/data-streams` and `/conf/binding-json/control-streams` each begin with a step to obtain the specification the binding applies to (the JSON tests: the one named in the member `specification`) and check that it conforms to the specification class (the JSON class for the JSON tests); a binding paired with a non-conforming specification is not a valid subject of the test.
 - **Not changed:** the run-class tests, which also consume specification declarations; they already begin from a valid specification.
+
+### Run-stream rules are about the executor (Codex review), 2026-11-28
+
+The review (Medium) noted that five requirements were written about "the control stream on which an executor accepts run requests" while the class subject is the executor, so an executor using a separately provided CS API service could pass or fail depending on which endpoint a tester checked. Owner decision: "Yes, reword exactly as shown (Recommended)". Same identifiers and meaning. Gate stage 1: 567 records, no findings. The tests are unchanged: they already check that same stream.
+
+- **`/req/executor-start/run-stream-async`:** "An executor SHALL accept run requests on a control stream that has the property async set to true."
+- **`/req/executor-start/run-stream-cancel`:** "...on a control stream that accepts a status report with the status code CANCELED for a command of that control stream."
+- **`/req/executor-start/run-stream-format`:** "...on a control stream that lists the media type application/json in its formats."
+- **`/req/executor-run/result-schema` and `/req/executor-tree/result-schema`** (identical wording): "...on a control stream whose result schema is a DataRecord with a field named `cause` of type Text and a field named `failedCleanUp` that is a DataArray whose elements are Text."
+- **Effect:** the stream is part of the executor's conformance claim; whoever provides the service for that stream must meet these properties for the executor to conform.
+- **Permissions in no class:** not raised again; settled earlier as by design (gate rule M003 refuses permissions in a class list).
