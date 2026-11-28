@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/behavior-tree-json/top-level-form
 status: proposed
-statement: A capability specification that defines a behavior tree SHALL state it in the top-level member named `tree`, an object, and SHALL NOT have a top-level member named `states` or `initial`.
+statement: A capability specification that defines a behavior tree SHALL state it in the top-level member named `tree`, an object that is the root node of the behavior tree, and SHALL NOT have a top-level member named `states` or `initial`.

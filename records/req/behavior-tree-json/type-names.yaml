@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree-json/type-names
+status: proposed
+statement: "A node of a type that this standard defines SHALL state that type as `Sequence`, `Fallback`, `Condition` or `Action`, written exactly as shown, with the same letter case."

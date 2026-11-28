@@ -15,6 +15,7 @@ requirements:
   - /req/behavior-tree-json/tree
   - /req/behavior-tree-json/top-level-form
   - /req/behavior-tree-json/node-type
+  - /req/behavior-tree-json/type-names
   - /req/behavior-tree-json/node-children
   - /req/behavior-tree-json/node-name
   - /req/behavior-tree-json/condition-node

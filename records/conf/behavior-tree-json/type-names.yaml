@@ -1,0 +1,8 @@
+kind: abstract_test
+id: /conf/behavior-tree-json/type-names
+status: proposed
+target: /req/behavior-tree-json/type-names
+purpose: Verify that a node of a type that this standard defines states that type with exactly the name and letter case that the standard gives.
+steps:
+  - Identify each node that is meant to have one of the types Sequence, Fallback, Condition or Action, including a node whose type differs from one of them only in letter case.
+  - For each, check that its member `type` is written exactly `Sequence`, `Fallback`, `Condition` or `Action`.

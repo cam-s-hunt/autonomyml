@@ -6,4 +6,4 @@ purpose: Verify that each node states its type in a member named `type`.
 steps:
   - Identify each node of each behavior tree.
   - For each, locate its member named `type`.
-  - Check that its value is a string.
+  - Check that its value is a string and is not empty.

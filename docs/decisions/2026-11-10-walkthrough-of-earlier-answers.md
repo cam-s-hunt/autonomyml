@@ -2772,3 +2772,19 @@ The review noted that a field `path` ("names of nested fields joined by dots") i
 Owner decision: "Rely on SWE Common's name rule; record the evidence, no new requirement (Recommended)". Nothing in the records changes. A conforming SWE Common 3.0 JSON result schema cannot have a dotted field name, so `position.lat` is unambiguous.
 
 - **Not decided (still open):** whether to cite that rule in the wording of `/req/specification-json/field-path`; the normative status of the schema versus the text.
+
+### The `tree` member is the root node (Codex review), 2026-11-28
+
+The review (Low) noted that `/req/behavior-tree-json/tree` required `tree` to be "an object" while its test added "which is the root node"; the standalone rule written on 2026-11-26 had the same gap. Owner decision: "Yes, reword exactly as shown (Recommended)". Gate stage 1: 565 records, no findings.
+
+- **Reworded `/req/behavior-tree-json/tree`** (same identifier): "A state of kind behavior tree SHALL state its behavior tree in a member named `tree`, an object that is the root node of the behavior tree."
+- **Reworded `/req/behavior-tree-json/top-level-form`** (same identifier): "...in the top-level member named `tree`, an object that is the root node of the behavior tree, and SHALL NOT have a top-level member named `states` or `initial`." Tests unchanged; both already said "which is the root node".
+
+### Node type: non-empty and exact (Codex review), 2026-11-28
+
+The review (Low) noted that a node's type was only "a name" (abstract) or "a string" (JSON), so an empty type could be accepted by one tester and refused by another. Owner decisions: "Require a non-empty string, matched exactly (Recommended)", then "Yes, write exactly this" to the wording on the card. `status: proposed`. Gate stage 1: 567 records (565 + 1 requirement + 1 test), no findings; stage 2 not re-run.
+
+- **Reworded `/req/behavior-tree/node-type`** (same identifier): "A node SHALL have a type, which is a non-empty name." Test updated to check non-empty.
+- **Reworded `/req/behavior-tree-json/node-type`** (same identifier): "...a non-empty string." Test updated.
+- **New `/req/behavior-tree-json/type-names`:** "A node of a type that this standard defines SHALL state that type as `Sequence`, `Fallback`, `Condition` or `Action`, written exactly as shown, with the same letter case." Test `/conf/behavior-tree-json/type-names`. Added to both class lists after `node-type`.
+- **Not decided (still open):** a character set or naming scheme for non-standard types (still permitted by `/per/behavior-tree/node-type`).
