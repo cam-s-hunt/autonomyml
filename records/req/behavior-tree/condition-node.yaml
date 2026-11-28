@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree/condition-node
+status: proposed
+statement: A node of type Condition SHALL state a condition.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree/branch-children
+status: proposed
+statement: A node of type Sequence or Fallback SHALL have at least one child node.

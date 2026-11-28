@@ -1,0 +1,8 @@
+kind: abstract_test
+id: /conf/behavior-tree/condition-node
+status: proposed
+target: /req/behavior-tree/condition-node
+purpose: Verify that each node of type Condition states a condition.
+steps:
+  - Identify each node of type Condition.
+  - For each, check that it states a condition.

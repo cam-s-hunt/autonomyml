@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/behavior-tree-json/outcome-targets
+status: proposed
+target: /req/behavior-tree-json/outcome-targets
+purpose: Verify that each state of kind behavior tree states its targets in members named `onSuccess` and `onFailure`.
+steps:
+  - Identify each state whose member `kind` is `behaviorTree`.
+  - For each, locate its members named `onSuccess` and `onFailure`.
+  - Check that the value of each is a string that is the name of a state.

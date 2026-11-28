@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree/node-name
+status: proposed
+statement: A node SHALL have a name, a string that is unique within its behavior tree.

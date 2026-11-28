@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree-json/action-node
+status: proposed
+statement: A node of type `Action` SHALL state the control stream on which it sends its command in a member named `controlStream`, a string that is the local name of a declared control stream, and the parameters of its command in a member named `parameters`, in the same form as in a state of kind command.

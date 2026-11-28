@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/behavior-tree-json/action-node
+status: proposed
+target: /req/behavior-tree-json/action-node
+purpose: Verify that each node of type `Action` states its control stream in a member named `controlStream` and its parameters in a member named `parameters`.
+steps:
+  - Identify each node whose member `type` is `Action`.
+  - For each, locate its member named `controlStream`.
+  - Check that its value is a string that is the local name of a control stream the capability specification declares.
+  - Locate its member named `parameters`.
+  - Check that it has the same form as the member `parameters` of a state of kind command.

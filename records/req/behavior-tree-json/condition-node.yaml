@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree-json/condition-node
+status: proposed
+statement: A node of type `Condition` SHALL state its condition in a member named `condition`, a string.

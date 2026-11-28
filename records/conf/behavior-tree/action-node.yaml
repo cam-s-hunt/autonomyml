@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/behavior-tree/action-node
+status: proposed
+target: /req/behavior-tree/action-node
+purpose: Verify that each node of type Action states a declared control stream and the parameters of its command as constant values.
+steps:
+  - Identify each node of type Action.
+  - For each, check that it states the control stream on which it sends its command.
+  - Check that the control stream is one that the capability specification declares.
+  - Check that it states the parameters of its command and that they are constant values.

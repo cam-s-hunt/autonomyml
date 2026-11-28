@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree-json/outcome-targets
+status: proposed
+statement: A state of kind behavior tree SHALL state its targets in members named `onSuccess` and `onFailure`, each a string that is the name of a state.

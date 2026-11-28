@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree-json/node-name
+status: proposed
+statement: A node SHALL state its name in a member named `name`, a string.

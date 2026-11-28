@@ -16,3 +16,7 @@ requirements:
   - /req/behavior-tree-json/top-level-form
   - /req/behavior-tree-json/node-type
   - /req/behavior-tree-json/node-children
+  - /req/behavior-tree-json/node-name
+  - /req/behavior-tree-json/condition-node
+  - /req/behavior-tree-json/action-node
+  - /req/behavior-tree-json/outcome-targets

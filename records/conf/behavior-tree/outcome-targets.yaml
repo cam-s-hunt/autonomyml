@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/behavior-tree/outcome-targets
+status: proposed
+target: /req/behavior-tree/outcome-targets
+purpose: Verify that each state of kind behavior tree states a target for the success of its behavior tree and a target for its failure.
+steps:
+  - Identify each state of kind behavior tree.
+  - For each, check that it states a target for success and a target for failure.
+  - Check that each target is a state of the same state machine.

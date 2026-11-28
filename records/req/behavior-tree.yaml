@@ -16,3 +16,9 @@ requirements:
   - /req/behavior-tree/root
   - /req/behavior-tree/node-type
   - /req/behavior-tree/node-children
+  - /req/behavior-tree/node-name
+  - /req/behavior-tree/branch-children
+  - /req/behavior-tree/leaf-children
+  - /req/behavior-tree/condition-node
+  - /req/behavior-tree/action-node
+  - /req/behavior-tree/outcome-targets

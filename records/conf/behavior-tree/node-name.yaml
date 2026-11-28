@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/behavior-tree/node-name
+status: proposed
+target: /req/behavior-tree/node-name
+purpose: Verify that each node has a name that is unique within its behavior tree.
+steps:
+  - Identify each behavior tree and its nodes.
+  - Check that each node has a name that is a string.
+  - Check that no two nodes of the same behavior tree have the same name.

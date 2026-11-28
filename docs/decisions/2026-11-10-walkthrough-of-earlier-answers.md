@@ -2654,3 +2654,36 @@ Owner decision: "A `tree` member instead of `states`/`initial` (Recommended)". O
 - **Reworded `/req/specification-json/states`** (same identifier): now "A capability specification that defines a state machine SHALL state its states ...". Its test now first identifies each specification that defines a state machine.
 - **Decided against, for now:** several named trees with a designated main tree, and a top-level `kind` member.
 - **Still open:** what an executor does with a standalone tree document (the start and run classes cover state machines; no rule rejects or runs a tree document); node status values and parent behaviour (this part says nothing; the note on the term `status`, which points to a class that gives no values, is not yet corrected); a declared dialect; reuse of a tree by reference; whether `postconditions`, `dataStreams` and similar top-level members apply to a tree document (they are not forbidden).
+
+### Behavior trees are executable: scope and node status, 2026-11-26
+
+Asked what an executor does with a standalone tree document (options: reject it like an unsupported state kind; say nothing; define tree execution). The owner answered in their own words: "I think stand alone behavior trees are valid, just like standalone FSMs, as well as FSM/BT hybrids". Read as: tree execution is in scope for this standard, for standalone trees and for trees inside states, so the "reject" option is not taken. This further reopens decision 4.6 (no node semantics) and the "Halt for behavior trees deferred" decision; both now need answers.
+
+Planned order of decisions (nothing written yet): (1) node status values, (2) node types the standard defines, (3) how a leaf sends a command, (4) how a tree run ends, (5) halt and clean-up, (6) how a tree inside a state connects to that state's transitions.
+
+- **Decided (1):** a node returns one of SUCCESS, FAILURE and RUNNING ("SUCCESS, FAILURE and RUNNING only (Recommended)"). IDLE, SKIPPED, INVALID and ERROR are not part of the standard. No record is written yet: the wording and identifiers need the owner's yes. The note on the term `status` is still wrong until then.
+- **Still open:** everything in (2) to (6); whether tree execution goes in a new executor class.
+
+#### Tree execution decisions 2 to 6 (owner, 2026-11-26)
+
+All taken from a card with the recommendation first; none is written into a record yet (wording and identifiers still need the owner's yes). Decision 1 (status values) is above.
+
+- **(2) Node types the standard defines:** Sequence, Fallback, Condition and Action ("Sequence, Fallback, Condition and Action (Recommended)"). Parallel, decorators, reactive variants stay profile-only; a tree using them is a valid document with no defined behaviour in this part. Condition uses the same CEL conditions and no-observation rules as the state machine; Action sends a command on a control stream.
+- **(2a) Re-evaluation:** a Sequence or Fallback resumes at its RUNNING child and does not re-check earlier children ("Resume at the RUNNING child, no re-check (Recommended)"). Reactive variants are for profiles.
+- **(3) Action node:** sends its command the first time it is evaluated; RUNNING while the command is unfinished; SUCCESS when COMPLETED; FAILURE when rejected, failed, cancelled by another party or cannot be sent; the executor cancels the command if the tree stops evaluating the Action while it is unfinished ("Map the command's status; cancel on leaving (Recommended)"). In a tree these cases are a FAILURE status, not a run failure.
+- **(3a) When a tree is evaluated:** on the same events as a state machine: when the run starts or the tree's state is entered, and on each new observation or command status on a stream a Condition reads or on which an Action sent a command. No clock tick, no rate ("On the same events as a state machine (Recommended)").
+- **(4) Ending of a standalone tree run:** the root's final status decides. SUCCESS: ending succeed with postconditions evaluated once as for a succeed terminal state (a broken one gives fail). FAILURE: ending fail. RUNNING: the run continues ("The root's final status decides (Recommended)").
+- **(4a) Cause of a tree run:** every node gets a required `name`, unique in the tree. Fail: the name of the Action or Condition that returned the last FAILURE before the root's. Succeed: the name of the root. Broken postcondition: its name, as today ("Names on nodes; cause is the failing leaf (Recommended)").
+- **(5) Halt of a tree run:** stop evaluating, cancel the command of every Action still RUNNING, end as halted with status CANCELED. Cause: the name of the RUNNING Action (the last that started if several). No clean-up actions for trees; a failure of those cancels is ignored ("Cancel running commands, end as halted (Recommended)").
+- **(6) Hybrid:** a state of kind behavior tree has required members `onSuccess` and `onFailure`, each the name of a state. The tree starts when the state is entered. When the root returns SUCCESS or FAILURE the executor takes the matching transition. Order in one evaluation: invariant response, then ordinary transitions, then the tree's outcome, then the timeout. Leaving the state for any reason cancels the commands of its RUNNING Actions. A tree FAILURE is a route, not a run failure ("`onSuccess` and `onFailure` targets on the state (Recommended)").
+- **Not yet decided:** the records and identifiers (proposed to the owner in batches: document rules; tree executor class; hybrid class); whether a tree executor inherits the run class or restates the ending rules (I intend to propose a separate class with its own ending rules, and a hybrid class that inherits both).
+
+#### Tree documents, batch A, 2026-11-26
+
+Owner approved the identifiers and wording shown in the card ("Yes, write exactly this"). `status: proposed`. Gate stage 1: 473 records (453 + 10 requirements + 10 tests), no findings; stage 2 not re-run.
+
+- **Term `status`:** the note now says the values are SUCCESS, FAILURE and RUNNING, "as specified in the requirements class for tree executors" (that class is not written yet; batch B). The old note pointed to a class that gave none.
+- **Added to `/req/behavior-tree`:** `node-name` (unique string name), `branch-children` (Sequence or Fallback has at least one child), `leaf-children` (Condition or Action has none), `condition-node` (a Condition states a condition), `action-node` (an Action states a declared control stream and constant parameters), `outcome-targets` (a state of kind behavior tree states a success target and a failure target, states of the same state machine).
+- **Added to `/req/behavior-tree-json`:** `node-name` (member `name`), `condition-node` (member `condition`), `action-node` (members `controlStream` and `parameters`, same form as a state of kind command), `outcome-targets` (members `onSuccess` and `onFailure`, each a state name).
+- **Effect on existing documents:** none of the examples contains a tree. A node without a name, or a state of kind behavior tree without targets, is now non-conforming.
+- **Not done:** batch B (the tree executor class: statuses, Sequence, Fallback, resume, Condition, Action, trigger, endings, causes, halt) and batch C (the hybrid class); each will be shown to the owner for approval before writing.

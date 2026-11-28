@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree/leaf-children
+status: proposed
+statement: A node of type Condition or Action SHALL have no child nodes.

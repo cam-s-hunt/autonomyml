@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree/outcome-targets
+status: proposed
+statement: A state of kind behavior tree SHALL state a target for the success of its behavior tree and a target for its failure, each of which is a state of the same state machine.

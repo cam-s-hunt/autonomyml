@@ -1,0 +1,8 @@
+kind: abstract_test
+id: /conf/behavior-tree/branch-children
+status: proposed
+target: /req/behavior-tree/branch-children
+purpose: Verify that each node of type Sequence or Fallback has at least one child node.
+steps:
+  - Identify each node of type Sequence or Fallback.
+  - For each, check that it has at least one child node.

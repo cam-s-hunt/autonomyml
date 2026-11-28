@@ -9,3 +9,9 @@ tests:
   - /conf/behavior-tree/root
   - /conf/behavior-tree/node-type
   - /conf/behavior-tree/node-children
+  - /conf/behavior-tree/node-name
+  - /conf/behavior-tree/branch-children
+  - /conf/behavior-tree/leaf-children
+  - /conf/behavior-tree/condition-node
+  - /conf/behavior-tree/action-node
+  - /conf/behavior-tree/outcome-targets

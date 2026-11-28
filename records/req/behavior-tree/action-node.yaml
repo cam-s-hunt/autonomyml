@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree/action-node
+status: proposed
+statement: A node of type Action SHALL state the control stream on which it sends its command, a declared control stream, and the parameters of its command as constant values.

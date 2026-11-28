@@ -1,0 +1,8 @@
+kind: abstract_test
+id: /conf/behavior-tree/leaf-children
+status: proposed
+target: /req/behavior-tree/leaf-children
+purpose: Verify that no node of type Condition or Action has a child node.
+steps:
+  - Identify each node of type Condition or Action.
+  - For each, check that it has no child node.

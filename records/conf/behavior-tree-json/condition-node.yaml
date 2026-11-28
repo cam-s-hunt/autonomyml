@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/behavior-tree-json/condition-node
+status: proposed
+target: /req/behavior-tree-json/condition-node
+purpose: Verify that each node of type `Condition` states its condition in a member named `condition`.
+steps:
+  - Identify each node whose member `type` is `Condition`.
+  - For each, locate its member named `condition`.
+  - Check that its value is a string.

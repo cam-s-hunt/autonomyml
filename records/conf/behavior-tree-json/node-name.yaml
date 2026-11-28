@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/behavior-tree-json/node-name
+status: proposed
+target: /req/behavior-tree-json/node-name
+purpose: Verify that each node states its name in a member named `name`.
+steps:
+  - Identify each node.
+  - For each, locate its member named `name`.
+  - Check that its value is a string.
