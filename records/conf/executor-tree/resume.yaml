@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-tree/resume
+status: proposed
+target: /req/executor-tree/resume
+purpose: Verify that an executor resumes at the child of a Sequence or Fallback that returned RUNNING and does not evaluate earlier children again.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence of a Condition that reads a data stream and an Action that sends a command.
+  - Start a run with the Condition holding, so that the Action is RUNNING.
+  - Make the Condition no longer hold by a new observation, and check that the executor does not cancel the command of the Action and that the Action stays RUNNING.
+  - Check that the Condition is not evaluated again, for example by a Condition that would end the run with the ending fail if it were.
+  - Repeat with a Fallback whose first child is a Condition that does not hold and whose second child is an Action, and make the Condition hold by a new observation, and check the same.

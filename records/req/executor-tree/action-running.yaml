@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/action-running
+status: proposed
+statement: An executor SHALL give a node of type Action the status RUNNING from the time it sends its command until the command is completed, rejected, fails or is cancelled.

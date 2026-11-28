@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-tree/start-evaluation
+status: proposed
+target: /req/executor-tree/start-evaluation
+purpose: Verify that an executor evaluates the behavior tree from its root when the run starts.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence whose first child is an Action that sends a command.
+  - Start a run.
+  - Check that the executor sends the command of the Action without waiting for any observation or command status.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/end-success
+status: proposed
+statement: An executor SHALL end a run with the ending succeed when the root of its behavior tree returns SUCCESS and every postcondition holds.

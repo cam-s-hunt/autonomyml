@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/resume
+status: proposed
+statement: An executor SHALL, when it evaluates a node of type Sequence or Fallback again while one of its child nodes has returned RUNNING, resume at that child node and SHALL NOT evaluate the child nodes before it again.

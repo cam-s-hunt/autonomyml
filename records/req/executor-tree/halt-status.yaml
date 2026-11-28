@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/halt-status
+status: proposed
+statement: An executor SHALL NOT report a status code other than CANCELED for the command of a halted run of a behavior tree.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/sequence-status
+status: proposed
+statement: An executor SHALL give a node of type Sequence the status FAILURE when a child node returns FAILURE, the status RUNNING when a child node returns RUNNING, and the status SUCCESS when every child node has returned SUCCESS.

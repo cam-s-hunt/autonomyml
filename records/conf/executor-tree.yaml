@@ -1,0 +1,36 @@
+kind: conformance_class
+id: /conf/executor-tree
+title: Executor tree
+status: proposed
+target: /req/executor-tree
+tests:
+  - /conf/executor-tree/status-values
+  - /conf/executor-tree/start-evaluation
+  - /conf/executor-tree/event-evaluation
+  - /conf/executor-tree/sequence-order
+  - /conf/executor-tree/sequence-status
+  - /conf/executor-tree/fallback-order
+  - /conf/executor-tree/fallback-status
+  - /conf/executor-tree/resume
+  - /conf/executor-tree/condition-status
+  - /conf/executor-tree/action-send
+  - /conf/executor-tree/action-running
+  - /conf/executor-tree/action-success
+  - /conf/executor-tree/action-failure
+  - /conf/executor-tree/types-supported
+  - /conf/executor-tree/unsupported-type
+  - /conf/executor-tree/postcondition-check
+  - /conf/executor-tree/postcondition-fail
+  - /conf/executor-tree/end-success
+  - /conf/executor-tree/end-failure
+  - /conf/executor-tree/report-completed
+  - /conf/executor-tree/report-failed
+  - /conf/executor-tree/cause-success
+  - /conf/executor-tree/cause-failure
+  - /conf/executor-tree/cause-postcondition
+  - /conf/executor-tree/result-record
+  - /conf/executor-tree/result-schema
+  - /conf/executor-tree/halt-cancel
+  - /conf/executor-tree/halt-end
+  - /conf/executor-tree/halt-status
+  - /conf/executor-tree/cause-halt

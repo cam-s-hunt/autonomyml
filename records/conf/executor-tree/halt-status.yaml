@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-tree/halt-status
+status: proposed
+target: /req/executor-tree/halt-status
+purpose: Verify that a halted tree run is reported only as CANCELED.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence of two Actions with names, each sending a command.
+  - Start a run, leave the command of the first Action EXECUTING and cancel the run's command.
+  - Check that the status of the run's command is CANCELED and that, after the cancel, the executor reports no other status code.

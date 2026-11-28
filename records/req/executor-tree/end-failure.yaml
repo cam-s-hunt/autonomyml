@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/end-failure
+status: proposed
+statement: An executor SHALL end a run with the ending fail when the root of its behavior tree returns FAILURE.

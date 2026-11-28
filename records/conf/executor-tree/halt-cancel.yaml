@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-tree/halt-cancel
+status: proposed
+target: /req/executor-tree/halt-cancel
+purpose: Verify that an executor stops evaluating a tree and cancels the command of the running Action when the run is cancelled.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence of two Actions with names, each sending a command.
+  - Start a run and leave the command of the first Action EXECUTING.
+  - Cancel the run's command.
+  - Check that the executor cancels the command of the first Action.
+  - Check that the executor sends no command of the second Action and evaluates the tree no more, including after a new status or observation.
+  - Repeat with the run cancelled while the second Action is RUNNING.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/sequence-order
+status: proposed
+statement: An executor SHALL evaluate the child nodes of a node of type Sequence in the order stated, and SHALL NOT evaluate a child node before the child node before it has returned SUCCESS.

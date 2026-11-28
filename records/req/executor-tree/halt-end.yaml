@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/halt-end
+status: proposed
+statement: An executor SHALL end a run of a behavior tree as halted once it has cancelled the commands of the nodes of type Action whose status is RUNNING.

@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-tree/sequence-status
+status: proposed
+target: /req/executor-tree/sequence-status
+purpose: Verify the status of a Sequence.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence of two Action children.
+  - Start a run and leave the command of the first child EXECUTING, and check that the Sequence has the status RUNNING, shown by the run continuing.
+  - Report the status COMPLETED for both commands in turn, and check that the Sequence has the status SUCCESS, shown by the run ending with the ending succeed.
+  - Repeat with the command of the first child failing, and check that the Sequence has the status FAILURE, shown by the run ending with the ending fail.
+  - Repeat with the command of the second child failing after the first completed, and check the same.

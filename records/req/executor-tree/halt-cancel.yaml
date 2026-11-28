@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/halt-cancel
+status: proposed
+statement: An executor SHALL, when the command of a run is cancelled before the root of its behavior tree has returned SUCCESS or FAILURE, stop evaluating the behavior tree and cancel the command of each node of type Action whose status is RUNNING.

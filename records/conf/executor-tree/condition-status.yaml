@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-tree/condition-status
+status: proposed
+target: /req/executor-tree/condition-status
+purpose: Verify the status of a Condition.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Fallback of a Condition that reads a data stream and an Action.
+  - Start a run with the condition holding, and check that the Condition has the status SUCCESS, shown by the Action not being started and the run ending with the ending succeed.
+  - Repeat with the condition not holding, and check that the Condition has the status FAILURE, shown by the Action being started.
+  - Repeat with the stream having no observation, and check the same.

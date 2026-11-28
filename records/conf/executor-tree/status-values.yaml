@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-tree/status-values
+status: proposed
+target: /req/executor-tree/status-values
+purpose: Verify that each node an executor evaluates has exactly one of the statuses SUCCESS, FAILURE and RUNNING.
+steps:
+  - Use a standalone behavior-tree capability specification with a Sequence, a Fallback, a Condition and an Action, and a binding whose data and control streams the test controls.
+  - Start a run and, as the tree is evaluated, observe the status the executor gives each node, as the executor reports it or as shown by its effects on the commands and the ending.
+  - Check that each node has exactly one of SUCCESS, FAILURE and RUNNING at each evaluation, and none other.

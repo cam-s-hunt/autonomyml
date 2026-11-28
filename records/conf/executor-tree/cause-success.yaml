@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-tree/cause-success
+status: proposed
+target: /req/executor-tree/cause-success
+purpose: Verify that a tree run that ends with the ending succeed records the name of the root as its cause.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence with a name, with an Action child.
+  - Start a run and report the status COMPLETED for the command.
+  - Read the record of the run and check that its cause is the name of the root node.

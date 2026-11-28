@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/action-send
+status: proposed
+statement: An executor SHALL send the command of a node of type Action the first time it evaluates that node.

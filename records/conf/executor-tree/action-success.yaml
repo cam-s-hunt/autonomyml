@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-tree/action-success
+status: proposed
+target: /req/executor-tree/action-success
+purpose: Verify that an Action has the status SUCCESS when its command is COMPLETED.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is an Action that sends a command.
+  - Start a run and report the status COMPLETED for the command.
+  - Check that the Action has the status SUCCESS, shown by the run ending with the ending succeed.

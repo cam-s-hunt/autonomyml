@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-tree/cause-postcondition
+status: proposed
+target: /req/executor-tree/cause-postcondition
+purpose: Verify that a tree run that ends because a postcondition was broken records that postcondition as its cause.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is an Action, with a postcondition that reads a data stream.
+  - Start a run and report the status COMPLETED for the command, with the postcondition broken.
+  - Read the record of the run and check that its cause is the name of the broken postcondition.

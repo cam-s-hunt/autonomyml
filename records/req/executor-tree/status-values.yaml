@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/status-values
+status: proposed
+statement: An executor SHALL give each node of a behavior tree that it evaluates exactly one of the statuses SUCCESS, FAILURE and RUNNING.

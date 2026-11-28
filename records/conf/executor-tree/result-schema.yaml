@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-tree/result-schema
+status: proposed
+target: /req/executor-tree/result-schema
+purpose: Verify the result schema of the control stream on which a tree executor accepts run requests.
+steps:
+  - Identify the control stream on which the executor accepts run requests.
+  - Retrieve its result schema.
+  - Check that the schema is a DataRecord.
+  - Check that it has a field named `cause` of type Text.
+  - Check that it has a field named `failedCleanUp` that is a DataArray whose elements are Text.

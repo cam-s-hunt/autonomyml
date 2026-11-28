@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/result-schema
+status: proposed
+statement: The result schema of the control stream on which an executor accepts run requests SHALL be a DataRecord with a field named `cause` of type Text and a field named `failedCleanUp` that is a DataArray whose elements are Text.

@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-tree/types-supported
+status: proposed
+target: /req/executor-tree/types-supported
+purpose: Verify that an executor supports the node types Sequence, Fallback, Condition and Action.
+steps:
+  - Use a standalone behavior-tree capability specification that uses each of the four types.
+  - Send a run request that names it and a binding, and check that the executor does not reject the request because of a node type.
+  - Start the run and check that a node of each type is evaluated.

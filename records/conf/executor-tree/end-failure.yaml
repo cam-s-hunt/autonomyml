@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-tree/end-failure
+status: proposed
+target: /req/executor-tree/end-failure
+purpose: Verify that a tree run ends with the ending fail when the root returns FAILURE.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is an Action that sends a command.
+  - Start a run and report the status FAILED for the command.
+  - Check that the run ends with the ending fail.

@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-tree/postcondition-fail
+status: proposed
+target: /req/executor-tree/postcondition-fail
+purpose: Verify that a broken postcondition ends a tree run with the ending fail.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is an Action, with a postcondition that reads a data stream.
+  - Start a run and report the status COMPLETED for the command, with the postcondition not holding.
+  - Check that the run ends with the ending fail.
+  - Repeat with the data stream having no observation, and check the same.

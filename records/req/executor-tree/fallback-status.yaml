@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/fallback-status
+status: proposed
+statement: An executor SHALL give a node of type Fallback the status SUCCESS when a child node returns SUCCESS, the status RUNNING when a child node returns RUNNING, and the status FAILURE when every child node has returned FAILURE.

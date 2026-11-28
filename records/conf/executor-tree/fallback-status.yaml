@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-tree/fallback-status
+status: proposed
+target: /req/executor-tree/fallback-status
+purpose: Verify the status of a Fallback.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Fallback of two Action children.
+  - Start a run and leave the command of the first child EXECUTING, and check that the Fallback has the status RUNNING, shown by the run continuing.
+  - Report the status COMPLETED of that command, and check that the Fallback has the status SUCCESS, shown by the run ending with the ending succeed.
+  - Repeat with both commands failing in turn, and check that the Fallback has the status FAILURE, shown by the run ending with the ending fail.
+  - Repeat with the first command failing and the second completing, and check that the Fallback has the status SUCCESS.

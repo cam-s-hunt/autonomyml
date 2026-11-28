@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/cause-halt
+status: proposed
+statement: An executor SHALL record the name of the node of type Action whose status is RUNNING when the run begins to halt as the cause of a halted run of a behavior tree.

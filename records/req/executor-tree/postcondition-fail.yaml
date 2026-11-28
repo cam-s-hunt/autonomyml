@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/postcondition-fail
+status: proposed
+statement: An executor SHALL end the run with the ending fail when, after the root returns SUCCESS, a postcondition does not hold or reads no observation.

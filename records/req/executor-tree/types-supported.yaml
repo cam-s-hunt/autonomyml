@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/types-supported
+status: proposed
+statement: An executor SHALL support the node types Sequence, Fallback, Condition and Action.

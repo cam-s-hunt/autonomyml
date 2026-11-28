@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-tree/end-success
+status: proposed
+target: /req/executor-tree/end-success
+purpose: Verify that a tree run ends with the ending succeed when the root returns SUCCESS and every postcondition holds.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is an Action, with a postcondition that reads a data stream.
+  - Start a run and report the status COMPLETED for the command, with the postcondition holding.
+  - Check that the run ends with the ending succeed.
+  - Repeat with no postcondition declared, and check the same.

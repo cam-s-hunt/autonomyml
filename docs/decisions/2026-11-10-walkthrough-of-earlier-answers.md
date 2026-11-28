@@ -2687,3 +2687,19 @@ Owner approved the identifiers and wording shown in the card ("Yes, write exactl
 - **Added to `/req/behavior-tree-json`:** `node-name` (member `name`), `condition-node` (member `condition`), `action-node` (members `controlStream` and `parameters`, same form as a state of kind command), `outcome-targets` (members `onSuccess` and `onFailure`, each a state name).
 - **Effect on existing documents:** none of the examples contains a tree. A node without a name, or a state of kind behavior tree without targets, is now non-conforming.
 - **Not done:** batch B (the tree executor class: statuses, Sequence, Fallback, resume, Condition, Action, trigger, endings, causes, halt) and batch C (the hybrid class); each will be shown to the owner for approval before writing.
+
+#### Tree executor class, batch B, 2026-11-28
+
+Owner approved the identifiers and wording shown in the card ("Yes, write exactly this"). The card said 31 requirements; the list shown and written has 30 (a miscount in the question; no item was added or dropped). `status: proposed`. Gate stage 1: 535 records (473 + 30 requirements + 30 tests + the two classes), no findings; stage 2 not re-run.
+
+- **New classes:** `/req/executor-tree` (inherits `/req/core` and `/req/executor-start`) and `/conf/executor-tree`. A tree-only executor can claim it; it does not inherit the run class.
+- **Evaluation (3):** `status-values`, `start-evaluation`, `event-evaluation`.
+- **Sequence, Fallback (5):** `sequence-order`, `sequence-status`, `fallback-order`, `fallback-status`, `resume`.
+- **Leaves (5):** `condition-status` (no observation gives FAILURE), `action-send`, `action-running`, `action-success`, `action-failure`.
+- **Types (2):** `types-supported`, `unsupported-type`.
+- **Ending (6):** `postcondition-check`, `postcondition-fail`, `end-success`, `end-failure`, `report-completed`, `report-failed`.
+- **Cause and result (5):** `cause-success`, `cause-failure`, `cause-postcondition`, `result-record`, `result-schema`. The result schema repeats `/req/executor-run/result-schema` word for word, so that a hybrid executor meets both without conflict.
+- **Halt (4):** `halt-cancel`, `halt-end`, `halt-status` (same rule as `/req/executor-run/end-halted`), `cause-halt`.
+- **Test wording:** tests observe statuses through their effects (the run continuing, a command being sent, the ending), because a status is not reported on the wire.
+- **Known gaps, left open as stated on the card:** a data error in a Condition (a required field omitted) is only FAILURE; a failure of the cancels sent on halt is not handled; a second halt is not mentioned; the result and end-halted rules could later move into the start class; `failedCleanUp` is in the schema but nothing says what a tree run puts in it; no rule for an executor that gets a tree document with a name that is not unique (that is a document rule, tested in batch A).
+- **Not done:** batch C (the hybrid class: a tree state starting on entry, taking `onSuccess` or `onFailure`, the priority among invariant, transition, tree outcome and timeout, and cancelling running Actions when the state is left or the run is halted).

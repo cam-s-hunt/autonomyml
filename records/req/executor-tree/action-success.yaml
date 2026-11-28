@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/action-success
+status: proposed
+statement: An executor SHALL give a node of type Action the status SUCCESS when the status of its command is COMPLETED.

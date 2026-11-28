@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-tree/postcondition-check
+status: proposed
+target: /req/executor-tree/postcondition-check
+purpose: Verify that an executor evaluates each postcondition once when the root returns SUCCESS.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is an Action, with at least three postconditions, each reading a different data stream.
+  - Start a run and report the status COMPLETED for the command.
+  - Check that the executor evaluates each postcondition once, at that moment.
+  - Repeat with the first postcondition broken, and check that the executor still evaluates each of the others once.
+  - Repeat with the root returning FAILURE, and check that the executor evaluates no postcondition.

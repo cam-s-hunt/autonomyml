@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-tree/cause-failure
+status: proposed
+target: /req/executor-tree/cause-failure
+purpose: Verify that a tree run that ends because the root returned FAILURE records the failing leaf as its cause.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Fallback of a Condition and an Action, each with a name.
+  - Start a run with the Condition not holding and the command of the Action failing.
+  - Read the record of the run and check that its cause is the name of the Action, the leaf that returned FAILURE last.
+  - Repeat with a Sequence whose first child is a Condition that does not hold, and check that the cause is the name of the Condition.

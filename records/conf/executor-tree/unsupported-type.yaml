@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-tree/unsupported-type
+status: proposed
+target: /req/executor-tree/unsupported-type
+purpose: Verify that an executor rejects a run request whose behavior tree has a node of a type it does not support.
+steps:
+  - Use a standalone behavior-tree capability specification with a node whose type the executor does not support, for example a type this standard does not define.
+  - Send a run request that names it and a binding.
+  - Check that the executor rejects the request and reports it with the status code REJECTED.
+  - Check that the executor sends no command.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/postcondition-check
+status: proposed
+statement: An executor SHALL evaluate each postcondition of the capability specification once, when the root of the behavior tree of a run returns SUCCESS.

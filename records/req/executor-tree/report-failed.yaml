@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/report-failed
+status: proposed
+statement: An executor SHALL report a run of a behavior tree that ends with the ending fail as FAILED.

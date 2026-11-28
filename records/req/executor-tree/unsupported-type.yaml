@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/unsupported-type
+status: proposed
+statement: An executor SHALL reject a run request when the behavior tree of the capability specification has a node of a type that the executor does not support.

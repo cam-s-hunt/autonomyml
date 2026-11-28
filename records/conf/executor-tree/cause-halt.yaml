@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-tree/cause-halt
+status: proposed
+target: /req/executor-tree/cause-halt
+purpose: Verify that a halted tree run records the running Action as its cause.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence of two Actions with names, each sending a command.
+  - Start a run, leave the command of the first Action EXECUTING and cancel the run's command.
+  - Read the record of the run and check that its cause is the name of the first Action.
+  - Repeat with the run cancelled while the second Action is RUNNING, and check that the cause is the name of the second Action.

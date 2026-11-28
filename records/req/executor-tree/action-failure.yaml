@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/action-failure
+status: proposed
+statement: An executor SHALL give a node of type Action the status FAILURE when its command is rejected, fails, is cancelled by a party other than the executor, or cannot be sent.

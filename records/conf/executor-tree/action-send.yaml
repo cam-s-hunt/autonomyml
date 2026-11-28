@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-tree/action-send
+status: proposed
+target: /req/executor-tree/action-send
+purpose: Verify that an executor sends the command of an Action the first time it evaluates it, and only then.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is an Action that sends a command.
+  - Start a run.
+  - Check that the executor sends the command of the Action with the parameters the specification states.
+  - Report new command statuses and new observations, and check that the executor sends the command only once.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/result-record
+status: proposed
+statement: An executor SHALL create, when a run of a behavior tree ends, a CommandResult on the command of the run that states the cause of the run in a field `cause`.

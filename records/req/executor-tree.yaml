@@ -1,0 +1,42 @@
+# PROPOSED. Identifier /req/executor-tree is the Architect's proposal; none is assigned.
+# What an executor does when the capability specification defines a behavior tree (owner decisions 2026-11-26).
+# Inherits /req/core directly because ogcspec.gate.toml sets core_dependency = "direct" (M012), and /req/executor-start for the start checks.
+kind: requirements_class
+id: /req/executor-tree
+title: Executor tree
+status: proposed
+subject: Executor
+inherit:
+  - /req/core
+  - /req/executor-start
+requirements:
+  - /req/executor-tree/status-values
+  - /req/executor-tree/start-evaluation
+  - /req/executor-tree/event-evaluation
+  - /req/executor-tree/sequence-order
+  - /req/executor-tree/sequence-status
+  - /req/executor-tree/fallback-order
+  - /req/executor-tree/fallback-status
+  - /req/executor-tree/resume
+  - /req/executor-tree/condition-status
+  - /req/executor-tree/action-send
+  - /req/executor-tree/action-running
+  - /req/executor-tree/action-success
+  - /req/executor-tree/action-failure
+  - /req/executor-tree/types-supported
+  - /req/executor-tree/unsupported-type
+  - /req/executor-tree/postcondition-check
+  - /req/executor-tree/postcondition-fail
+  - /req/executor-tree/end-success
+  - /req/executor-tree/end-failure
+  - /req/executor-tree/report-completed
+  - /req/executor-tree/report-failed
+  - /req/executor-tree/cause-success
+  - /req/executor-tree/cause-failure
+  - /req/executor-tree/cause-postcondition
+  - /req/executor-tree/result-record
+  - /req/executor-tree/result-schema
+  - /req/executor-tree/halt-cancel
+  - /req/executor-tree/halt-end
+  - /req/executor-tree/halt-status
+  - /req/executor-tree/cause-halt

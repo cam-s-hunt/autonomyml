@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-tree/sequence-order
+status: proposed
+target: /req/executor-tree/sequence-order
+purpose: Verify that an executor evaluates the children of a Sequence in order and not before the previous child has returned SUCCESS.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence of three Action children, each sending a command on its own control stream.
+  - Start a run.
+  - Check that the executor sends the command of the first child only.
+  - Report the status COMPLETED of that command, and check that the executor then sends the command of the second child and not that of the third.
+  - Repeat with the first child failing, and check that the executor sends no command of the second or third child.

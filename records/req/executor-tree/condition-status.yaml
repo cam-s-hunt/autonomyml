@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/condition-status
+status: proposed
+statement: An executor SHALL give a node of type Condition the status SUCCESS when its condition holds and the status FAILURE when it does not hold or reads no observation.
