@@ -11,6 +11,7 @@ tests:
   - /conf/executor-start/result-create
   - /conf/executor-start/retrieve-specification
   - /conf/executor-start/retrieve-binding
+  - /conf/executor-start/input-forms
   - /conf/executor-start/data-format
   - /conf/executor-start/data-schema-format
   - /conf/executor-start/data-reject-format

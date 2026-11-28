@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-start/input-forms
+status: proposed
+target: /req/executor-start/input-forms
+purpose: Verify that an executor accepts a capability specification and a capability binding in the JSON forms that this standard defines.
+steps:
+  - Prepare a capability specification that conforms to /req/specification-json and a capability binding that conforms to /req/binding-json, and that otherwise pass every check of the start class.
+  - Send a run request that names them.
+  - Check that the executor retrieves both documents and does not reject the request because of their encoding.

@@ -2717,3 +2717,39 @@ Owner approved the identifiers and wording shown in the card ("Yes, write exactl
 - **Stage 2 (Metanorma build, offline, in a copy):** compiles. The three known messages remain unexpected. In addition, the 32 `STANDOC_7` messages ("element term not allowed here") have moved to other line numbers, because the corrected note on the term `status` changes the XML. Same message, different line keys; 32 baseline entries are missing and 32 unexpected. The baseline needs re-keying, which needs the owner's explicit yes.
 
 **Baseline re-keyed, 2026-11-28.** Owner said "Yes, re-key those 32 entries (Recommended)". Only the 32 line-number keys of the one message (`STANDOC_7`, "element term not allowed here; expected the element end-tag") in `document/baseline.json` were changed; the other 18 entries are untouched (50 entries in all). Re-run in a copy: 563 records; unexpected messages are exactly the three known ones (`/conf/core`, `/req/core`, `OGC_14` submitters); none missing.
+
+### Scope: process composition (Codex review), 2026-11-28
+
+The review noted that the overview promises "typed inputs, outputs, parameters, methods, and hierarchical process composition" and that no record maps one process's output to another's input (the reviewer called this weak). Owner decision: "Out of this part; record it as a later part (Recommended)". Nothing in the records changes.
+
+- **Decided:** process composition is not covered by this part. This part defines capability specifications, bindings, and execution of state machines and behavior trees. Composition belongs to a later part or a profile. The scope clause the owner writes should say so.
+- **Not decided (still open):** whether a later part reuses SensorML's own composition (the overview assigns computational methods to bindings) or defines its own.
+
+### Scope: resource coordination (Codex review), 2026-11-28
+
+The review noted that the overview lists "Resource Coordination" in Part 1 while the records only serialise runs within one executor (`one-run`) and cancel a state's commands when it leaves. Owner decision: "Out of this part; record it as a later part (Recommended)". Nothing in the records changes.
+
+- **Decided:** this part covers one executor running one run at a time on its own streams. Arbitration between executors, ownership of a control stream and the outcome of conflicting commands belong to a later part or a profile. The scope clause the owner writes should say so.
+- **Not decided (still open):** whether the CS API's own command handling already gives enough to build on; how a claim on a stream would be made and released.
+
+### Scope: base choices and profiles (Codex review), 2026-11-28
+
+The review asked which mandatory implementation choices define the base language and which belong to a profile (the overview separates a "core composition language" from "execution and domain profiles"). Owner decision: "Base requirements of this first version; profiles may widen later (Recommended)". Nothing in the records changes.
+
+- **Decided:** `application/json` only, CEL with built-in functions only, constant command parameters, and one run at a time are normative requirements of version 1 of this part. They are deliberately narrow so executors can be tested alike. A profile or later version may widen them (other media types, an extended CEL function set, dynamic parameters, concurrent runs). The scope clause the owner writes should say so.
+- **Not decided (still open):** which widening comes first.
+
+### Scope: publication (Codex review), 2026-11-28
+
+The review noted that the overview says implementations "publish their autonomy capabilities openly" while the records require only an identity as a URI and retrieval of documents named in a run request. Owner decision: "A goal, not a requirement of this part (Recommended)". Nothing in the records changes.
+
+- **Decided:** open publication and discovery are goals of the standard, not conformance claims in this part. This part defines the documents and their execution. A later part or the CS API mapping can add discovery. The scope clause the owner writes could say so.
+- **Not decided (still open):** how discovery works.
+
+### Input forms for the start class (Codex review), 2026-11-28
+
+The review (rated High) noted that `/req/executor-start/binding-version` reads JSON member names of a document while the start class does not say which encodings an executor accepts. Owner decision: "Say which document forms an executor accepts (Recommended)", with the identifier and wording shown on the card. `status: proposed`. Gate stage 1: 565 records, no findings; stage 2 not re-run.
+
+- **New `/req/executor-start/input-forms`:** "An executor SHALL accept a capability specification that conforms to /req/specification-json and a capability binding that conforms to /req/binding-json." Test `/conf/executor-start/input-forms`. Added to both class lists after `retrieve-binding`.
+- **Effect:** executors are JSON-only in version 1, consistent with the base-versus-profile decision above; other encodings are for later profiles. `binding-version` is unchanged.
+- **Not decided (still open):** the rest of the "subjects, dependencies and membership" group: bindings need a specified counterpart specification; `action-command` tests a document for sending; the run-stream and result-schema rules name a service resource while the subject is the executor; the four permissions are in no class (rule M003 forbids listing permissions in a class; owner choice).

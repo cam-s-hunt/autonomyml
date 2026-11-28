@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/input-forms
+status: proposed
+statement: An executor SHALL accept a capability specification that conforms to /req/specification-json and a capability binding that conforms to /req/binding-json.

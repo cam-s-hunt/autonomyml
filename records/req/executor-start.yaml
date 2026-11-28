@@ -16,6 +16,7 @@ requirements:
   - /req/executor-start/result-create
   - /req/executor-start/retrieve-specification
   - /req/executor-start/retrieve-binding
+  - /req/executor-start/input-forms
   - /req/executor-start/data-format
   - /req/executor-start/data-schema-format
   - /req/executor-start/data-reject-format
