@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/specification/initial
 status: proposed
-statement: A capability specification that defines a state machine SHALL name exactly one of the states of that state machine as its initial state.
+statement: A capability specification that defines a state machine SHALL name exactly one of the states at the top level of that state machine, and not a child state of a mode, as its initial state.

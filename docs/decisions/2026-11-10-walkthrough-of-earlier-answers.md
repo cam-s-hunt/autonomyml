@@ -2753,3 +2753,22 @@ The review (rated High) noted that `/req/executor-start/binding-version` reads J
 - **New `/req/executor-start/input-forms`:** "An executor SHALL accept a capability specification that conforms to /req/specification-json and a capability binding that conforms to /req/binding-json." Test `/conf/executor-start/input-forms`. Added to both class lists after `retrieve-binding`.
 - **Effect:** executors are JSON-only in version 1, consistent with the base-versus-profile decision above; other encodings are for later profiles. `binding-version` is unchanged.
 - **Not decided (still open):** the rest of the "subjects, dependencies and membership" group: bindings need a specified counterpart specification; `action-command` tests a document for sending; the run-stream and result-schema rules name a service resource while the subject is the executor; the four permissions are in no class (rule M003 forbids listing permissions in a class; owner choice).
+
+### Initial state must be a top-level state (Codex review), 2026-11-28
+
+The review noted that `/req/specification/initial` allowed any state of the state machine, while the JSON rule puts `initial` at the top level and the executor test reads "declares at its top level". Owner decisions: "The initial state must be a top-level state (Recommended)", then "Yes, write exactly this" to the wording on the card. `status: proposed`. Gate stage 1: 565 records, no findings.
+
+- **Reworded `/req/specification/initial`** (same identifier): "A capability specification that defines a state machine SHALL name exactly one of the states at the top level of that state machine, and not a child state of a mode, as its initial state." Test `/conf/specification/initial` now checks top-level states and adds a trial that names a child of a mode and expects non-conformance. `/conf/executor-run/begin-initial` and `/req/specification/mode-initial` are unchanged.
+- **Effect:** a run cannot start directly inside a mode; it starts in a top-level state and a mode's own initial child applies on entering it.
+
+### Field paths and SWE Common names (Codex review), 2026-11-28
+
+The review noted that a field `path` ("names of nested fields joined by dots") is ambiguous if a field name can contain a dot. The owner asked that SWE Common be checked rather than guessed ("we shouldn't guess when it comes to standards"). Checked in the local copies under `/home/nh/ogc-references/swecommon` (24-014 HTML; `schemas.opengis.net/sweCommon-3_0_0.zip`):
+
+- **JSON schema:** `basicTypes.json`, `$defs/NameToken`: type string, minimum length 1, pattern `^[A-Za-z][A-Za-z0-9_\-]*$`; `SoftNamedProperty` requires `name` of that type. A dot is not allowed in a field name.
+- **Text of 24-014:** requirement 37 (`/req/uml-record-components/record-field-name-unique`) and requirement 43 (`/req/uml-choice-components/choice-item-name-unique`) say only that names are unique within a DataRecord or DataChoice. The text states no character rule; no "best practice" wording on names was found (searches for NCName, NameToken, "best practice", "pattern" and "dot" in the text found none relevant).
+- **Not verified:** whether the published schema is normative over the text; what SWE Common 2.0 XML allows.
+
+Owner decision: "Rely on SWE Common's name rule; record the evidence, no new requirement (Recommended)". Nothing in the records changes. A conforming SWE Common 3.0 JSON result schema cannot have a dotted field name, so `position.lat` is unambiguous.
+
+- **Not decided (still open):** whether to cite that rule in the wording of `/req/specification-json/field-path`; the normative status of the schema versus the text.
