@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/outcome-before-timeout
+status: proposed
+statement: An executor SHALL NOT take the target of a timeout in an evaluation in which it takes the target for the outcome of a behavior tree.

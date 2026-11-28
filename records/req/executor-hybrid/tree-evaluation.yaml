@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/tree-evaluation
+status: proposed
+statement: An executor SHALL, while the run is in a state of kind behavior tree, evaluate its behavior tree again on each new observation or command status on a stream that a node of type Condition of the tree reads or on which a node of type Action of the tree has sent a command, until the root returns SUCCESS or FAILURE.

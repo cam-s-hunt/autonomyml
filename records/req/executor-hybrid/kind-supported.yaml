@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/kind-supported
+status: proposed
+statement: An executor SHALL support states of kind behavior tree.

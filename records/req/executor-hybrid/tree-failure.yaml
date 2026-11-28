@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/tree-failure
+status: proposed
+statement: An executor SHALL, when the root of the behavior tree of a state returns FAILURE, take the transition to the target that the state states for the failure of its behavior tree.

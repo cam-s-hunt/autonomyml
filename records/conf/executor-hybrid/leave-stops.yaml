@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-hybrid/leave-stops
+status: proposed
+target: /req/executor-hybrid/leave-stops
+purpose: Verify that an executor stops evaluating the behavior tree of a state when it leaves the state.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is a Sequence of two Actions, each sending a command, with an exit action on the state.
+  - Bring the run to the state, leave the command of the first Action EXECUTING, and cause the run to leave the state by a transition.
+  - Report a new status of the first command and a new observation, and check that the executor sends no command of the second Action and evaluates the tree no more.
+  - Repeat with the state left by a timeout and with the run halted while in the state, and check the same.

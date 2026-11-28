@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/tree-reset
+status: proposed
+statement: An executor SHALL, on each entry into a state of kind behavior tree, treat every node of its behavior tree as not yet evaluated.

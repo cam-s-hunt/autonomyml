@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-hybrid/kind-supported
+status: proposed
+target: /req/executor-hybrid/kind-supported
+purpose: Verify that an executor supports states of kind behavior tree.
+steps:
+  - Use a capability specification with a state of kind behavior tree and a binding.
+  - Send a run request that names them, and check that the executor does not reject the request because of the kind of the state.
+  - Bring a run to the state and check that its behavior tree is evaluated.

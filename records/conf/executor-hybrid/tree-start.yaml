@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-hybrid/tree-start
+status: proposed
+target: /req/executor-hybrid/tree-start
+purpose: Verify that an executor evaluates the behavior tree of a state from its root when it enters the state.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is a Sequence whose first child is an Action that sends a command, and a transition into the state.
+  - Bring the run to the state.
+  - Check that the executor sends the command of the Action when it enters the state, without waiting for an observation or a command status.

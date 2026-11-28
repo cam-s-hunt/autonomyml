@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/leave-stops
+status: proposed
+statement: An executor SHALL NOT evaluate the behavior tree of a state after it has left that state.

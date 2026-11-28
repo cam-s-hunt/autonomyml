@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-hybrid/outcome-after-transitions
+status: proposed
+target: /req/executor-hybrid/outcome-after-transitions
+purpose: Verify that a transition takes precedence over the outcome of a behavior tree.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is an Action that sends a command, `onSuccess` and `onFailure` naming states, and the other items named below.
+  - Give the state a transition whose condition is met by a new observation and whose target differs from `onSuccess`.
+  - Arrange one evaluation in which that condition is met and the root returns SUCCESS.
+  - Check that the executor takes the transition and not the target `onSuccess`.
+  - Repeat with the transition on a mode that encloses the state, and check the same.

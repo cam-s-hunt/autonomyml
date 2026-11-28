@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/unsupported-type
+status: proposed
+statement: An executor SHALL reject a run request when a state of kind behavior tree has a node of a type that the executor does not support.

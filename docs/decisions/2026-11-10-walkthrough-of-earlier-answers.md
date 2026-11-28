@@ -2703,3 +2703,17 @@ Owner approved the identifiers and wording shown in the card ("Yes, write exactl
 - **Test wording:** tests observe statuses through their effects (the run continuing, a command being sent, the ending), because a status is not reported on the wire.
 - **Known gaps, left open as stated on the card:** a data error in a Condition (a required field omitted) is only FAILURE; a failure of the cancels sent on halt is not handled; a second halt is not mentioned; the result and end-halted rules could later move into the start class; `failedCleanUp` is in the schema but nothing says what a tree run puts in it; no rule for an executor that gets a tree document with a name that is not unique (that is a document rule, tested in batch A).
 - **Not done:** batch C (the hybrid class: a tree state starting on entry, taking `onSuccess` or `onFailure`, the priority among invariant, transition, tree outcome and timeout, and cancelling running Actions when the state is left or the run is halted).
+
+#### Hybrid class, batch C, 2026-11-28
+
+Owner approved the identifiers and wording shown in the card ("Yes, write exactly this"). The card said 12 requirements; the list shown and written has 13 (a second miscount in the question; nothing added or dropped). `status: proposed`. Gate stage 1: 563 records (535 + 13 requirements + 13 tests + the two classes), no findings.
+
+- **New classes:** `/req/executor-hybrid` (inherits `/req/core`, `/req/executor-run` and `/req/executor-tree`) and `/conf/executor-hybrid`.
+- **Support (2):** `kind-supported`, `unsupported-type`.
+- **Running the tree (3):** `tree-start`, `tree-reset` (each entry starts afresh, including a self-transition), `tree-evaluation`.
+- **Outcome (3):** `tree-success`, `tree-failure`, `tree-not-run-failure` (a failing Action or a FAILURE root is a route, not a run failure).
+- **Priority (3):** `outcome-after-invariants`, `outcome-after-transitions` (the state's and the enclosing modes' transitions), `outcome-before-timeout`. Existing `/req/executor-run/invariants-before-transitions` and `/req/executor-run/transitions-first` are unchanged.
+- **Leaving (2):** `leave-stops`, `leave-cancels` (cancel before the exit actions; covers a transition, a timeout and a halt).
+- **Stage 2 (Metanorma build, offline, in a copy):** compiles. The three known messages remain unexpected. In addition, the 32 `STANDOC_7` messages ("element term not allowed here") have moved to other line numbers, because the corrected note on the term `status` changes the XML. Same message, different line keys; 32 baseline entries are missing and 32 unexpected. The baseline needs re-keying, which needs the owner's explicit yes.
+
+**Baseline re-keyed, 2026-11-28.** Owner said "Yes, re-key those 32 entries (Recommended)". Only the 32 line-number keys of the one message (`STANDOC_7`, "element term not allowed here; expected the element end-tag") in `document/baseline.json` were changed; the other 18 entries are untouched (50 entries in all). Re-run in a copy: 563 records; unexpected messages are exactly the three known ones (`/conf/core`, `/req/core`, `OGC_14` submitters); none missing.

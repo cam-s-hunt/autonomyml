@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-hybrid/tree-success
+status: proposed
+target: /req/executor-hybrid/tree-success
+purpose: Verify that an executor takes the success target when the root of the behavior tree of a state returns SUCCESS.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is an Action that sends a command, with `onSuccess` naming one state and `onFailure` naming another, each a state of the same state machine.
+  - Bring the run to the state and report the status COMPLETED for the command.
+  - Check that the executor takes the transition to the state named by `onSuccess`, and not to the other.

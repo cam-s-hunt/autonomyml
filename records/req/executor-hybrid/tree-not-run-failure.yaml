@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/tree-not-run-failure
+status: proposed
+statement: An executor SHALL NOT treat the rejection, failure, cancel by another party or unsendability of the command of a node of type Action as a failure under /req/executor-run/command-failure or /req/executor-run/action-failure, nor the status FAILURE of the root of a behavior tree as a failure of the run.

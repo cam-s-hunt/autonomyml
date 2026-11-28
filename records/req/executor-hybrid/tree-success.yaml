@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/tree-success
+status: proposed
+statement: An executor SHALL, when the root of the behavior tree of a state returns SUCCESS, take the transition to the target that the state states for the success of its behavior tree.

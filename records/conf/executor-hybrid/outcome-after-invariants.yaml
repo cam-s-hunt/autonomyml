@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-hybrid/outcome-after-invariants
+status: proposed
+target: /req/executor-hybrid/outcome-after-invariants
+purpose: Verify that an invariant response takes precedence over the outcome of a behavior tree.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is an Action that sends a command, `onSuccess` and `onFailure` naming states, and the other items named below.
+  - Give the state an invariant whose response names a state different from `onSuccess`.
+  - Arrange one new observation or command status that breaks the invariant and, in the same evaluation, makes the root return SUCCESS.
+  - Check that the executor takes the response of the invariant and not the target `onSuccess`.

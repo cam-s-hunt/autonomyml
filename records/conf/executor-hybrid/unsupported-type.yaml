@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-hybrid/unsupported-type
+status: proposed
+target: /req/executor-hybrid/unsupported-type
+purpose: Verify that an executor rejects a run request when the behavior tree of a state has a node of a type it does not support.
+steps:
+  - Use a capability specification with a state of kind behavior tree with a node whose type the executor does not support, for example a type this standard does not define.
+  - Send a run request that names it and a binding.
+  - Check that the executor rejects the request, reports it with the status code REJECTED and sends no command.

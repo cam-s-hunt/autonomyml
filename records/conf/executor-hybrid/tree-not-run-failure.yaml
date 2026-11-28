@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-hybrid/tree-not-run-failure
+status: proposed
+target: /req/executor-hybrid/tree-not-run-failure
+purpose: Verify that a failing Action or a tree that returns FAILURE does not fail the run.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is an Action that sends a command, with `onSuccess` naming one state and `onFailure` naming another, each a state of the same state machine.
+  - Bring the run to the state and make the command of the Action rejected.
+  - Check that the executor does not perform the clean-up of a failure and does not end the run with the ending fail because of it, and that it takes the transition to the state named by `onFailure`.
+  - Repeat with a command that fails, with a command that cannot be sent, and with a command cancelled directly on its control stream by a party other than the executor, and check the same.

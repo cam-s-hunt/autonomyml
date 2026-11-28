@@ -1,0 +1,19 @@
+kind: conformance_class
+id: /conf/executor-hybrid
+title: Executor hybrid
+status: proposed
+target: /req/executor-hybrid
+tests:
+  - /conf/executor-hybrid/kind-supported
+  - /conf/executor-hybrid/unsupported-type
+  - /conf/executor-hybrid/tree-start
+  - /conf/executor-hybrid/tree-reset
+  - /conf/executor-hybrid/tree-evaluation
+  - /conf/executor-hybrid/tree-success
+  - /conf/executor-hybrid/tree-failure
+  - /conf/executor-hybrid/tree-not-run-failure
+  - /conf/executor-hybrid/outcome-after-invariants
+  - /conf/executor-hybrid/outcome-after-transitions
+  - /conf/executor-hybrid/outcome-before-timeout
+  - /conf/executor-hybrid/leave-stops
+  - /conf/executor-hybrid/leave-cancels

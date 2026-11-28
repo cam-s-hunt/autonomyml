@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-hybrid/leave-cancels
+status: proposed
+target: /req/executor-hybrid/leave-cancels
+purpose: Verify that an executor cancels the command of a running Action when it leaves the state, before the exit actions.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is a Sequence of two Actions, each sending a command, with an exit action on the state.
+  - Bring the run to the state and leave the command of the first Action EXECUTING.
+  - Cause the run to leave the state by a transition, and check that the executor cancels the command of the first Action and that the cancel is sent before the command of the exit action.
+  - Repeat with the state left by a timeout and with the run halted while in the state.
+  - Repeat with the command of the Action already completed, and check that the executor does not cancel it.

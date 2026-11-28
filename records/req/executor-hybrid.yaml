@@ -1,0 +1,26 @@
+# PROPOSED. Identifier /req/executor-hybrid is the Architect's proposal; none is assigned.
+# What an executor does with a state of kind behavior tree inside a state machine (owner decisions 2026-11-26).
+# Inherits /req/core directly because ogcspec.gate.toml sets core_dependency = "direct" (M012), the run class for state machines and the tree class for trees.
+kind: requirements_class
+id: /req/executor-hybrid
+title: Executor hybrid
+status: proposed
+subject: Executor
+inherit:
+  - /req/core
+  - /req/executor-run
+  - /req/executor-tree
+requirements:
+  - /req/executor-hybrid/kind-supported
+  - /req/executor-hybrid/unsupported-type
+  - /req/executor-hybrid/tree-start
+  - /req/executor-hybrid/tree-reset
+  - /req/executor-hybrid/tree-evaluation
+  - /req/executor-hybrid/tree-success
+  - /req/executor-hybrid/tree-failure
+  - /req/executor-hybrid/tree-not-run-failure
+  - /req/executor-hybrid/outcome-after-invariants
+  - /req/executor-hybrid/outcome-after-transitions
+  - /req/executor-hybrid/outcome-before-timeout
+  - /req/executor-hybrid/leave-stops
+  - /req/executor-hybrid/leave-cancels

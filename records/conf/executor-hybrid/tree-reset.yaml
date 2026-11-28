@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-hybrid/tree-reset
+status: proposed
+target: /req/executor-hybrid/tree-reset
+purpose: Verify that each entry into a state of kind behavior tree starts its tree afresh.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is a Sequence of two Actions, each sending a command, and a transition out of the state and a transition back into it.
+  - Bring the run to the state, complete the command of the first Action and leave the second RUNNING, then cause the run to leave the state and enter it again.
+  - Check that the executor sends the command of the first Action again, and not that of the second, and that no node keeps a status from the earlier entry.
+  - Repeat with a transition from the state to itself, and check the same.

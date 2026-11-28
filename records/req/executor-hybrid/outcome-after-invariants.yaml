@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/outcome-after-invariants
+status: proposed
+statement: An executor SHALL NOT take the target for the outcome of a behavior tree in an evaluation in which it takes the response of an invariant.
