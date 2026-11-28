@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/binding-json/conforms-to
+status: proposed
+statement: A capability binding SHALL state the conformance classes of this standard that it claims in the top-level member named `conformsTo`, an array of strings, each the identifier of a conformance class.

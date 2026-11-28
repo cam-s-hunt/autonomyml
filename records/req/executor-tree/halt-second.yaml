@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/halt-second
+status: proposed
+statement: An executor SHALL ignore a halt received while a halt of a run of a behavior tree is in progress.

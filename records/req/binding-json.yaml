@@ -17,3 +17,4 @@ requirements:
   - /req/binding-json/system
   - /req/binding-json/data-streams
   - /req/binding-json/control-streams
+  - /req/binding-json/conforms-to

@@ -1,0 +1,19 @@
+{
+  "uniqueId": "https://example.org/autonomyml/bindings/waypoint-tree.ugv-alpha-01",
+  "version": "1.0.0",
+  "conformsTo": [
+    "/conf/binding-json"
+  ],
+  "specification": {
+    "href": "https://example.org/autonomyml/specifications/waypoint-tree",
+    "uniqueId": "https://example.org/autonomyml/specifications/waypoint-tree",
+    "version": "1.0.0"
+  },
+  "system": "urn:ogc:def:system:ugv-alpha-01",
+  "dataStreams": {
+    "pose": "https://csapi.example.org/ogcapi/datastreams/ugv-alpha-01-gnss-ins-pose"
+  },
+  "controlStreams": {
+    "navigate": "https://csapi.example.org/ogcapi/controlstreams/ugv-alpha-01-nav2d"
+  }
+}

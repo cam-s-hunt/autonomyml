@@ -1,6 +1,7 @@
 {
   "uniqueId": "https://example.org/autonomyml/bindings/takeoff-survey-and-rtl.uav-quad-04",
   "version": "1.0.0",
+  "conformsTo": ["/conf/binding-json"],
   "specification": {
     "href": "https://example.org/autonomyml/specifications/takeoff-survey-and-rtl",
     "uniqueId": "https://example.org/autonomyml/specifications/takeoff-survey-and-rtl",

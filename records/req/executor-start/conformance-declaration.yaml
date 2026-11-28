@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/conformance-declaration
+status: proposed
+statement: An executor SHALL list the conformance classes of this standard that it claims in the member `conformsTo` of the conformance declaration of the API on which it accepts run requests.

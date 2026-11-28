@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/result-clean-up
+status: proposed
+statement: An executor SHALL state, in the field `failedCleanUp` of the CommandResult of a run of a behavior tree, the name of each node of type Action for which the cancel of its command was rejected, as reported before the run ended, or could not be sent when the run was halted, and an empty array when there is none.

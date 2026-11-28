@@ -1,6 +1,7 @@
 {
   "uniqueId": "https://example.org/autonomyml/specifications/guarded-waypoint-navigation",
   "version": "1.0.0",
+  "conformsTo": ["/conf/specification-json"],
   "dataStreams": {
     "pose": {
       "maxAge": {

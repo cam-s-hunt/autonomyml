@@ -8,6 +8,7 @@ tests:
   - /conf/behavior-tree-json/top-level-form
   - /conf/behavior-tree-json/node-type
   - /conf/behavior-tree-json/type-names
+  - /conf/behavior-tree-json/type-form
   - /conf/behavior-tree-json/node-children
   - /conf/behavior-tree-json/node-name
   - /conf/behavior-tree-json/condition-node

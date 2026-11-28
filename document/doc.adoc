@@ -38,7 +38,14 @@ OWNER: write the abstract.
 OWNER: write the preface.
 
 == Scope
-OWNER: write the scope.
+// DRAFT (2026-11-28), built from the owner's decisions and approved by the owner as a starting text; edit freely.
+This part of the standard defines capability specifications and capability bindings as JSON documents, and the behavior of an executor that runs them. A capability specification defines a behavior as a state machine, as a behavior tree, or as a state machine whose states include behavior trees. A run is a command on a control stream of the Connected Systems API.
+
+In this version, documents are JSON texts that use SWE Common 3.0 JSON in full form; conditions are written in CEL using only its built-in functions; an executor reads data and sends commands in application/json only; command parameters are constant values; an executor performs one run at a time; and the behavior tree node types defined are Sequence, Fallback, Condition and Action. A profile or a later part may widen these choices.
+
+A standalone behavior tree is the simple form: it has no timeout, no invariants and no clean-up on a halt or a failure. A behavior that needs them uses a state of kind behavior tree inside a state machine.
+
+This part does not define process composition (connecting the output of one process to the input of another), the coordination of resources between executors, or the publication and discovery of capabilities.
 
 == Conformance
 OWNER: describe how conformance to this standard is claimed.

@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/behavior-tree-json/type-form
+status: proposed
+target: /req/behavior-tree-json/type-form
+purpose: Verify that a node states its type as one of the four types this standard defines or as a URI.
+steps:
+  - Identify each node of each behavior tree and locate its member `type`.
+  - Check that its value is exactly `Sequence`, `Fallback`, `Condition` or `Action`, or a URI as defined by RFC 3986.
+  - Check that a node whose type is a name that is not one of the four and is not a URI, for example `Parallel`, does not conform.

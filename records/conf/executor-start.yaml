@@ -47,3 +47,4 @@ tests:
   - /conf/executor-start/cancel-in-start-status
   - /conf/executor-start/kinds-supported
   - /conf/executor-start/unsupported-kind
+  - /conf/executor-start/conformance-declaration

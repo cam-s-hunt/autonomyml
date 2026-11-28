@@ -2829,3 +2829,101 @@ Two of five items in the review's terms group, taken one at a time. Gate stage 1
 - **Terms group of the review: done** (state machine, read, control-stream age, NaN, broken).
 
 **Baseline re-keyed again, 2026-11-28.** Owner said "Yes, re-key 30 and add 1 (Recommended)". The term changes moved 30 line-number keys of the one message (`STANDOC_7`, "element term not allowed here; expected the element end-tag"), and the new term `/term/broken` adds one more instance of it. `document/baseline.json` now has 51 entries (was 50). Re-run in a copy: 568 records; unexpected messages are exactly the three known ones (`/conf/core`, `/req/core`, `OGC_14` submitters); none missing.
+
+### The core class gets one requirement: a conformance claim, 2026-11-28
+
+The owner asked for all remaining decisions one at a time. Decision 1 was the empty core class (warnings `MODSPEC_1` for `/req/core` and `/conf/core`). Owner choices: "Put one real shared requirement in it", then "Say which classes you conform to (Recommended)", then "Yes, write exactly this (Recommended)" to the wording on the card. `status: proposed`. Gate stage 1: 576 records (568 + 4 requirements + 4 tests), no findings.
+
+- **New `/req/core/conformance-claim`** (the core class's only requirement): "An implementation SHALL state the conformance classes of this standard that it claims." Test `/conf/core/conformance-claim`. The core class and its conformance class are no longer empty; their file comments were updated.
+- **New `/req/specification-json/conforms-to`** and **`/req/binding-json/conforms-to`:** a specification or binding states the conformance classes it claims in the top-level member `conformsTo`, an array of strings, each the identifier of a conformance class. Tests added.
+- **New `/req/executor-start/conformance-declaration`:** an executor lists the conformance classes it claims in the member `conformsTo` of the conformance declaration of the API on which it accepts run requests. The member name follows the Connected Systems API's own conformance example (`confClasses.json`, a `conformsTo` array of class URIs). Test added.
+- **Effect:** every specification and binding now needs a `conformsTo` member. The four files under `examples/conforming/` lack it and so no longer conform; they will be updated only with the owner's yes. The older non-conforming examples are untouched.
+- **Stage 2 (re-run in a copy):** compiles; the two core warnings are gone. The only unexpected message left is `OGC_14` ("Submitters is missing!"); none missing; baseline unchanged (51 entries).
+- **Not decided (still open):** the form of the class identifiers (the namespace is unregistered); the exact conformance declaration resource of the executor's API beyond the member name.
+
+### Submitters warning accepted for now, 2026-11-28
+
+Decision 2 of the owner's request for all remaining decisions. The master document `document/doc.adoc` is a skeleton with OWNER placeholders (title, organizations, dates, author, identifier), so Metanorma reports `OGC_14` "Submitters is missing!". Owner choice: "Accept the warning for now (Recommended)". `X010:OGC_14:Submitters is missing!` was added to `document/baseline.json` (now 52 entries). Re-run in a copy: 576 records; no unexpected messages, none missing; the stage 2 gate exits 0 for the first time.
+
+- **Not decided (still open, the owner's):** the real header of `doc.adoc` (title, submitting organizations, dates, author, identifier and number, which OGC assigns). When filled in, the baseline entry should be removed. The OWNER markers in `doc.adoc` are unchanged.
+
+### Conforming examples get `conformsTo`, 2026-11-28
+
+Decision 3 of the owner's request for all remaining decisions. After the core rule, the six files under `examples/conforming/` (three specifications and three bindings; the card said four, which miscounted: there are three pairs) lacked the new `conformsTo` member. Owner choice: "Add `conformsTo` using the relative identifiers (Recommended)".
+
+- **Changed:** each specification now has `"conformsTo": ["/conf/specification-json"]` and each binding `"conformsTo": ["/conf/binding-json"]`, placed after `version`. The README of the folder notes the member and that full URIs are unavailable (namespace unregistered). The structural checker (members present, names unique, targets exist, binding keys match the specification) passes for the three pairs. The older non-conforming examples are untouched. The CEL conditions and SWE Common components remain not validated, as the README says.
+- **Not decided (still open):** the full form of the class identifiers.
+
+### Scope clause drafted into the document, 2026-11-28
+
+Decision 4 of the owner's request for all remaining decisions. Owner choice: "Put this draft in the Scope section as it is (Recommended)". The draft shown on the card was written into `== Scope` of `document/doc.adoc` exactly as shown, with a `// DRAFT` comment saying it is a starting text for the owner to edit. It states: the part defines capability specifications and bindings as JSON documents and the behaviour of an executor; a specification defines a state machine, a behavior tree, or a state machine whose states include trees; a run is a command on a control stream of the Connected Systems API; version-1 choices (SWE Common 3.0 JSON in full form, CEL built-ins only, `application/json` only, constant parameters, one run at a time, four node types) that a profile or later part may widen; and three exclusions (process composition, coordination of resources between executors, publication and discovery of capabilities).
+
+- **Baseline re-keyed again.** Owner said "Yes, re-key the 35 entries (Recommended)". The extra text shifted the 35 `STANDOC_7` line keys; `document/baseline.json` still has 52 entries. Re-run in a copy: 576 records; no unexpected messages, none missing; the stage 2 gate exits 0.
+- **Expect to repeat this** whenever text above the terms changes (the baseline keys the term warnings by XML line number).
+- **Not decided (still open, the owner's):** the Preface, the Conformance text, the header (see the submitters entry).
+
+### Namespace setting left empty, 2026-11-28
+
+Decision 5 of the owner's request for all remaining decisions. First card offered "Use a provisional namespace in the gate settings now" and the owner chose it; before changing anything I checked the tooling (`_bmad/ogcspec/scripts/gate.py` line 247 onward, `emit.py` `make_norm`) and found the card's claim wrong: `namespace` is only a prefix, followed by a slash, that is stripped when comparing identifiers; it does not make the build emit full identifiers; a URN with colons (`urn:autonomyml:...`) would not match. This was reported to the owner on a second card. Owner choice: "Leave the setting empty; revisit when registered (Recommended)". Nothing changed in the gate config.
+
+- **Decided:** identifiers stay relative (`/req/core`, `/conf/specification-json`) everywhere, including the `conformsTo` values in the examples, until a namespace is registered and its form is decided.
+- **Not decided (still open, the owner's):** registering `urn:autonomyml` (the guide at `docs/identifiers/urn-autonomyml-registration-guide.md` is ready; nothing has been sent); the final form of identifiers; the tooling cannot express a colon-form URN prefix today.
+
+### Tree and hybrid examples, 2026-11-28
+
+Decision 6 of the owner's request for all remaining decisions. Owner choice: "Write two: a standalone tree and a hybrid (Recommended)". Written under `examples/conforming/`: `waypoint-tree` (standalone tree: Sequence of a Condition and an Action, one postcondition) and `two-waypoint-hybrid` (a state of kind `behaviorTree` with two Actions, `onSuccess`, `onFailure`, an invariant and a timeout, plus `SafeHold` and two terminal states), each with a binding and `conformsTo`. Checked only by a hand-written structural script (`check_tree.py` in the scratchpad: node rules, names, targets, streams, binding keys); all four pass, and the earlier three pairs still pass. CEL not type-checked, SWE Common not validated, placeholder identifiers. The README gained a section with the gap list below. The records and gate are unchanged.
+
+- **Gaps shown (not decisions):** a standalone tree has no safe stop (no exit actions, so a failed or halted run sends no hold); a standalone tree has no timeout and no invariant; a Condition guards only when evaluated (resume rule); constant parameters; a success cause is only the root's name.
+- **Not decided (still open):** whether any of these gaps should change the standard; I would bring them to the owner as cards if wanted (see the earlier list of known tree gaps).
+
+### Standalone trees are the simple form, 2026-11-28
+
+Decision 7 of the owner's request (first of the tree gaps). Owner choice: "By design: wrap a tree in a state when you need safety (Recommended)". No requirement changes. A sentence was added to the Scope text of `document/doc.adoc` ("A standalone behavior tree is the simple form: it has no timeout, no invariants and no clean-up on a halt or a failure. A behavior that needs them uses a state of kind behavior tree inside a state machine.") and the examples README now marks gaps 1 and 2 as by design. **The Scope change moves the term-warning line keys again: the baseline needs re-keying (owner's yes) once the remaining decisions are in; stage 2 is not re-run yet.**
+
+- **Not decided (still open):** top-level `timeout` and `invariants` for a standalone tree, if ever wanted.
+
+### A data error ends a standalone tree run in fail, 2026-11-28
+
+Decision 8 of the owner's request. A tree Condition reading a required field that a current observation omits gave only FAILURE in a standalone tree, while the run class already ends a state-machine run (and, in a hybrid, a tree Condition counts as a condition) in fail. Owner choices: "A data error ends a standalone tree run in fail too (Recommended)", then "Yes, write exactly this" to the wording on the card. `status: proposed`. Gate stage 1: 580 records (576 + 2 requirements + 2 tests), no findings.
+
+- **New `/req/executor-tree/data-error-fail`:** the run ends with the ending fail when a Condition reads a field of an observation that is not older than the maximum age, the field being one the result schema does not mark optional and the value omits or sets to null. Test `/conf/executor-tree/data-error-fail` (omitted, null, stale, optional field, presence-check trial).
+- **New `/req/executor-tree/data-error-cause`:** the local name of the data stream is the cause. Test `/conf/executor-tree/data-error-cause`.
+- **Reworded `/req/executor-tree/condition-status`** (same identifier): added ", except where /req/executor-tree/data-error-fail applies".
+- **No cancel step:** without a Parallel node a Condition is never evaluated while an Action of the same tree is running.
+- **Stage 2 not re-run.** (It will need the baseline re-keyed once; see the Scope entry above.)
+
+### Tree halt: second cancel and unconfirmed cancels, 2026-11-28
+
+Decision 9 of the owner's request (tree gaps). Owner choice: "Mirror the state-machine rules (Recommended)", with the wording on the card. `status: proposed`. Gate stage 1: 582 records (580 + 1 requirement + 1 test), no findings.
+
+- **New `/req/executor-tree/halt-second`:** "An executor SHALL ignore a halt received while a halt of a run of a behavior tree is in progress." Test `/conf/executor-tree/halt-second`.
+- **Reworded `/req/executor-tree/halt-end`** (same identifier): now "...as halted once it has sent the cancel of the command of each node of type Action whose status is RUNNING, whether or not those cancels are reported complete." The test gained a trial with a rejected cancel.
+- **Effect:** a stuck cancel cannot hang a tree halt. Nothing is recorded about a failed cancel (trees have no clean-up record).
+- **Not decided (still open):** whether to report a failed cancel somewhere; what `failedCleanUp` holds for a tree run; a naming scheme for non-standard node types.
+
+### Failed cancels are listed in `failedCleanUp` for a tree run, 2026-11-28
+
+Decision 10 of the owner's request (tree gaps, the content of `failedCleanUp` for a tree run). The owner first asked what real behavior-tree implementations do about failure and clean-up. Research (public web, nothing from the repository; report `/tmp/claude-1000/-home-nh-autonomyml-standard/f1a88de4-1312-40e2-9b76-7ba382c6c591/scratchpad/bt-cleanup-research.md`, not in the repository): BehaviorTree.CPP (`onHalted`, `halt()` returns void, an exception resets the node to IDLE, no tree-level clean-up hook; a request for one was closed in Feb 2026 saying pre/post conditions are the clean solution), Nav2 (`halt()` cancels the goal, calls `on_cancelled`, discards its result, logs failures), py_trees (`terminate(new_status)`, no failure contract, interrupted nodes become INVALID) and Unreal (latent abort; Epic's pages could not be fetched, so not verified) all let a node clean up when stopped, and none returns a clean-up status or error list to the caller; the literature (Colledanchise and Natale 2021) leaves halting to the implementer and calls a blocking halt controversial; no paper or standard proposing a clean-up mechanism or a reported-failure requirement was found ("none found", not proof).
+
+Owner choices: "List the Actions whose cancel was rejected", then "Yes, write exactly this (Recommended)". `status: proposed`. Gate stage 1: 584 records (582 + 1 requirement + 1 test), no findings.
+
+- **New `/req/executor-tree/result-clean-up`:** "An executor SHALL state, in the field `failedCleanUp` of the CommandResult of a run of a behavior tree, the name of each node of type Action for which the cancel of its command was rejected, as reported before the run ended, or could not be sent when the run was halted, and an empty array when there is none." Test `/conf/executor-tree/result-clean-up`. This is more than any surveyed implementation reports to the caller.
+- **Not decided (still open):** hybrid runs: a failed cancel of a tree Action on leaving a state is not listed (the run class's `/req/executor-run/clean-up-record` names failed exit actions only); a naming scheme for non-standard node types.
+
+### Hybrids list failed cancels too, 2026-11-28
+
+Decision 11 of the owner's request. Owner choices: "Yes, list them in the hybrid too (Recommended)", then "Yes, write exactly this (Recommended)". `status: proposed`. Gate stage 1: 586 records (584 + 1 requirement + 1 test), no findings.
+
+- **New `/req/executor-hybrid/result-clean-up`:** "An executor SHALL add to the field `failedCleanUp` of the CommandResult of a run, after the names of the exit actions that failed, the name of each node of type Action of the behavior tree of a state for which the cancel of its command, sent when the run left that state, was rejected, as reported before the run ended, or could not be sent." Test `/conf/executor-hybrid/result-clean-up` (leave by transition, timeout and halt; with a failing exit action; with an accepted cancel). `/req/executor-run/clean-up-record` and `/req/executor-run/record-in-result` are unchanged.
+- **Caution recorded:** `/req/executor-run/record-in-result` says the field states "the names of its failed clean-up actions", so adding tree Action names could be read as contradicting it; the new requirement says it adds to the field. A rewording of the run-class sentence to cover both is possible and was offered, not done.
+- **Not decided (still open):** a naming scheme for non-standard node types.
+
+### Non-standard node types must be URIs, 2026-11-28
+
+Decision 12 of the owner's request (the last tree gap). Owner choices: "Non-standard types must be URIs (Recommended)", then "Yes, write exactly this (Recommended)". `status: proposed`. Gate stage 1: 588 records (586 + 1 requirement + 1 test), no findings.
+
+- **New `/req/behavior-tree-json/type-form`:** "A node SHALL state its type as one of `Sequence`, `Fallback`, `Condition` and `Action`, or as a URI as defined by RFC 3986." Test `/conf/behavior-tree-json/type-form` (includes `Parallel` as a non-conforming bare name). Added to the class lists after `type-names`. `/per/behavior-tree/node-type` (a node MAY have a type this standard does not define) and `type-names` are unchanged.
+- **Effect:** a bare name other than the four, such as `Parallel`, is reserved for the standard's own later use; profile types must be URIs.
+- **Not decided (still open):** how a profile publishes the meaning of its types; relative references are not allowed (the wording says URI).
+
+**Baseline re-keyed, 2026-11-28 (after the Scope sentence).** Owner said "Yes, re-key the 35 entries (Recommended)". Only the line keys of the one `STANDOC_7` message changed; `document/baseline.json` has 52 entries. Re-run in a copy on all changes of the day: 588 records; no unexpected messages, none missing; the stage 2 gate exits 0.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/core/conformance-claim
+status: proposed
+statement: An implementation SHALL state the conformance classes of this standard that it claims.

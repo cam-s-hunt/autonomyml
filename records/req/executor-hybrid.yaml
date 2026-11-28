@@ -24,3 +24,4 @@ requirements:
   - /req/executor-hybrid/outcome-before-timeout
   - /req/executor-hybrid/leave-stops
   - /req/executor-hybrid/leave-cancels
+  - /req/executor-hybrid/result-clean-up

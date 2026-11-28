@@ -52,3 +52,4 @@ requirements:
   - /req/executor-start/cancel-in-start-status
   - /req/executor-start/kinds-supported
   - /req/executor-start/unsupported-kind
+  - /req/executor-start/conformance-declaration

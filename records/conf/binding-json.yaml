@@ -11,3 +11,4 @@ tests:
   - /conf/binding-json/system
   - /conf/binding-json/data-streams
   - /conf/binding-json/control-streams
+  - /conf/binding-json/conforms-to

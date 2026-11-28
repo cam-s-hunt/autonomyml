@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/data-error-cause
+status: proposed
+statement: An executor SHALL record the local name of the data stream as the cause of a run of a behavior tree that ends under /req/executor-tree/data-error-fail.

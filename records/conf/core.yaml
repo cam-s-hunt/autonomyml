@@ -1,7 +1,8 @@
-# PROPOSED, EMPTY. Conformance class for /req/core; it lists no tests because the requirements class has no requirements.
+# Conformance class for /req/core.
 kind: conformance_class
 id: /conf/core
 title: Core
 status: proposed
 target: /req/core
-tests: []
+tests:
+  - /conf/core/conformance-claim

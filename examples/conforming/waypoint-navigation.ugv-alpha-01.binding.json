@@ -1,6 +1,7 @@
 {
   "uniqueId": "https://example.org/autonomyml/bindings/waypoint-navigation.ugv-alpha-01",
   "version": "1.0.0",
+  "conformsTo": ["/conf/binding-json"],
   "specification": {
     "href": "https://example.org/autonomyml/specifications/waypoint-navigation",
     "uniqueId": "https://example.org/autonomyml/specifications/waypoint-navigation",

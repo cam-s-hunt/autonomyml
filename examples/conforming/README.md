@@ -1,6 +1,6 @@
 # Conforming example (proposal, not validated)
 
-`waypoint-navigation.spec.json` and `waypoint-navigation.ugv-alpha-01.binding.json` re-express the simple ground-rover example (`../ground-rover/waypoint-navigation.*`) in the shapes decided so far (all `status: proposed` records under `records/`). The earlier examples in the other folders are untouched and do **not** conform.
+`waypoint-navigation.spec.json` and `waypoint-navigation.ugv-alpha-01.binding.json` re-express the simple ground-rover example (`../ground-rover/waypoint-navigation.*`) in the shapes decided so far (all `status: proposed` records under `records/`). The earlier examples in the other folders are untouched and do **not** conform. Each file states a `conformsTo` member (the core rule of 2026-11-28) with the relative class identifier it claims, `/conf/specification-json` or `/conf/binding-json`; the full identifiers (URIs) are not available because the namespace is unregistered.
 
 **Not checked:** the documents were checked only by a hand-written structural script (members present, names unique, targets exist, binding keys match the specification). The CEL conditions were not type-checked, the SWE Common components were not validated against the pinned schemas, and the identifiers (`example.org` URIs) are placeholders; none is an assigned identifier.
 
@@ -46,3 +46,17 @@ Re-expresses `../aerial-uxs/takeoff-survey-and-rtl.*`. Same checks as above (str
 7. **Boolean fields need no declaration.** `armed` and `transectCaptureComplete` are read without a `fields` entry because only quantities and arrays are declared; the `payload` stream therefore has no `fields` member. Scalar results (`wind`, `battery`) omit `path`.
 8. **Camera and RTL home are placeholders.** The camera command shape (`trigger`) and the RTL command parameters are invented to have something to send; the earlier `onHaltAction` loiter and camera-stop payloads are dropped, and a camera stop is an exit action of `Survey`.
 9. **Which command is "latest" on a shared stream** (open in the decision record) matters here: `rtl` is read in both return states, and `trajectory` may hold an old command from an earlier run.
+
+## Tree and hybrid examples (added 2026-11-28; proposal, not validated)
+
+- `waypoint-tree.spec.json` and `waypoint-tree.ugv-alpha-01.binding.json`: a **standalone behavior tree** (top-level `tree`, no `states` or `initial`). The root is a Sequence named `Mission` of a Condition (`PoseValid`) and an Action (`DriveToWaypoint`), with one postcondition.
+- `two-waypoint-hybrid.spec.json` and `two-waypoint-hybrid.ugv-alpha-01.binding.json`: a **hybrid**. The state `Patrol` is of kind `behaviorTree` (a Sequence of two Actions, `FirstLeg` and `SecondLeg`, on one control stream) with `onSuccess` (`Arrived`), `onFailure` (`SafeHold`), an invariant and a timeout; `SafeHold` is a command state and the other two states are terminal.
+- Each file states `conformsTo` and uses only the four node types the standard defines. They were checked only by a hand-written structural script (names unique, node rules, targets and streams exist, binding keys match); the CEL conditions were not type-checked, the SWE Common components were not validated, and the identifiers are placeholders.
+
+**What writing them showed (gaps; items 1 and 2 were then decided to be by design, 2026-11-28: a behavior that needs a timeout, invariants or clean-up uses a state of kind behavior tree inside a state machine):**
+
+1. **A standalone tree has no safe stop.** A tree has no exit actions, so when `DriveToWaypoint` fails or the run is halted, nothing sends the hold command. A Fallback that ends in a hold Action would make the run report SUCCESS. The hybrid avoids this because `onFailure` routes to the `SafeHold` state.
+2. **A standalone tree has no timeout and no invariant.** Both belong to states, so a tree whose Action never finishes runs until cancelled. The hybrid's `Patrol` state has an invariant and a timeout.
+3. **A Condition guards only the moment it is evaluated.** After `PoseValid` returns SUCCESS the Sequence resumes at the running Action and does not check it again (decided: resume at the RUNNING child). Continuous guarding needs an invariant, which only a state can have.
+4. **Constant parameters again:** both waypoints are written into the document, as in the earlier examples.
+5. **The cause of a successful standalone tree run is the root's name** (`Mission`), which says nothing about what was achieved; the postcondition carries that.

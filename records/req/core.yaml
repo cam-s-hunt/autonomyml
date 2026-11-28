@@ -1,9 +1,10 @@
-# PROPOSED, EMPTY. The identifier /req/core is the one named in ogcspec.gate.toml. The subject was chosen by the owner
-# on 2026-11-12 ("Implementation of the standard"); the term "implementation" is not yet defined. No requirements yet.
+# The common base of every class. Its one requirement applies to anything that claims conformance (decision 2026-11-28).
+# The subject was chosen by the owner on 2026-11-12 ("Implementation of the standard").
 kind: requirements_class
 id: /req/core
 title: Core
 status: proposed
 subject: Implementation of the standard
 inherit: []
-requirements: []
+requirements:
+  - /req/core/conformance-claim

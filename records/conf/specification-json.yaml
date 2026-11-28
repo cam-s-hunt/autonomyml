@@ -36,3 +36,4 @@ tests:
   - /conf/specification-json/postconditions
   - /conf/specification-json/postcondition-name
   - /conf/specification-json/postcondition-condition
+  - /conf/specification-json/conforms-to

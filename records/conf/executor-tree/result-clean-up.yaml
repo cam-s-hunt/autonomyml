@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-tree/result-clean-up
+status: proposed
+target: /req/executor-tree/result-clean-up
+purpose: Verify that a tree run lists in `failedCleanUp` the Actions whose cancel failed during a halt, and nothing otherwise.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is a Sequence of two Actions with names, each sending a command.
+  - Start a run, leave the command of the first Action EXECUTING, and cancel the run's command; let the cancel of the command of the first Action be accepted. Read the CommandResult of the run and check that `failedCleanUp` is an empty array.
+  - Repeat with the control stream rejecting the cancel of the command of the first Action, and check that `failedCleanUp` holds the name of the first Action.
+  - Repeat with a cancel that cannot be sent, and check the same.
+  - Repeat with a run that ends without a halt, because the root returns SUCCESS or FAILURE, and check that `failedCleanUp` is an empty array.

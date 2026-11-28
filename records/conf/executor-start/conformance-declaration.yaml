@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-start/conformance-declaration
+status: proposed
+target: /req/executor-start/conformance-declaration
+purpose: Verify that an executor lists the conformance classes it claims in the conformance declaration of its API.
+steps:
+  - Identify the API on which the executor accepts run requests and the conformance classes of this standard that the executor claims.
+  - Retrieve the conformance declaration of the API.
+  - Check that its member `conformsTo` lists each of those conformance classes.

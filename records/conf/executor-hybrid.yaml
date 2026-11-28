@@ -17,3 +17,4 @@ tests:
   - /conf/executor-hybrid/outcome-before-timeout
   - /conf/executor-hybrid/leave-stops
   - /conf/executor-hybrid/leave-cancels
+  - /conf/executor-hybrid/result-clean-up

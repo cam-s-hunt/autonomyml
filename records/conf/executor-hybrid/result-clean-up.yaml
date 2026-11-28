@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-hybrid/result-clean-up
+status: proposed
+target: /req/executor-hybrid/result-clean-up
+purpose: Verify that a hybrid run lists in `failedCleanUp`, after the failed exit actions, the tree Actions whose cancel failed when the run left their state. This adds names to the field that the run class already fills with failed exit actions.
+steps:
+  - Use a capability specification with a state of kind behavior tree whose root is an Action, and an exit action on that state.
+  - Bring the run to the state, leave the command of the Action EXECUTING, and cause the run to leave the state by a transition; let the control stream reject the cancel of the command of the Action. End the run and check that `failedCleanUp` holds the name of the Action.
+  - Repeat with the exit action also failing, and check that its name comes first and the name of the Action after it.
+  - Repeat with the state left by a timeout and with the run halted while in the state, and check the same.
+  - Repeat with a cancel that is accepted, and check that the name of the Action is not listed.

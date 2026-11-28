@@ -1,6 +1,7 @@
 {
   "uniqueId": "https://example.org/autonomyml/specifications/takeoff-survey-and-rtl",
   "version": "1.0.0",
+  "conformsTo": ["/conf/specification-json"],
   "dataStreams": {
     "pose": {
       "maxAge": {

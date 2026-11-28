@@ -1,6 +1,7 @@
 {
   "uniqueId": "https://example.org/autonomyml/specifications/waypoint-navigation",
   "version": "1.0.0",
+  "conformsTo": ["/conf/specification-json"],
   "dataStreams": {
     "pose": {
       "maxAge": { "type": "Quantity", "definition": "https://example.org/autonomyml/def/MaximumAge", "uom": { "code": "s" }, "value": 1.0 },

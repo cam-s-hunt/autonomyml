@@ -1,0 +1,21 @@
+{
+  "uniqueId": "https://example.org/autonomyml/bindings/two-waypoint-hybrid.ugv-alpha-01",
+  "version": "1.0.0",
+  "conformsTo": [
+    "/conf/binding-json"
+  ],
+  "specification": {
+    "href": "https://example.org/autonomyml/specifications/two-waypoint-hybrid",
+    "uniqueId": "https://example.org/autonomyml/specifications/two-waypoint-hybrid",
+    "version": "1.0.0"
+  },
+  "system": "urn:ogc:def:system:ugv-alpha-01",
+  "dataStreams": {
+    "pose": "https://csapi.example.org/ogcapi/datastreams/ugv-alpha-01-gnss-ins-pose",
+    "velocity": "https://csapi.example.org/ogcapi/datastreams/ugv-alpha-01-twist"
+  },
+  "controlStreams": {
+    "navigate": "https://csapi.example.org/ogcapi/controlstreams/ugv-alpha-01-nav2d",
+    "hold": "https://csapi.example.org/ogcapi/controlstreams/ugv-alpha-01-hold"
+  }
+}

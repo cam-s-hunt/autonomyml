@@ -19,6 +19,8 @@ requirements:
   - /req/executor-tree/fallback-status
   - /req/executor-tree/resume
   - /req/executor-tree/condition-status
+  - /req/executor-tree/data-error-fail
+  - /req/executor-tree/data-error-cause
   - /req/executor-tree/action-send
   - /req/executor-tree/action-running
   - /req/executor-tree/action-success
@@ -35,8 +37,10 @@ requirements:
   - /req/executor-tree/cause-failure
   - /req/executor-tree/cause-postcondition
   - /req/executor-tree/result-record
+  - /req/executor-tree/result-clean-up
   - /req/executor-tree/result-schema
   - /req/executor-tree/halt-cancel
   - /req/executor-tree/halt-end
+  - /req/executor-tree/halt-second
   - /req/executor-tree/halt-status
   - /req/executor-tree/cause-halt

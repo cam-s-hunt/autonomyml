@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/behavior-tree-json/type-form
+status: proposed
+statement: "A node SHALL state its type as one of `Sequence`, `Fallback`, `Condition` and `Action`, or as a URI as defined by RFC 3986."

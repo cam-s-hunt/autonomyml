@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-tree/halt-second
+status: proposed
+target: /req/executor-tree/halt-second
+purpose: Verify that an executor ignores a second halt of a tree run.
+steps:
+  - Use a standalone behavior-tree capability specification whose root is an Action that sends a command.
+  - Start a run, leave the command of the Action EXECUTING, and cancel the run's command.
+  - While the executor has not yet reported the run as ended, cancel the command of the run again.
+  - Check that the executor takes no further action because of the second cancel and that the run ends once, as halted.

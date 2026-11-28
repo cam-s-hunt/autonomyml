@@ -1,0 +1,8 @@
+kind: abstract_test
+id: /conf/core/conformance-claim
+status: proposed
+target: /req/core/conformance-claim
+purpose: Verify that an implementation states the conformance classes of this standard that it claims.
+steps:
+  - Identify the implementation and the conformance classes of this standard that it claims.
+  - Check that the implementation states each of them.

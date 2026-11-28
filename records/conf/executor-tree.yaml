@@ -13,6 +13,8 @@ tests:
   - /conf/executor-tree/fallback-status
   - /conf/executor-tree/resume
   - /conf/executor-tree/condition-status
+  - /conf/executor-tree/data-error-fail
+  - /conf/executor-tree/data-error-cause
   - /conf/executor-tree/action-send
   - /conf/executor-tree/action-running
   - /conf/executor-tree/action-success
@@ -29,8 +31,10 @@ tests:
   - /conf/executor-tree/cause-failure
   - /conf/executor-tree/cause-postcondition
   - /conf/executor-tree/result-record
+  - /conf/executor-tree/result-clean-up
   - /conf/executor-tree/result-schema
   - /conf/executor-tree/halt-cancel
   - /conf/executor-tree/halt-end
+  - /conf/executor-tree/halt-second
   - /conf/executor-tree/halt-status
   - /conf/executor-tree/cause-halt

@@ -1,0 +1,85 @@
+{
+  "uniqueId": "https://example.org/autonomyml/specifications/waypoint-tree",
+  "version": "1.0.0",
+  "conformsTo": [
+    "/conf/specification-json"
+  ],
+  "dataStreams": {
+    "pose": {
+      "maxAge": {
+        "type": "Quantity",
+        "definition": "https://example.org/autonomyml/def/MaximumAge",
+        "uom": {
+          "code": "s"
+        },
+        "value": 1.0
+      },
+      "fields": [
+        {
+          "path": "lat",
+          "uom": {
+            "code": "deg"
+          }
+        },
+        {
+          "path": "lon",
+          "uom": {
+            "code": "deg"
+          }
+        }
+      ]
+    }
+  },
+  "controlStreams": [
+    "navigate"
+  ],
+  "tree": {
+    "type": "Sequence",
+    "name": "Mission",
+    "children": [
+      {
+        "type": "Condition",
+        "name": "PoseValid",
+        "condition": "pose.result.lat >= -90.0 && pose.result.lat <= 90.0"
+      },
+      {
+        "type": "Action",
+        "name": "DriveToWaypoint",
+        "controlStream": "navigate",
+        "parameters": {
+          "type": "Vector",
+          "definition": "http://www.opengis.net/def/property/OGC/0/PlatformLocation",
+          "referenceFrame": "http://www.opengis.net/def/crs/EPSG/0/4326",
+          "coordinates": [
+            {
+              "name": "lat",
+              "type": "Quantity",
+              "definition": "http://www.opengis.net/def/axis/OGC/1/lat",
+              "axisID": "Lat",
+              "uom": {
+                "code": "deg"
+              },
+              "value": 50.0
+            },
+            {
+              "name": "lon",
+              "type": "Quantity",
+              "definition": "http://www.opengis.net/def/axis/OGC/1/lon",
+              "axisID": "Lon",
+              "uom": {
+                "code": "deg"
+              },
+              "value": 8.0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "postconditions": [
+    {
+      "name": "AtTarget",
+      "condition": "pose.result.lat - 50.0 < 0.00002 && 50.0 - pose.result.lat < 0.00002 && pose.result.lon - 8.0 < 0.00002 && 8.0 - pose.result.lon < 0.00002"
+    }
+  ]
+}
