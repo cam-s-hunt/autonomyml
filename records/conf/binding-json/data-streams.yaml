@@ -4,6 +4,7 @@ status: proposed
 target: /req/binding-json/data-streams
 purpose: Verify that a capability binding states the mapping of datastreams in the top-level member named `dataStreams`.
 steps:
+  - Retrieve the capability specification named in the member `specification` of the capability binding, and check that it conforms to the requirements class for capability specifications in JSON; if it does not, the capability binding is not a valid subject of this test.
   - Locate the top-level member named `dataStreams` of the capability binding.
   - Check that its value is an object.
   - Check that the members of the object are named with the local names of the datastreams that the capability specification declares.

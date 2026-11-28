@@ -4,5 +4,6 @@ status: proposed
 target: /req/binding/control-streams
 purpose: Verify that a capability binding maps each control stream that its capability specification declares to a control stream of its system.
 steps:
+  - Obtain the capability specification that the capability binding applies to, and check that it conforms to the requirements class for capability specifications; if it does not, the capability binding is not a valid subject of this test.
   - Identify each control stream that the capability specification declares.
   - Check that the capability binding maps it to a control stream of the system the capability binding is for.

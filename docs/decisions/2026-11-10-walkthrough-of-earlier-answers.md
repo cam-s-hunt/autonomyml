@@ -2788,3 +2788,16 @@ The review (Low) noted that a node's type was only "a name" (abstract) or "a str
 - **Reworded `/req/behavior-tree-json/node-type`** (same identifier): "...a non-empty string." Test updated.
 - **New `/req/behavior-tree-json/type-names`:** "A node of a type that this standard defines SHALL state that type as `Sequence`, `Fallback`, `Condition` or `Action`, written exactly as shown, with the same letter case." Test `/conf/behavior-tree-json/type-names`. Added to both class lists after `node-type`.
 - **Not decided (still open):** a character set or naming scheme for non-standard types (still permitted by `/per/behavior-tree/node-type`).
+
+### `action-command` states a command, not sends one (Codex review), 2026-11-28
+
+The review (Medium) noted that `/req/specification/action-command` said an action "SHALL send a command" while its class subject is the specification document, which cannot send. Owner decision: "Yes, reword exactly as shown (Recommended)". Gate stage 1: 567 records, no findings.
+
+- **Reworded `/req/specification/action-command`** (same identifier): "An entry action or an exit action SHALL state the command that it sends, with the parameters of that command stated as constant values." Test `/conf/specification/action-command` now checks that the action states a command. Actual sending stays tested in the run class (`entry-actions`, `exit-actions`).
+
+### Binding tests name their counterpart specification (Codex review), 2026-11-28
+
+The review (Medium) noted that the binding rules depend on "its capability specification" while the tests did not say how the tester obtains it or that it must conform. Owner decision: "Add a precondition step to the tests that need it (Recommended)". Test steps only; no requirement changed. Gate stage 1: 567 records, no findings.
+
+- **Changed:** `/conf/binding/data-streams`, `/conf/binding/control-streams`, `/conf/binding-json/data-streams` and `/conf/binding-json/control-streams` each begin with a step to obtain the specification the binding applies to (the JSON tests: the one named in the member `specification`) and check that it conforms to the specification class (the JSON class for the JSON tests); a binding paired with a non-conforming specification is not a valid subject of the test.
+- **Not changed:** the run-class tests, which also consume specification declarations; they already begin from a valid specification.
