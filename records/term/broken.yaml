@@ -1,0 +1,6 @@
+kind: term
+id: /term/broken
+status: proposed
+term: broken
+definition: of an invariant or a postcondition, not holding, which is the case when its condition evaluates to false or reads no observation.
+note: NOTE  An evaluation error counts as reading no observation. A postcondition is evaluated when a run ends with the ending succeed; an invariant while its state is active.

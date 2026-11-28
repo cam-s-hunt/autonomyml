@@ -2812,3 +2812,20 @@ The review (Medium) noted that five requirements were written about "the control
 - **`/req/executor-run/result-schema` and `/req/executor-tree/result-schema`** (identical wording): "...on a control stream whose result schema is a DataRecord with a field named `cause` of type Text and a field named `failedCleanUp` that is a DataArray whose elements are Text."
 - **Effect:** the stream is part of the executor's conformance claim; whoever provides the service for that stream must meet these properties for the executor to conform.
 - **Permissions in no class:** not raised again; settled earlier as by design (gate rule M003 refuses permissions in a class list).
+
+### Terms review: state machine and reading a field (Codex review), 2026-11-28
+
+Two of five items in the review's terms group, taken one at a time. Gate stage 1: 567 records, no findings. Stage 2 not re-run; term notes move line numbers in the document build, so the baseline may need re-keying again (will ask).
+
+- **`/term/state-machine` reworded** (owner: "Yes, reword exactly as shown (Recommended)"): definition now "behavior defined as a set of states and the transitions between them, including terminal states." (it said "which ends in a terminal state"); the note is now two notes, the second: "A run of a state machine ends when it enters a terminal state, when it is halted, or when a failure is cleaned up; the last two end it in no terminal state."
+- **`/term/read` note extended** (owner: "Naming the field counts, even inside has() (Recommended)"): added "A condition reads a field of an observation when its expression names that field, including as the argument of a presence check." Effect: a required field that an observation omits fails the run under `data-error` even when the condition only checks presence; a condition on an optional field is unaffected. Wording is the sentence summarised on the card. `/conf/executor-run/data-error` gained one trial (a condition that names the field only as the argument of a presence check).
+- **Still open from the terms group:** the age rule for a control stream's last command; "not a number"; the definition of "broken".
+
+- **`/term/no-observation` note extended** (owner: "A command never goes stale (Recommended)"): added "Only a data stream has a maximum age; the last command that the run has sent on a control stream is never too old, and is absent only if the run has not yet sent a command on that stream." Term note only; gate stage 1: 567 records, no findings. Not decided: a way to age commands out.
+
+- **`/term/no-observation` definition reworded** (owner: "Yes, reword exactly as shown (Recommended)"): "is not a number" is now "is the floating-point value NaN". Text, category and Boolean values are never absent for not being numbers. Term only; the test already supplies a NaN. Gate stage 1: 567 records, no findings.
+
+- **New `/term/broken`** (owner: "Yes, write exactly this (Recommended)"): "of an invariant or a postcondition, not holding, which is the case when its condition evaluates to false or reads no observation." Note: an evaluation error counts as reading no observation; a postcondition is evaluated when a run ends with the ending succeed, an invariant while its state is active. The notes of `/term/invariant` and `/term/postcondition` now point to "the requirements classes for executors" for evaluation timing (they pointed to the requirements class for capability specifications, which has none). No requirement or test changed. Gate stage 1: 568 records, no findings.
+- **Terms group of the review: done** (state machine, read, control-stream age, NaN, broken).
+
+**Baseline re-keyed again, 2026-11-28.** Owner said "Yes, re-key 30 and add 1 (Recommended)". The term changes moved 30 line-number keys of the one message (`STANDOC_7`, "element term not allowed here; expected the element end-tag"), and the new term `/term/broken` adds one more instance of it. `document/baseline.json` now has 51 entries (was 50). Re-run in a copy: 568 records; unexpected messages are exactly the three known ones (`/conf/core`, `/req/core`, `OGC_14` submitters); none missing.

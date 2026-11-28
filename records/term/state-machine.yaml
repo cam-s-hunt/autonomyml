@@ -2,5 +2,7 @@ kind: term
 id: /term/state-machine
 status: proposed
 term: state machine
-definition: behavior defined as a set of states and the transitions between them, which ends in a terminal state.
-note: NOTE  A state machine is one of the two kinds of behavior a capability specification can define; the other is a behavior tree.
+definition: behavior defined as a set of states and the transitions between them, including terminal states.
+note: 'NOTE 1  A state machine is one of the two kinds of behavior a capability specification can define; the other is a behavior tree.
+
+  NOTE 2  A run of a state machine ends when it enters a terminal state, when it is halted, or when a failure is cleaned up; the last two end it in no terminal state.'

@@ -3,4 +3,4 @@ id: /term/read
 status: proposed
 term: read
 definition: of a condition, to name in its expression the local name of a data stream or a control stream.
-note: NOTE  A condition that names a local name reads that stream whether or not the value is used by the result of the condition.
+note: NOTE  A condition that names a local name reads that stream whether or not the value is used by the result of the condition. A condition reads a field of an observation when its expression names that field, including as the argument of a presence check.
