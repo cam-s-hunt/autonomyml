@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-start/postcondition-order
+status: proposed
+target: /req/executor-start/postcondition-order
+purpose: Verify which broken postcondition an executor records as the cause when several are broken.
+steps:
+  - Use a capability specification with two postconditions stated in order, of a kind that the executor supports. Where it supports state machines, use a terminal state with the ending succeed; where it supports behavior trees, use a tree whose root returns SUCCESS.
+  - Bring a run to the point at which its postconditions are evaluated, with both postconditions broken.
+  - Read the record of the run.
+  - Check that its cause is the name of the postcondition stated first.
+  - Repeat with three postconditions stated in order, the first holding and the second and third broken, and check that the cause is the name of the second.

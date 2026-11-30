@@ -2947,3 +2947,28 @@ The owner asked to check the references, then (after a second request) for all d
 **Baseline (owner: "Yes: re-key the 35 and accept the new message (Recommended)"):** the 35 `STANDOC_7` line keys re-keyed again; one new accepted entry `X010:MODSPEC_2:/req/executor-start` (the build tool noting a prerequisite outside the document, as chosen). `document/baseline.json` now has 53 entries. Re-run in a copy: 588 records; no unexpected messages, none missing; the stage 2 gate exits 0.
 
 - **Not decided (still open):** whether any open RFC erratum (4942, 9147) should be tracked; the Part 2 class identifiers were read from the published HTML, not from the OGC register; the conformance class `/conf/executor-start` now derives dependencies on the Part 2 conformance classes (the emitter wrote none, `conformance-classes.adoc` has no `conformsTo` line for Part 2; not checked further).
+
+### Second independent review (Codex, three lenses), 2026-11-30
+
+Reviewers saw only the records, gate config, owner description and checklist (comments stripped). About 60 findings. Each is checked against the records before it is raised; the owner decides each one on a card. Settled items (SensorML composition, resource coordination, publication, profile versus base choices, the four unlisted permissions) are not re-raised.
+
+**Finding 1, checked: start boundary for a standalone tree (real).** `/req/executor-start/no-early-entry`, `cancel-in-start` and `cancel-in-start-status` spoke only of entering a state. A standalone tree has no states, so its first evaluation and an early cancel were not covered. (The reviewers' related claim that the hybrid's inherited `begin-initial` conflicts with a standalone tree was not confirmed: the tree class does not inherit the run class, so `begin-initial` never reaches a standalone tree.)
+
+- **Owner decision:** "One shared boundary: the first evaluation (Recommended)", then "Yes, write them as shown (Recommended)" to the exact wording.
+- **Changed (six records, identifiers unchanged):**
+  - `no-early-entry`: "An executor SHALL NOT begin a run before every check in this class has passed. A run begins when the executor enters its initial state or, for a behavior tree that is not in a state, evaluates its root node."
+  - `cancel-in-start`: "...cancelled before the run begins, enter no state, evaluate no node and perform no action."
+  - `cancel-in-start-status`: "...cancelled before the run begins, report no status code other than CANCELED."
+  - The three tests follow: "before the run begins"; "enters no state, evaluates no node and sends no command"; "sent none, entered no state and evaluated no node".
+- **No new term** (the boundary is spelled out in the rule).
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0 against the 53-entry baseline (no re-key needed).
+- **Not decided (still open):** the other review findings (tree class not inheriting the run class's shared rules; `invariant-response` versus `invariants-before-transitions`; event tests after the root has finished; halt with an unsendable cancel; cause attribution for extension leaves; `exclusive` and `input-forms` placement; `conformsTo` completeness; data-error fixture; hybrid clean-up; test-fidelity items). Reports: scratchpad `review2/out-*.md`.
+
+**Finding 2, checked: shared data and postcondition rules did not reach a standalone tree (real).** The tree class inherits only `/req/core` and `/req/executor-start`; four rules that define when a condition reads no observation, and which broken postcondition is named, lived in `/req/executor-run`, so only state machines and hybrids got them. The reviewers named five; the fifth (a condition that reads no observation is not met) is already covered for trees by `/req/executor-tree/condition-status` (status FAILURE), so only four moved.
+
+- **Owner decisions:** "Move them to the start class, shared by all (Recommended)", then "Yes, move these four as shown (Recommended)" to the identifiers and wording.
+- **Moved (identifiers changed, old ones removed from `/req/executor-run` and `/conf/executor-run`, new ones appended to `/req/executor-start` and `/conf/executor-start`):** `observation-age`, `evaluation-error`, `composite-no-observation`, `postcondition-order`. Statements of the first, second and fourth are unchanged. `composite-no-observation` now ends "...except where the field is one that the result schema does not mark optional and the value omits it or sets it to null, which is a data error." (it no longer names `/req/executor-run/data-error`).
+- **Tests:** made neutral about states: "Where the executor supports state machines..." and, for `evaluation-error`, a repeat for a tree whose Condition gives a CEL error (status FAILURE, not a data error); `postcondition-order` evaluates "the point at which its postconditions are evaluated" for either kind; `composite-no-observation` names both data-error rules.
+- **Effect:** a standalone tree executor must now follow all four; the hybrid inherits each once. A run-only executor is unchanged.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged (53 entries; nothing unexpected or missing).
+- **Not decided:** the `no-observation` rule stays in the run class (tree has `condition-status`); the wording of the run-class `composite` tests was not otherwise reviewed.

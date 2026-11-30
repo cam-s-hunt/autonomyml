@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-start/cancel-in-start-status
 status: proposed
-statement: An executor SHALL, when the command of a run request is cancelled before the initial state of the run is entered, report no status code other than CANCELED.
+statement: An executor SHALL, when the command of a run request is cancelled before the run begins, report no status code other than CANCELED.

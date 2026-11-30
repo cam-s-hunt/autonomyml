@@ -1,7 +1,7 @@
 kind: abstract_test
-id: /conf/executor-run/observation-age
+id: /conf/executor-start/observation-age
 status: proposed
-target: /req/executor-run/observation-age
+target: /req/executor-start/observation-age
 purpose: Verify that an executor measures the age of an observation from its phenomenonTime, or from its resultTime when it has no phenomenonTime, against its own clock.
 steps:
   - Use a capability specification with a data stream whose maximum age is a few seconds and a condition that reads it.

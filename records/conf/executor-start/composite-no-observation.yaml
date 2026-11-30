@@ -1,7 +1,7 @@
 kind: abstract_test
-id: /conf/executor-run/composite-no-observation
+id: /conf/executor-start/composite-no-observation
 status: proposed
-target: /req/executor-run/composite-no-observation
+target: /req/executor-start/composite-no-observation
 purpose: Verify that a condition that reads a whole record or array reads no observation when any part of it has no usable value.
 steps:
   - Use a capability specification with a condition that reads a whole record result, and another that reads only one field of it.
@@ -9,6 +9,6 @@ steps:
   - Check that the condition that reads the whole record is treated as reading no observation.
   - Check that the condition that reads only a valid field is not.
   - Repeat with a record in which a field the schema marks optional is omitted, and again with that field set to null.
-  - Repeat with a record in which a field the schema does not mark optional is NaN or a declared nil value, and check that the condition is treated as reading no observation and that the executor does not end the run as /req/executor-run/data-error requires.
-  - Repeat with a record in which a field the schema does not mark optional is omitted, and check that the executor ends the run as /req/executor-run/data-error requires and does not treat the condition as reading no observation.
+  - Repeat with a record in which a field the schema does not mark optional is NaN or a declared nil value, and check that the condition is treated as reading no observation and that the executor does not treat the case as a data error.
+  - Repeat with a record in which a field the schema does not mark optional is omitted, and check that the executor treats the case as a data error, as /req/executor-run/data-error or /req/executor-tree/data-error-fail requires, and does not treat the condition as reading no observation.
   - Repeat with an array result in which one element is missing, read whole.

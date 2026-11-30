@@ -54,4 +54,8 @@ requirements:
   - /req/executor-start/cancel-in-start-status
   - /req/executor-start/kinds-supported
   - /req/executor-start/unsupported-kind
+  - /req/executor-start/observation-age
+  - /req/executor-start/evaluation-error
+  - /req/executor-start/composite-no-observation
+  - /req/executor-start/postcondition-order
   - /req/executor-start/conformance-declaration

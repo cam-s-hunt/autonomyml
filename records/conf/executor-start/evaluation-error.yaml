@@ -1,0 +1,13 @@
+kind: abstract_test
+id: /conf/executor-start/evaluation-error
+status: proposed
+target: /req/executor-start/evaluation-error
+purpose: Verify that a condition that passes the start type check but gives a CEL error when it is evaluated is treated as reading no observation.
+steps:
+  - Where the executor supports state machines, use a capability specification with a state that has a transition, an invariant and a postcondition whose conditions divide a value read from a data stream by another value read from the same stream, and that pass the start type check.
+  - Start a run and report an observation in which the divisor is zero, so that evaluating each condition gives a CEL error.
+  - Check that the executor takes no transition on the condition that gives the error.
+  - Check that the executor treats the invariant as broken and takes its response.
+  - Bring a second run to a terminal state with the ending succeed with the divisor zero, and check that the executor treats the postcondition as broken and ends the run with the ending fail.
+  - Check that the executor does not end the run as a data error and records no data stream as the cause for the error.
+  - Where the executor supports behavior trees, repeat with a behavior tree whose node of type Condition gives a CEL error when it is evaluated, and check that the executor treats that condition as reading no observation, as shown by the status FAILURE of the node, and does not end the run as a data error.

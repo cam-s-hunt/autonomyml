@@ -16,8 +16,6 @@ tests:
   - /conf/executor-run/no-wait
   - /conf/executor-run/cancel-on-leave
   - /conf/executor-run/no-observation
-  - /conf/executor-run/observation-age
-  - /conf/executor-run/evaluation-error
   - /conf/executor-run/transitions-first
   - /conf/executor-run/timeout
   - /conf/executor-run/invariants-checked
@@ -67,8 +65,6 @@ tests:
   - /conf/executor-run/postcondition-check
   - /conf/executor-run/postcondition-fail
   - /conf/executor-run/postcondition-no-observation
-  - /conf/executor-run/composite-no-observation
   - /conf/executor-run/cause-postcondition
-  - /conf/executor-run/postcondition-order
   - /conf/executor-run/entry-actions-order
   - /conf/executor-run/exit-actions-order

@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-start/no-early-entry
 status: proposed
-statement: An executor SHALL NOT enter any state of a run before every check in this class has passed.
+statement: An executor SHALL NOT begin a run before every check in this class has passed. A run begins when the executor enters its initial state or, for a behavior tree that is not in a state, evaluates its root node.
