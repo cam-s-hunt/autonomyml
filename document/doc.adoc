@@ -47,6 +47,12 @@ A standalone behavior tree is the simple form: it has no timeout, no invariants 
 
 This part does not define process composition (connecting the output of one process to the input of another), the coordination of resources between executors, or the publication and discovery of capabilities.
 
+This part builds on the standards listed under Normative references.
+
+A run is a command on a control stream of an OGC API - Connected Systems - Part 2 service <<OGC-23-002>>. An executor reads data from the datastreams of that service and sends commands to its control streams, and the executor classes depend on the control stream and datastream classes of Part 2. The systems that a capability binding names are resources of OGC API - Connected Systems - Part 1 <<OGC-23-001>>, whose systems are described with SensorML 3.0 <<OGC-23-000>>; this part does not otherwise depend on SensorML. Data components in specifications and bindings use SWE Common 3.0 JSON in full form <<OGC-24-014>>. Conditions are written in the Common Expression Language <<CEL>>. Documents are JSON texts <<RFC-8259>>, and identities, system names, stream addresses and the types of nodes that this part does not define are URIs <<RFC-3986>>.
+
+The terms of this part are to be mapped to SOSA/SSN <<W3C-SOSA-SSN>>, the Basic Formal Ontology <<ISO-IEC-21838-2>> and the Common Core Ontologies <<CCO>>. The run rules for state machines are modelled on the run-time semantics of State Chart XML <<W3C-SCXML>>. PROV-O <<W3C-PROV-O>> is cited for provenance. No requirement of this part depends on PROV-O, SCXML, BFO or CCO yet.
+
 == Conformance
 OWNER: describe how conformance to this standard is claimed.
 
@@ -67,9 +73,9 @@ include::conformance-classes.adoc[]
 * [[[W3C-SOSA-SSN,W3C SOSA/SSN]]], Semantic Sensor Network Ontology, W3C Recommendation, 2017-10-19 (https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/). NOTE: a 2023 Edition working draft is in development and is not cited.
 * [[[ISO-IEC-21838-2,ISO/IEC 21838-2:2021]]], Information technology – Top-level ontologies (TLO) – Part 2: Basic Formal Ontology (BFO), edition 1, 2021-11-30. NOTE: the free BFO file on GitHub differs from the ISO insert; the ISO edition is the one cited.
 * [[[CCO,Common Core Ontologies]]], Common Core Ontologies, release tag v2.2, 2026-08-14, tag commit 0bc7d33e1bc09fd4693366119ab4e03cb0340042. NOTE: the CCO IRIs redirect to a moving branch; the tag commit is the pin.
-* [[[CEL,CEL]]], Common Expression Language specification, release v0.26.0, commit 21ec6f4e52e8d694687ff9ed7408d3eccbb955d7 (https://github.com/google/cel-spec)
-* [[[RFC-3986,IETF RFC 3986]]], Uniform Resource Identifier (URI): Generic Syntax, IETF RFC 3986
-* [[[RFC-8259,IETF RFC 8259]]], The JavaScript Object Notation (JSON) Data Interchange Format, IETF RFC 8259
+* [[[CEL,CEL]]], Common Expression Language specification, release v0.26.0, 2026-11-09, commit 21ec6f4e52e8d694687ff9ed7408d3eccbb955d7 (https://github.com/google/cel-spec)
+* [[[RFC-3986,IETF RFC 3986]]], Uniform Resource Identifier (URI): Generic Syntax, IETF RFC 3986 (STD 66)
+* [[[RFC-8259,IETF RFC 8259]]], The JavaScript Object Notation (JSON) Data Interchange Format, IETF RFC 8259 (STD 90), as published; erratum 5318, which would exclude the unescaped solidus from strings, is not applied.
 
 // The terms clause MUST be marked as below: without `heading=terms and definitions` Metanorma does not recognise it
 // and the compile aborts once term records are emitted. emit.py writes terms.adoc only when there are term records,

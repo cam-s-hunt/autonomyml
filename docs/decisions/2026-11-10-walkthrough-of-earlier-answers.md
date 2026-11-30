@@ -2927,3 +2927,23 @@ Decision 12 of the owner's request (the last tree gap). Owner choices: "Non-stan
 - **Not decided (still open):** how a profile publishes the meaning of its types; relative references are not allowed (the wording says URI).
 
 **Baseline re-keyed, 2026-11-28 (after the Scope sentence).** Owner said "Yes, re-key the 35 entries (Recommended)". Only the line keys of the one `STANDOC_7` message changed; `document/baseline.json` has 52 entries. Re-run in a copy on all changes of the day: 588 records; no unexpected messages, none missing; the stage 2 gate exits 0.
+
+### Normative references checked and wired in, 2026-11-28
+
+The owner asked to check the references, then (after a second request) for all decisions on a card, one at a time, then to wire in the references.
+
+**Check (research agent, public web; reports `refs-check.md` and `rfc-errata.md` in the scratchpad, not in the repository):** all 12 entries are accurate. OGC 23-000, 23-001, 23-002 and 24-014: numbers, versions and dates match the document covers (approved 2025-06-02, published 2025-07-16; the OGC listing page shows no dates). SOSA/SSN 2017 correct; the 2023 edition is still a Working Draft (latest 2026-11-19). ISO/IEC 21838-2:2021 correct, no corrigendum listed. CCO tag v2.2 points to commit 0bc7d33e… (release 2026-08-14). CEL tag v0.26.0 points to commit 21ec6f4e… (commit 2026-10-27, release 2026-11-09). RFC 3986 is STD 66, RFC 8259 is STD 90. Locally: only `OGC-23-002` and `W3C-SOSA-SSN` were cited by any record (term sources); the other ten were listed but uncited; the gate config declared no normative references.
+
+**Errata review (owner: "We need to review the errata to see if they affect what we have done"):** RFC 3986 has 18 errata (2 verified, 7 held, 1 reported, 8 rejected); none verified touches the URI grammar or definition; held 2033 is notation only; held 4942 and reported 9147 would change the language if adopted and are not applied or verified; RFC 7320 and RFC 8820 change no syntax; nothing obsoletes RFC 3986. RFC 8259 has 16 errata; verified erratum 5318 would remove the unescaped solidus from the string grammar, which read literally would make every URI in every document invalid JSON; the RFC Editor shows no verifier note; the other errata are prose, naming or numbers. Our requirements use RFC 3986 only for "a URI as defined by" and RFC 8259 only for "a JSON text whose top-level value is an object"; neither is affected.
+
+**Owner decisions (each on a card, recommendation followed unless noted):**
+1. SWE Common version: keep "3.0".
+2. CEL entry: add the release date 2026-11-09.
+3. RFC entries: "Cite RFC 8259 as published and say erratum 5318 is not applied": RFC 3986 entry gains "(STD 66)"; RFC 8259 entry gains "(STD 90), as published; erratum 5318, which would exclude the unescaped solidus from strings, is not applied." No requirement or test changed.
+4. Citations: add a "relationship to other standards" text citing all twelve references. (Done as three paragraphs inside `== Scope` instead of a separate clause: a separate clause and a sub-clause both broke the OGC section sequence, and Metanorma warned.)
+5. Connected Systems Part 2: "Make the executor start class inherit the Part 2 classes": `/req/executor-start` now lists `http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/req/controlstream` and `.../req/datastream` in `inherit` (class identifiers read from the Part 2 HTML: `/req/controlstream`, `/req/datastream`, prerequisite `/req/api-common`); `ogcspec.gate.toml` declares `[[normative_references]]` with prefix `http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/`. The run, tree and hybrid classes inherit it through the start class. Effect: conformance to the start class now implies conformance to those two Part 2 classes.
+6. Four references with no current use (SCXML, PROV-O, BFO, CCO): keep them normative; the Scope text says what each is for and that no requirement depends on them yet.
+
+**Baseline (owner: "Yes: re-key the 35 and accept the new message (Recommended)"):** the 35 `STANDOC_7` line keys re-keyed again; one new accepted entry `X010:MODSPEC_2:/req/executor-start` (the build tool noting a prerequisite outside the document, as chosen). `document/baseline.json` now has 53 entries. Re-run in a copy: 588 records; no unexpected messages, none missing; the stage 2 gate exits 0.
+
+- **Not decided (still open):** whether any open RFC erratum (4942, 9147) should be tracked; the Part 2 class identifiers were read from the published HTML, not from the OGC register; the conformance class `/conf/executor-start` now derives dependencies on the Part 2 conformance classes (the emitter wrote none, `conformance-classes.adoc` has no `conformsTo` line for Part 2; not checked further).

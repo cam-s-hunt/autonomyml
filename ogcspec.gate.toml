@@ -1,3 +1,8 @@
 records_dir = "records"
 core = "/req/core"
 core_dependency = "direct"
+
+# Declared normative reference for external `inherit` targets (owner's yes, 2026-11-28): OGC API - Connected Systems - Part 2, version 1.0.
+[[normative_references]]
+name = "OGC API - Connected Systems - Part 2"
+uri_prefix = "http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/"

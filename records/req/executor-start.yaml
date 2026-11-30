@@ -8,6 +8,8 @@ status: proposed
 subject: Executor
 inherit:
   - /req/core
+  - http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/req/controlstream
+  - http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/req/datastream
 requirements:
   - /req/executor-start/accept-request
   - /req/executor-start/run-stream-async
