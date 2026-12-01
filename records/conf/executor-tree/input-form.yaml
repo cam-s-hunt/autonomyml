@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-tree/input-form
+status: proposed
+target: /req/executor-tree/input-form
+purpose: Verify that an executor accepts a capability specification in the behavior tree form that this standard defines and rejects one that defines a behavior tree and does not conform to it.
+steps:
+  - Prepare a standalone behavior-tree capability specification that conforms to /req/behavior-tree-json, and a capability binding that conforms to /req/binding-json, and that otherwise pass every check of the start class.
+  - Send a run request that names them, and check that the executor does not reject it.
+  - Where the executor supports states of kind behavior tree, repeat with a capability specification that has a state of kind behavior tree and conforms to /req/behavior-tree-json, and check the same.
+  - Repeat with a behavior tree in which one node has no name, and check that the executor rejects the run request with the status code REJECTED.
+  - Repeat with a behavior tree in which a node of type Action lacks a member that /req/behavior-tree-json requires of it, and check the same.
+  - Where the executor supports states of kind behavior tree, repeat with a state of kind behavior tree that has no tree, and check the same.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-tree/input-form
+status: proposed
+statement: An executor SHALL accept a capability specification that conforms to /req/behavior-tree-json, and SHALL reject a run request when the capability specification defines a behavior tree and does not conform to /req/behavior-tree-json.

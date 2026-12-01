@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-tree/cause-failure
 status: proposed
-statement: An executor SHALL record the name of the node of type Action or Condition that returned FAILURE last before the root returned FAILURE as the cause of a run of a behavior tree that ends because the root returned FAILURE.
+statement: An executor SHALL record the name of the node of type Action or Condition that returned FAILURE last, which is the root itself when the root is such a node, as the cause of a run of a behavior tree that ends because the root returned FAILURE.

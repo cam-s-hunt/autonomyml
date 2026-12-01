@@ -5,6 +5,7 @@ status: proposed
 target: /req/executor-tree
 tests:
   - /conf/executor-tree/status-values
+  - /conf/executor-tree/input-form
   - /conf/executor-tree/start-evaluation
   - /conf/executor-tree/event-evaluation
   - /conf/executor-tree/sequence-order

@@ -11,6 +11,7 @@ inherit:
   - /req/executor-start
 requirements:
   - /req/executor-tree/status-values
+  - /req/executor-tree/input-form
   - /req/executor-tree/start-evaluation
   - /req/executor-tree/event-evaluation
   - /req/executor-tree/sequence-order

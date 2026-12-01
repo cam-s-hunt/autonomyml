@@ -2987,3 +2987,18 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Checked, no change:** the state-machine halt is bounded by the exit-action time limit; the hybrid `leave-cancels` rule has no "once sent" wait.
 - **Open:** how long an executor retries before a send "has failed" is left to the implementation.
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 5, checked: failure cause for a one-node tree and for extension types (one real, one left to profiles).** `/req/executor-tree/cause-failure` said the cause is the leaf that returned FAILURE "last before the root returned FAILURE", which has no answer when the root is itself the failing leaf. Separately, a leaf of a type this standard does not define has no stated cause.
+
+- **Owner decision:** "Fix (1) in the wording; leave (2) to whoever defines the type (Recommended)".
+- **Changed:** `cause-failure` now reads "...the node of type Action or Condition that returned FAILURE last, which is the root itself when the root is such a node, as the cause of a run of a behavior tree that ends because the root returned FAILURE." Its test gained a one-node tree (root a Condition that does not hold).
+- **Not changed:** `cause-halt` (with the four defined types, a running tree always has a running Action).
+- **Open (logged):** the cause recorded for a leaf of an extension node type is not defined by this part; it is for the definition of that type.
+
+**Finding 6, checked: no executor requirement tied a tree executor to the tree document form (real).** `/req/executor-start/input-forms` named only `/req/specification-json`; the tree rules live in `/req/behavior-tree-json`, which no executor requirement mentioned, so a specification with a behavior-tree state without a tree, or unnamed nodes, had no rule that an executor reject it.
+
+- **Owner decision:** "One new tree-class rule: accept it, reject non-conforming ones (Recommended)".
+- **New (identifier and wording as shown on the card):** `/req/executor-tree/input-form`: "An executor SHALL accept a capability specification that conforms to /req/behavior-tree-json, and SHALL reject a run request when the capability specification defines a behavior tree and does not conform to /req/behavior-tree-json." Test `/conf/executor-tree/input-form` (accepts a conforming standalone tree and, where supported, a hybrid; rejects with REJECTED an unnamed node, an Action missing a required member, and a behavior-tree state with no tree). Added to both class lists after `status-values`. The hybrid inherits the tree class.
+- **Open:** the hybrid has no separate rule; the state-machine side keeps its itemised checks.
+- **Not yet taken:** `/conf/specification/initial` speaks of "the states at the top level of the state machine" without saying "where the specification defines a state machine" (a tree specification would fail it).
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.

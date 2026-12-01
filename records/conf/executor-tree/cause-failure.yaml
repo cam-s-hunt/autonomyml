@@ -8,3 +8,4 @@ steps:
   - Start a run with the Condition not holding and the command of the Action failing.
   - Read the record of the run and check that its cause is the name of the Action, the leaf that returned FAILURE last.
   - Repeat with a Sequence whose first child is a Condition that does not hold, and check that the cause is the name of the Condition.
+  - Repeat with a behavior tree whose root is a single Condition that does not hold, and check that the cause is the name of that Condition.
