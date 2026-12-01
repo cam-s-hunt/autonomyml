@@ -5,5 +5,5 @@ target: /req/executor-tree/data-error-cause
 purpose: Verify that a standalone tree run that ends because of a data error records the data stream as its cause.
 steps:
   - Use a standalone behavior-tree capability specification with a Condition that reads a field of a record result that the result schema does not mark optional.
-  - Start a run and supply a result that omits the field.
+  - Supply a result that omits the field, current when the run starts, and then start a run, so that the Condition reads it when the tree is first evaluated.
   - Read the record of the run and check that its cause is the local name of the data stream.

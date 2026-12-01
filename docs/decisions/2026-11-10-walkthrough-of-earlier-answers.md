@@ -3002,3 +3002,16 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Open:** the hybrid has no separate rule; the state-machine side keeps its itemised checks.
 - **Not yet taken:** `/conf/specification/initial` speaks of "the states at the top level of the state machine" without saying "where the specification defines a state machine" (a tree specification would fail it).
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 7, two test-only defects (checked, real).** (1) `/conf/executor-tree/data-error-fail` and `data-error-cause` started the run and then supplied the malformed result; at start the Condition reads no observation and returns FAILURE, the Fallback runs its Action and, under `/req/executor-tree/resume`, never reads the Condition again, so the data-error rule was never exercised. (2) `/conf/specification/initial` spoke of "the states at the top level of the state machine" and would fail a valid tree specification.
+
+- **Owner decision:** "Yes, fix both tests as shown (Recommended)".
+- **Changed (tests only; requirements, identifiers and class lists unchanged):** the data-error tests now supply the malformed (or stale, or optional) result before the run starts, so the Condition reads it at the first evaluation; `/conf/specification/initial` now says "Where the capability specification defines a state machine..." in its purpose and first step.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0 with the finding 8 change, baseline unchanged.
+
+**Finding 8, checked: the `conformsTo` tests had no independent oracle (real).** The last step of `/conf/specification-json/conforms-to` and `/conf/binding-json/conforms-to` checked that the array "lists each conformance class ... that the document claims", and `/conf/executor-start/conformance-declaration` that the declaration lists "those conformance classes" the executor claims; what is claimed is what is listed, so the step could not fail.
+
+- **Owner decision:** "Check soundness: it passes every class it lists (Recommended)".
+- **Changed (tests only; the three statements are unchanged):** the specification and binding tests now end "Check that the [document] conforms to each conformance class that it lists, by running the abstract tests of that class and of the classes it depends on." The executor test checks that the declaration lists at least one conformance class of this standard (so an empty list is not vacuously sound; this follows from the statement's "SHALL list the classes it claims" and `/req/core/conformance-claim`) and that the executor conforms to each class listed.
+- **Open:** completeness (listing every class satisfied) is not required; a later rule could add it. The full identifier form of `conformsTo` values is still the owner's.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
