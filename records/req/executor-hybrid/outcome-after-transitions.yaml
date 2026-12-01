@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-hybrid/outcome-after-transitions
 status: proposed
-statement: An executor SHALL NOT take the target for the outcome of a behavior tree in an evaluation in which it takes a transition of the state or of a mode that encloses it.
+statement: An executor SHALL NOT take the target for the outcome of a behavior tree in an evaluation in which it takes a transition that the state or a mode that encloses it lists among its transitions.
