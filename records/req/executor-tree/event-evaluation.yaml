@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-tree/event-evaluation
 status: proposed
-statement: An executor SHALL evaluate the behavior tree of a run again on each new observation or command status on a stream that a node of type Condition of the tree reads or on which a node of type Action of the tree has sent a command, until the root returns SUCCESS or FAILURE.
+statement: An executor SHALL evaluate the behavior tree of a run again on each new status of a command that a node of type Action of the tree has sent, until the root returns SUCCESS or FAILURE.

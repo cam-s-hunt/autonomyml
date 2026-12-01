@@ -2972,3 +2972,18 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Effect:** a standalone tree executor must now follow all four; the hybrid inherits each once. A run-only executor is unchanged.
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged (53 entries; nothing unexpected or missing).
 - **Not decided:** the `no-observation` rule stays in the run class (tree has `condition-status`); the wording of the run-class `composite` tests was not otherwise reviewed.
+
+**Finding 3, checked: the tree event rules had a dead trigger and a self-contradicting test (real).** `/req/executor-tree/event-evaluation` and `/req/executor-hybrid/tree-evaluation` made a new observation on a stream that a Condition reads a trigger for re-evaluation. A Condition returns only SUCCESS or FAILURE, and `/req/executor-tree/resume` resumes at the RUNNING child without re-evaluating earlier nodes, so while the root is RUNNING the only running node is an Action; an observation for a Condition changes nothing. The tests asked for an evaluation after the observation that follows COMPLETED, but the Sequence reaches its Condition in the COMPLETED evaluation and finishes, so that step could never hold.
+
+- **Owner decisions:** "Re-evaluate only on a command status change (Recommended)", then "Yes, write them as shown (Recommended)". Overturns nothing: the resume decision stays. It narrows the earlier "events as for state machines" answer for trees only (state machines and the state's own transitions and invariants in a hybrid still react to data under the run rules).
+- **Changed (four records, identifiers unchanged):** both statements now read "...evaluate the behavior tree ... again on each new status of a command that a node of type Action of the tree has sent, until the root returns SUCCESS or FAILURE." Tests: a new observation on the Condition's stream causes no evaluation; COMPLETED causes one and the root returns SUCCESS or FAILURE as the Condition decides; nothing causes one after the root has finished.
+- **Open:** reactive re-checking of earlier Conditions while an Action runs is not provided; a profile or later part could add it with its own node types. The example README already states that a Condition guards only the moment it is evaluated.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 4, checked: a tree halt could wait forever for a cancel that cannot be sent (real).** `/req/executor-tree/halt-end` ended the run "once it has sent the cancel", but `/req/executor-tree/result-clean-up` already allows a cancel that "could not be sent when the run was halted".
+
+- **Owner decision:** "End halted after each cancel is sent or has failed (Recommended)".
+- **Changed:** `/req/executor-tree/halt-end` now ends "...once it has sent the cancel of the command of each node of type Action whose status is RUNNING, or has failed to send it, whether or not those cancels are reported complete." Its test gained a step where the cancel cannot be sent (control stream unreachable) and the run still ends as halted. The test does not check `failedCleanUp` (that is `result-clean-up`'s target).
+- **Checked, no change:** the state-machine halt is bounded by the exit-action time limit; the hybrid `leave-cancels` rule has no "once sent" wait.
+- **Open:** how long an executor retries before a send "has failed" is left to the implementation.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.

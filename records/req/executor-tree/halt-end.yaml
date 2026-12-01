@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-tree/halt-end
 status: proposed
-statement: An executor SHALL end a run of a behavior tree as halted once it has sent the cancel of the command of each node of type Action whose status is RUNNING, whether or not those cancels are reported complete.
+statement: An executor SHALL end a run of a behavior tree as halted once it has sent the cancel of the command of each node of type Action whose status is RUNNING, or has failed to send it, whether or not those cancels are reported complete.

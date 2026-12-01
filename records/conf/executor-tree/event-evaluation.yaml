@@ -2,11 +2,11 @@ kind: abstract_test
 id: /conf/executor-tree/event-evaluation
 status: proposed
 target: /req/executor-tree/event-evaluation
-purpose: Verify that an executor evaluates the behavior tree again on each new observation or command status on a stream the tree uses.
+purpose: Verify that an executor evaluates the behavior tree again on each new status of a command that an Action of the tree has sent.
 steps:
   - Use a standalone behavior-tree capability specification whose root is a Sequence of an Action that sends a command and a Condition that reads a data stream.
   - Start a run and leave the command of the Action EXECUTING.
   - Report a new status of the command, and check that the executor evaluates the tree again.
-  - Report a new observation on a data stream that the Condition does not read, and check that the executor does not evaluate the tree because of it.
-  - Report the status COMPLETED of the command and then a new observation on the data stream the Condition reads, and check that the executor evaluates the tree again after each.
+  - Report a new observation on the data stream that the Condition reads, and check that the executor does not evaluate the tree because of it.
+  - Report the status COMPLETED of the command, and check that the executor evaluates the tree again and that the root returns SUCCESS or FAILURE as the Condition decides.
   - Check that, once the root has returned SUCCESS or FAILURE, a further observation or status causes no evaluation.

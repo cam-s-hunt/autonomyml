@@ -2,10 +2,11 @@ kind: abstract_test
 id: /conf/executor-tree/halt-end
 status: proposed
 target: /req/executor-tree/halt-end
-purpose: Verify that a tree run ends as halted once the cancels of the running commands are sent, whether or not they are reported complete.
+purpose: Verify that a tree run ends as halted once the cancels of the running commands are sent or have failed to be sent, whether or not they are reported complete.
 steps:
   - Use a standalone behavior-tree capability specification whose root is a Sequence of two Actions with names, each sending a command.
   - Start a run, leave the command of the first Action EXECUTING and cancel the run's command.
   - Check that the run ends as halted.
   - Repeat with the status of the cancelled command not being reported, and check that the run still ends as halted.
   - Repeat with the cancel of the command being rejected, and check that the run still ends as halted.
+  - Repeat with the cancel of the command being impossible to send, for example because the control stream cannot be reached, and check that the run still ends as halted.
