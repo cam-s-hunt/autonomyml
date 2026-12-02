@@ -6,8 +6,6 @@ purpose: Verify that a failure during clean-up is not treated as an action failu
 steps:
   - Use a capability specification with nested states that have several exit actions.
   - Bring a run to a nested state and cancel its command.
-  - Make one of the exit actions fail.
-  - Check that the executor starts no second clean-up and does not treat the failure under /req/executor-run/action-failure.
-  - Repeat after an action failure.
-  - Repeat with an exit action whose command is cancelled by a party other than the executor, and with an exit action that reaches its time limit.
-  - In each case, check the same.
+  - Make one of the exit actions go wrong, each time in its own run and in one of these ways. Its command is rejected, its command reports the status FAILED, its command is cancelled by a party other than the executor, its command cannot be sent, or its time limit is reached.
+  - In each case, check that the executor starts no second clean-up and does not treat the failure under /req/executor-run/action-failure.
+  - Repeat each case after an action failure, and check the same.

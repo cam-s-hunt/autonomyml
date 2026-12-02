@@ -6,8 +6,6 @@ purpose: Verify that a failure during clean-up does not stop the clean-up.
 steps:
   - Use a capability specification with nested states that have several exit actions.
   - Bring a run to a nested state and cancel its command.
-  - Make one of the exit actions fail.
-  - Check that the executor performs the remaining exit actions.
-  - Repeat after an action failure.
-  - Repeat with an exit action whose command is cancelled by a party other than the executor, and with an exit action that reaches its time limit.
+  - Make one of the exit actions go wrong, each time in its own run and in one of these ways. Its command is rejected, its command reports the status FAILED, its command is cancelled by a party other than the executor, its command cannot be sent, or its time limit is reached.
   - In each case, check that the executor performs the remaining exit actions.
+  - Repeat each case after an action failure, and check the same.

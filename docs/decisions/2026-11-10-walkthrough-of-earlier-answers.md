@@ -3044,3 +3044,9 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Effect:** the cancel-on-leave rules now apply to failure clean-up; the hybrid inherits the run class.
 - **Open:** a cancel rejected on this path is reported under the existing `result-clean-up` rules. The test's tree step lives in the run class test, guarded by "where the executor supports...".
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 13, test-only: the clean-up tests drove only some of the stated failure mechanisms (real).** `clean-up-failure`, `clean-up-continue`, `clean-up-keep-ending` and `clean-up-record` all said "make one of the exit actions fail" although the requirements name five: rejected, reports FAILED, cancelled by another party, cannot be sent, time limit reached. An executor mishandling a command that cannot be sent would have passed all four.
+
+- **Owner decision:** "Yes: drive each of the five ways separately (Recommended)".
+- **Changed (four tests; requirements, identifiers, class lists unchanged):** each test now makes one exit action go wrong in each of the five ways, each in its own run, and checks "in each case"; the three behaviour tests then repeat each case after an action failure; `clean-up-record` checks the record names the exit action in each case, and then a case with two exit actions going wrong. `clean-up-keep-ending` keeps the cancel-during-clean-up step added with finding 10.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.

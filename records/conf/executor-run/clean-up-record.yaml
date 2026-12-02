@@ -6,7 +6,8 @@ purpose: Verify that an executor records the exit actions that failed or timed o
 steps:
   - Use a capability specification with nested states that have several exit actions.
   - Bring a run to a nested state and cancel its command.
-  - Make one exit action fail and another not complete within its time limit.
-  - Read the record of the run.
-  - Check that it lists the names of both of those exit actions.
+  - Make one of the exit actions go wrong, each time in its own run and in one of these ways. Its command is rejected, its command reports the status FAILED, its command is cancelled by a party other than the executor, its command cannot be sent, or its time limit is reached.
+  - Read the record of the run in each case.
+  - Check that it lists the name of that exit action.
+  - Repeat with one exit action going wrong in one of the first four of these ways and another reaching its time limit, and check that the record lists the names of both.
   - Repeat with every exit action completing, and check that the record lists no exit action.
