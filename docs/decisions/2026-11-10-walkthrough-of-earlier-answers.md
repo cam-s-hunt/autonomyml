@@ -3036,3 +3036,11 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **New:** `/req/executor-run/failure-first`: "An executor SHALL NOT take a transition or the response of an invariant in an evaluation in which it begins the clean-up for a failure." Test `/conf/executor-run/failure-first` (a FAILED status that meets a transition guard and breaks an invariant: exit actions performed, neither target entered, run ends fail). Both added to the class lists after `clean-up-no-events`.
 - **Effect:** a failed command always ends the run as failed; there is no recovery by guard. Open: a recovery feature could be added later by a part or profile.
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 12, checked: failure clean-up was not said to "leave" states (real).** `/req/executor-run/cancel-on-leave` and `/req/executor-hybrid/leave-cancels` fire "when it leaves a state"; failure clean-up was worded only as "perform the exit actions of the states it is in", so an executor could end a failed run with a tree Action's command still running. `/conf/executor-hybrid/leave-cancels` covered a transition, a timeout and a halt, not failure.
+
+- **Owner decisions:** "Yes: one new rule that clean-up leaves each state (Recommended)"; identifiers and wording as on the card.
+- **New:** `/req/executor-run/clean-up-leaves`: "An executor SHALL treat the performing of the exit actions of a state for an action failure, a command failure or a data error as leaving that state." Test `/conf/executor-run/clean-up-leaves` (two entry actions, one rejected; commands cancelled before the exit action; where behavior-tree states are supported, the same for a running tree Action). Both added after `failure-first` in the run class lists.
+- **Effect:** the cancel-on-leave rules now apply to failure clean-up; the hybrid inherits the run class.
+- **Open:** a cancel rejected on this path is reported under the existing `result-clean-up` rules. The test's tree step lives in the run class test, guarded by "where the executor supports...".
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.

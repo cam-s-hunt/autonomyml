@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/clean-up-leaves
+status: proposed
+statement: An executor SHALL treat the performing of the exit actions of a state for an action failure, a command failure or a data error as leaving that state.

@@ -57,6 +57,7 @@ requirements:
   - /req/executor-run/clean-up-no-invariants
   - /req/executor-run/clean-up-no-events
   - /req/executor-run/failure-first
+  - /req/executor-run/clean-up-leaves
   - /req/executor-run/action-failure
   - /req/executor-run/command-failure
   - /req/executor-run/data-error

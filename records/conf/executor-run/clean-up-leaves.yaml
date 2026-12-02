@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-run/clean-up-leaves
+status: proposed
+target: /req/executor-run/clean-up-leaves
+purpose: Verify that an executor that performs the exit actions of a state for a failure leaves the state, cancelling the commands that are still running before the exit actions.
+steps:
+  - Use a capability specification with a state of kind command that has two entry actions, the command of the first of which stays running, and an exit action.
+  - Bring the run to the state and cause the command of a second entry action of the state to be rejected, so that the executor begins the clean-up for an action failure.
+  - Check that the executor cancels the command of the state and the command of the entry action that has not completed, and that each cancel is sent before the command of the exit action.
+  - Where the executor supports states of kind behavior tree, repeat with a state of kind behavior tree whose tree has an Action whose command is EXECUTING, and check that the executor cancels the command of that Action before the command of the exit action.
