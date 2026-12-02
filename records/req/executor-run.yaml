@@ -59,6 +59,7 @@ requirements:
   - /req/executor-run/failure-first
   - /req/executor-run/clean-up-leaves
   - /req/executor-run/transition-complete
+  - /req/executor-run/moves-are-transitions
   - /req/executor-run/action-failure
   - /req/executor-run/command-failure
   - /req/executor-run/data-error

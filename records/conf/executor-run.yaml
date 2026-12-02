@@ -52,6 +52,7 @@ tests:
   - /conf/executor-run/failure-first
   - /conf/executor-run/clean-up-leaves
   - /conf/executor-run/transition-complete
+  - /conf/executor-run/moves-are-transitions
   - /conf/executor-run/action-failure
   - /conf/executor-run/command-failure
   - /conf/executor-run/data-error

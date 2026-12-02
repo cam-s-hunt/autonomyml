@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/moves-are-transitions
+status: proposed
+statement: An executor SHALL treat taking the target of a timeout, the response of an invariant, or the target for the outcome of a behavior tree as taking a transition, for the rules of this class that speak of a transition being taken or in progress.

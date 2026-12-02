@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-run/moves-are-transitions
+status: proposed
+target: /req/executor-run/moves-are-transitions
+purpose: Verify that an executor treats the target of a timeout, the response of an invariant and the target for the outcome of a behavior tree as a transition when a halt arrives while the move is in progress.
+steps:
+  - Use a capability specification with a state A that has an exit action, a timeout that names state B, an invariant whose response names state C, and a terminal state D, with the exit action slow enough to cancel in the middle.
+  - Cause the timeout of A to elapse, and cancel the command of the run while the exit action of A is open.
+  - Check that the executor completes the move, entering state B, and then performs the halt in state B.
+  - Repeat with the response of the invariant, and check the same with state C.
+  - Repeat with the timeout naming the terminal state D, and check that the run ends as halted without entering that terminal state.
+  - Where the executor supports states of kind behavior tree, repeat with a state of kind behavior tree whose root returns SUCCESS and whose target for success is a state, and check the same.
