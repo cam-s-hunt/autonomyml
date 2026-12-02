@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-run/clean-up-keep-ending
 status: proposed
-statement: An executor SHALL, when the command of an exit action is rejected, fails, is cancelled by a party other than the executor, or cannot be sent, or when an exit action reaches its time limit, during clean-up, end the run with the ending it had already decided.
+statement: An executor SHALL, when the command of an exit action is rejected, fails, is cancelled by a party other than the executor, or cannot be sent, or when an exit action reaches its time limit, during clean-up, end the run with the ending it had already decided, unless the command of the run is cancelled before the exit actions of the clean-up are complete.

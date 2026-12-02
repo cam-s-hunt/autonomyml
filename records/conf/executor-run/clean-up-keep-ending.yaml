@@ -11,3 +11,4 @@ steps:
   - Repeat after an action failure.
   - Repeat with an exit action whose command is cancelled by a party other than the executor, and with an exit action that reaches its time limit.
   - In the case of the action failure, check that the run ends with the ending fail, and in the other cases that the run keeps its ending.
+  - Repeat after an action failure, make the first exit action fail and cancel the command of the run while a later exit action is pending, and check that the run ends as halted.
