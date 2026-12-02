@@ -51,6 +51,7 @@ tests:
   - /conf/executor-run/clean-up-no-events
   - /conf/executor-run/failure-first
   - /conf/executor-run/clean-up-leaves
+  - /conf/executor-run/transition-complete
   - /conf/executor-run/action-failure
   - /conf/executor-run/command-failure
   - /conf/executor-run/data-error

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/transition-complete
+status: proposed
+statement: An executor SHALL NOT take another transition, the target of a timeout, or the response of an invariant from the moment it takes a transition until it has entered the target of that transition.

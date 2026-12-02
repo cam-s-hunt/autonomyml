@@ -1,0 +1,13 @@
+kind: abstract_test
+id: /conf/executor-run/transition-complete
+status: proposed
+target: /req/executor-run/transition-complete
+purpose: Verify that an executor that has taken a transition takes no other transition, timeout target or invariant response until it has entered the target.
+steps:
+  - Use a capability specification with a state A that has an exit action, a transition to state B, a second transition to state C whose condition reads a data stream, an invariant whose response names state D, and a timeout that names state E, with B, C, D and E different.
+  - Start a run and bring it to state A with the second transition's condition not met.
+  - Cause the first transition to be taken and leave the command of the exit action of A open.
+  - While the exit action is open, report an observation that meets the second transition's condition and breaks the invariant, and let the timeout of A elapse.
+  - Complete the exit action.
+  - Check that the executor enters state B.
+  - Check that the executor does not enter state C, D or E before it has entered state B.
