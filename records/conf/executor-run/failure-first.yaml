@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-run/failure-first
+status: proposed
+target: /req/executor-run/failure-first
+purpose: Verify that an executor that begins the clean-up for a failure takes neither a transition nor the response of an invariant in the same evaluation.
+steps:
+  - Use a capability specification with a state of kind command that has a transition whose condition is met when the status of its command is FAILED and that names state B, and an invariant whose condition is broken by the same status and whose response names state A, with A and B different.
+  - Start a run and bring it to that state.
+  - Report the status FAILED for the command of the state.
+  - Check that the executor performs the exit actions of the state.
+  - Check that the executor does not enter state A or state B.
+  - Check that the run ends with the ending fail.

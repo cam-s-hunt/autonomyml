@@ -3029,3 +3029,10 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Changed:** `clean-up-keep-ending` now ends "...with the ending it had already decided, unless the command of the run is cancelled before the exit actions of the clean-up are complete." Its test gained a step: after an action failure, fail the first exit, cancel while a later exit is pending, check the run ends halted. (Cause and the failed-exit list are covered by `halt-in-clean-up-cause` and `clean-up-record`; not asserted here.)
 - **Not yet taken (from the same review):** precedence when one status both matches a guard and starts failure clean-up (E12); whether failure clean-up cancels a live tree Action as it leaves the state (E17); the run-class clean-up tests that omit rejection and unsendability (V).
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 11, checked: one event could trigger both a failure and a guard (real).** A state command's FAILED status (or rejection, outside cancel, unsendable command, or a data error) starts failure clean-up under `command-failure`, `action-failure` and `data-error`, while a transition guard or invariant can read the same status, so the order was unspecified; `clean-up-no-events` only applies after clean-up has begun.
+
+- **Owner decisions:** "The failure wins; nothing else is taken (Recommended)", then identifiers "/req/executor-run/failure-first and /conf/executor-run/failure-first (Recommended)".
+- **New:** `/req/executor-run/failure-first`: "An executor SHALL NOT take a transition or the response of an invariant in an evaluation in which it begins the clean-up for a failure." Test `/conf/executor-run/failure-first` (a FAILED status that meets a transition guard and breaks an invariant: exit actions performed, neither target entered, run ends fail). Both added to the class lists after `clean-up-no-events`.
+- **Effect:** a failed command always ends the run as failed; there is no recovery by guard. Open: a recovery feature could be added later by a part or profile.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
