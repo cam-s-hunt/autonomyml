@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/transition-end
+status: proposed
+statement: An executor SHALL regard a transition as complete when it has entered every state that the transition enters and has sent the command of each of those states and of each of their entry actions, without waiting for any of those commands to complete.

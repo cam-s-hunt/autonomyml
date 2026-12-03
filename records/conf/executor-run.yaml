@@ -54,6 +54,7 @@ tests:
   - /conf/executor-run/transition-complete
   - /conf/executor-run/moves-are-transitions
   - /conf/executor-run/entry-complete
+  - /conf/executor-run/transition-end
   - /conf/executor-run/action-failure
   - /conf/executor-run/command-failure
   - /conf/executor-run/data-error

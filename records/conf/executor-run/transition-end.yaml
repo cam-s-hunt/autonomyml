@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-run/transition-end
+status: proposed
+target: /req/executor-run/transition-end
+purpose: Verify that an executor regards a transition as complete once the entered states and the commands of their entry actions are sent, and not when those commands complete.
+steps:
+  - Use a capability specification with a transition from a state A to a state B of kind command, where B has an entry action whose command does not complete until the test completes it, and a slow exit action on A.
+  - Cause the transition to be taken and wait until the commands of B and of its entry action have been sent, leaving them uncompleted.
+  - Cancel the command of the run, and check that the executor performs the halt in state B, performing the exit actions of B and ending the run as halted with the name of B as the cause.
+  - Repeat with the cancel sent while the exit action of A is still open, and check that the executor completes the transition, sending the commands of B and of its entry action, before it performs the halt in state B.
+  - Repeat with the command of the entry action rejected after it has been sent, and check that the executor treats the rejection as a failure in state B and not as a failure during the transition.

@@ -8,7 +8,7 @@ steps:
   - Start a run, bring it to the nested state and cause the transition to be taken.
   - While the exit action of the transition is in progress, cancel the run's command.
   - Check that the executor completes the exit actions of the states being left and enters the states being entered; the halt that follows is tested under /conf/executor-run/halt-in-transition-end.
-  - Repeat with the cancel sent while an entry action of a state being entered is in progress, the entry action being slow, and check the same.
+  - Repeat with the cancel sent after a state has been entered and before the command of one of its entry actions has been sent, and check the same.
   - Repeat with the cancel sent as soon as the last exit action of the transition has completed and before any state is entered, as nearly as the test can arrange, and check the same.
   - Check that the transition used is not a transition into a terminal state; that case is tested under /conf/executor-run/halt-before-terminal.
   - Check that no action fails during the transition; the case in which an action fails is tested under /conf/executor-run/halt-and-failure-in-transition.
