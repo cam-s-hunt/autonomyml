@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-run/begin-initial
 status: proposed
-statement: An executor SHALL begin a run in the initial state of the capability specification.
+statement: An executor SHALL begin a run of a capability specification that defines a state machine in the initial state of that capability specification.

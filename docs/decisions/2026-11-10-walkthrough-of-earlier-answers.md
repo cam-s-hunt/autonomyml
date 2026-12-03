@@ -3115,3 +3115,10 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Owner decision:** "Same as a Condition node: end fail, stream as cause (Recommended)".
 - **Changed:** `/req/executor-tree/data-error-fail` now reads "...when a node of type Condition or a postcondition reads a field of an observation that is not older than the maximum age, ..."; `/req/executor-tree/data-error-cause` is unchanged (it covers any run ending under the first). The two tests each gained a postcondition step. This makes the tree step of `/conf/executor-start/postcondition-decides` rest on a tree rule.
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 23: `begin-initial` scoped to state-machine runs (adversarial review item 2).** A hybrid executor inherits the run and tree classes; `/req/executor-run/begin-initial` assumed every run has an initial state, which a standalone tree does not. It was the only run-class rule found with that assumption (the others are conditional).
+
+- **Owner decision:** "Scope it to state-machine runs (Recommended)".
+- **Changed:** `begin-initial` now reads "An executor SHALL begin a run of a capability specification that defines a state machine in the initial state of that capability specification." The test's purpose and first step say "that defines a state machine".
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+- **Status:** every High item from the second review is now either fixed (findings 1 to 23), settled earlier, or recorded as open (extension-node causes, left to profiles). Not yet taken: the Medium and Low items and the test-fidelity batch.
