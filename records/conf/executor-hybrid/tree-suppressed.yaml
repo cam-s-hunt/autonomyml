@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-hybrid/tree-suppressed
+status: proposed
+target: /req/executor-hybrid/tree-suppressed
+purpose: Verify that an executor does not evaluate the behavior tree of a state, and sends no command of its Actions, when an invariant response or a listed transition is taken in the same evaluation, or when a halt or failure clean-up has begun.
+steps:
+  - Use a capability specification with a state T of kind behavior tree whose root is an Action that sends a command, an invariant of T whose response names state A, and a state outside T that has a transition to T.
+  - Report an observation that breaks the invariant of T, and keep it broken. Bring the run to the state outside T and cause the transition to T to be taken. Check that the executor takes the response of the invariant, entering state A, and sends no command for the Action.
+  - Repeat with the invariant holding and a transition listed by T whose condition is met when T is entered, naming state B, and check that the executor enters state B and sends no command for the Action.
+  - Repeat with the command of the run cancelled while the transition to T is in progress, and check that the executor halts and sends no command for the Action.
+  - Repeat with a failure whose clean-up begins while the transition to T is in progress, and check that the executor sends no command for the Action.

@@ -15,6 +15,7 @@ tests:
   - /conf/executor-hybrid/outcome-after-invariants
   - /conf/executor-hybrid/outcome-after-transitions
   - /conf/executor-hybrid/outcome-before-timeout
+  - /conf/executor-hybrid/tree-suppressed
   - /conf/executor-hybrid/leave-stops
   - /conf/executor-hybrid/leave-cancels
   - /conf/executor-hybrid/result-clean-up

@@ -22,6 +22,7 @@ requirements:
   - /req/executor-hybrid/outcome-after-invariants
   - /req/executor-hybrid/outcome-after-transitions
   - /req/executor-hybrid/outcome-before-timeout
+  - /req/executor-hybrid/tree-suppressed
   - /req/executor-hybrid/leave-stops
   - /req/executor-hybrid/leave-cancels
   - /req/executor-hybrid/result-clean-up

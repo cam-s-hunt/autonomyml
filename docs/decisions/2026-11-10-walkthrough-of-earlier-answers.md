@@ -3073,3 +3073,10 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Effect:** consistent with finding 14 (run to completion); no abandoned half-entries.
 - **Open:** whether the entry-complete boundary also governs the first evaluation of a behavior tree in a hybrid state, and whether a pending halt or broken invariant suppresses tree dispatch (edge review item 13); not decided here.
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 17, checked: whether a hybrid state's tree is evaluated, and sends commands, when something outranks it (real; edge review item 13).** The priority rules chose a destination (invariant response, listed transition, tree outcome, timeout) but not whether the tree is still evaluated, and so sends an Action's command, in an evaluation where an invariant response or listed transition wins, or after a halt or failure clean-up has begun.
+
+- **Owner decision:** "No tree evaluation when something outranks it (Recommended)"; identifiers `/req/executor-hybrid/tree-suppressed` and `/conf/executor-hybrid/tree-suppressed`, wording as on the card.
+- **New:** "An executor SHALL NOT evaluate the behavior tree of a state, and so SHALL NOT send the command of any of its Actions, in an evaluation in which it takes the response of an invariant or a transition that the state or a mode that encloses it lists among its transitions, or after it has begun to halt the run or to clean up for a failure." Test covers a broken invariant on entry, a listed transition met on entry, a halt during the transition into the state, and a failure clean-up during that transition. Both appended after `outcome-before-timeout`.
+- **Not suppressed:** the tree outcome and the timeout rank below the tree (the tree must be evaluated to know its outcome).
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.

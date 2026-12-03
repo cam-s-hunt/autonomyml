@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-hybrid/tree-suppressed
+status: proposed
+statement: An executor SHALL NOT evaluate the behavior tree of a state, and so SHALL NOT send the command of any of its Actions, in an evaluation in which it takes the response of an invariant or a transition that the state or a mode that encloses it lists among its transitions, or after it has begun to halt the run or to clean up for a failure.
