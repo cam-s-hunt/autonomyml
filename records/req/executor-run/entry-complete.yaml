@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/entry-complete
+status: proposed
+statement: An executor SHALL NOT evaluate transitions, invariants or timeouts for the states it enters as part of a transition, or at the start of a run, until it has entered all of those states.

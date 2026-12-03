@@ -60,6 +60,7 @@ requirements:
   - /req/executor-run/clean-up-leaves
   - /req/executor-run/transition-complete
   - /req/executor-run/moves-are-transitions
+  - /req/executor-run/entry-complete
   - /req/executor-run/action-failure
   - /req/executor-run/command-failure
   - /req/executor-run/data-error

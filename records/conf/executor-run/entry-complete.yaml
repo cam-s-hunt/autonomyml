@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-run/entry-complete
+status: proposed
+target: /req/executor-run/entry-complete
+purpose: Verify that an executor that enters nested states evaluates transitions, invariants and timeouts only after it has entered all of them.
+steps:
+  - Use a capability specification with a mode M that has an invariant whose response names state A, and a child state B of M that is not the initial state of M and that has a command, with a state outside M that has a transition to B, and with an initial state of M that has a command.
+  - Report an observation that breaks the invariant of M, and keep it broken.
+  - Bring a run to the state outside M and cause the transition to B to be taken.
+  - Check that the executor enters M and then B, sends the command of B, and sends no command of the initial state of M.
+  - Check that the executor takes the response of the invariant, entering state A, only after it has entered B.
