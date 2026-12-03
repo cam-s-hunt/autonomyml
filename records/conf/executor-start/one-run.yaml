@@ -2,7 +2,7 @@ kind: abstract_test
 id: /conf/executor-start/one-run
 status: proposed
 target: /req/executor-start/one-run
-purpose: Verify that an executor rejects a run request while another run is in progress.
+purpose: Verify that an executor rejects a run request from the moment it receives another run request until that request ends.
 steps:
   - Start a run and check that it is in progress.
   - Send a second, valid run request.
@@ -10,3 +10,5 @@ steps:
   - Send a run request whose checks take long enough to overlap, and while it is being checked send a second, valid run request.
   - Check that the executor rejects the second request with the status code REJECTED and that the first request goes on to start its run, or is rejected on its own checks.
   - Check that the executor never enters the initial state of both runs.
+  - Send a run request whose checks all pass, and send a second, valid run request after the last check of the first has passed and before its run begins, as nearly as the test can arrange, and check that the executor rejects the second request.
+  - Send a run request, cancel its command before its run begins, then send a third, valid run request, and check that the executor does not reject it because of the first.
