@@ -11,3 +11,4 @@ steps:
   - Repeat with an observation, supplied before the run starts, that is older than the maximum age and omits the field, and check that the executor treats the Condition as reading no observation and does not end the run under this rule.
   - Repeat with a result, supplied before the run starts, that omits a field the result schema marks optional, and check that the executor does not end the run under this rule.
   - Repeat with a condition that names the field only as the argument of a presence check, and a result, supplied before the run starts, that omits the field, and check the same as for the first case.
+  - Repeat with a postcondition that reads a field of a record result that the result schema does not mark optional, a root that returns SUCCESS and a result, supplied before the run starts, that omits the field, and check that the run ends with the ending fail.

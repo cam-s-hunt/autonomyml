@@ -51,4 +51,5 @@ tests:
   - /conf/executor-start/evaluation-error
   - /conf/executor-start/composite-no-observation
   - /conf/executor-start/postcondition-order
+  - /conf/executor-start/postcondition-decides
   - /conf/executor-start/conformance-declaration

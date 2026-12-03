@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/postcondition-decides
+status: proposed
+statement: An executor SHALL, when a postcondition is broken or its condition gives a data error, take the first such postcondition in the order stated as deciding the ending and the cause of the run, whatever the later postconditions would give.

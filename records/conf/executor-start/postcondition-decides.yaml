@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-start/postcondition-decides
+status: proposed
+target: /req/executor-start/postcondition-decides
+purpose: Verify that the first postcondition in the stated order that is broken or gives a data error decides the ending and the cause of the run.
+steps:
+  - Use a capability specification with two postconditions P1 and P2 stated in that order, where P2 reads a field of a record result that the result schema does not mark optional. Where the executor supports state machines, use a terminal state with the ending succeed; where it supports behavior trees, use a tree whose root returns SUCCESS.
+  - Bring a run to the point at which its postconditions are evaluated with P1 false and the field read by P2 omitted by a current observation, and check that the run ends with the ending fail and that its cause is the name of P1.
+  - Repeat with P1 holding and the field omitted, and check that the run ends with the ending fail and that its cause is the local name of the data stream.
+  - Repeat with P1 reading a required field that is omitted and P2 false, and check that the run ends with the ending fail and that its cause is the local name of the data stream.

@@ -58,4 +58,5 @@ requirements:
   - /req/executor-start/evaluation-error
   - /req/executor-start/composite-no-observation
   - /req/executor-start/postcondition-order
+  - /req/executor-start/postcondition-decides
   - /req/executor-start/conformance-declaration

@@ -3102,3 +3102,16 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Owner decision:** "From receiving a request until it ends (Recommended)".
 - **Changed:** `one-run` now reads "...reject a run request from the moment it receives another run request until that request has been rejected, has been cancelled before its run begins, or its run has ended." Its test gained two steps: a second request in the handoff gap (rejected), and a third request after the first was cancelled before its run began (not rejected on that account).
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 21, checked: a broken postcondition and a data error in another postcondition at the same terminal entry gave two causes (real; edge review item 23, second half).**
+
+- **Owner decision:** "The first one in stated order decides (Recommended)"; identifiers `/req/executor-start/postcondition-decides` and `/conf/executor-start/postcondition-decides` as shown on the card.
+- **New:** "An executor SHALL, when a postcondition is broken or its condition gives a data error, take the first such postcondition in the order stated as deciding the ending and the cause of the run, whatever the later postconditions would give." Test covers P1 false with P2 in data error (cause P1), P1 holding with P2 in data error (cause the stream), P1 in data error with P2 false (cause the stream), for a state machine and, where supported, a tree. Appended after `postcondition-order` in the start class lists.
+- **Gap found while writing it (not yet decided):** `/req/executor-tree/data-error-fail` is stated only for "a node of type Condition", so no tree rule makes a data error in a postcondition end the run or name the stream as cause (the run class's `data-error` says "a condition", which includes postconditions). The tree step of the new test therefore asserts a result that no tree rule yet requires.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 22, the gap named under finding 21: a data error in a postcondition of a tree (real).**
+
+- **Owner decision:** "Same as a Condition node: end fail, stream as cause (Recommended)".
+- **Changed:** `/req/executor-tree/data-error-fail` now reads "...when a node of type Condition or a postcondition reads a field of an observation that is not older than the maximum age, ..."; `/req/executor-tree/data-error-cause` is unchanged (it covers any run ending under the first). The two tests each gained a postcondition step. This makes the tree step of `/conf/executor-start/postcondition-decides` rest on a tree rule.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
