@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-run/halt-before-terminal
 status: proposed
-statement: An executor SHALL, when the command of a run is cancelled while a transition into a terminal state is in progress, end the run as halted instead of entering that terminal state.
+statement: An executor SHALL, when the command of a run is cancelled while a transition into a terminal state is in progress, perform each exit action of that transition that it has not yet performed, once, and end the run as halted instead of entering that terminal state.

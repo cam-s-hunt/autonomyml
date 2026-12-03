@@ -10,3 +10,5 @@ steps:
   - Check that the run ends as halted and that it does not enter the terminal state.
   - Repeat with the transition into the terminal state with the ending fail, and check the same.
   - Repeat with the cancel sent as soon as the last exit action of the transition has completed and before the terminal state would be entered, as nearly as the test can arrange, and check the same.
+  - Repeat with a transition into a terminal state that leaves a state nested in a mode, so that the exit action of the nested state and the exit action of the mode are both due, cancel the run's command while the first of them is in progress, and check that each of the two exit actions is performed exactly once before the run ends as halted.
+  - Repeat with the first of those exit actions failing, and check that the other is still performed once and that the run ends as halted.

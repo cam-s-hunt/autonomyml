@@ -3080,3 +3080,9 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **New:** "An executor SHALL NOT evaluate the behavior tree of a state, and so SHALL NOT send the command of any of its Actions, in an evaluation in which it takes the response of an invariant or a transition that the state or a mode that encloses it lists among its transitions, or after it has begun to halt the run or to clean up for a failure." Test covers a broken invariant on entry, a listed transition met on entry, a halt during the transition into the state, and a failure clean-up during that transition. Both appended after `outcome-before-timeout`.
 - **Not suppressed:** the tree outcome and the timeout rank below the tree (the tree must be evaluated to know its outcome).
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+**Finding 18, checked: a halt on the way into a terminal state left the remaining exits unsettled (real; edge review item 14).** `halt-before-terminal` ended the run halted "instead of entering that terminal state" without saying whether the exit actions of the transition not yet performed (for example a mode's exit after a nested state's) still run.
+
+- **Owner decision:** "Finish the exits, once each, then end halted (Recommended)".
+- **Changed:** `/req/executor-run/halt-before-terminal` now reads "...perform each exit action of that transition that it has not yet performed, once, and end the run as halted instead of entering that terminal state." Its test gained two steps: a transition leaving a state nested in a mode (two exits due), cancel during the first, both performed exactly once before the run ends halted; and the same with the first failing (the other still performed once, ending halted). A failure of such an exit falls under the existing clean-up rules.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
