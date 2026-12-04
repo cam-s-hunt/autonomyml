@@ -3319,3 +3319,15 @@ Written (`status: proposed`): new `/req/executor-run/late-exit-record` ("An exec
 Left open: letting a specification declare that an overrun on a given exit fails the run (needs a new member).
 
 Gate: stage 1 622 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## Outer wins stays, and the document says how it differs from SCXML (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that `/req/executor-run/first-match` checks the enclosing modes "from the outermost inward" while `document/doc.adoc` says the run rules are "modelled on" SCXML, which gives a descendant's transition priority (SCXML section 3.13; UML likewise).
+
+Owner's answer: "Keep outer wins, say so (Recommended)". The 2026-11-18 decision (the enclosing modes' transitions first, outermost inward, so a rule such as "battery low" is written once on a mode) stands, as do the outer-first orders of invariants and timeouts. Alternatives not chosen: child wins for transitions only; child wins for everything.
+
+Changed: one sentence in `document/doc.adoc` (the owner's file, changed on the owner's yes): "...modelled on the run-time semantics of State Chart XML <<W3C-SCXML>>, except that the transitions, invariants and timeouts of an enclosing mode are checked before those of the states within it, whereas State Chart XML gives priority to a transition of a descendant state." No requirement or test changed.
+
+Left open: a translation guide for SCXML authors; the review's wider point that an SCXML processor gains no interchange guarantee from the constructs.
+
+Gate: stage 1 622 records, no findings; stage 2 exit 0, baseline unchanged.
