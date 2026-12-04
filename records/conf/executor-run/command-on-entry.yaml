@@ -7,3 +7,4 @@ steps:
   - Use a capability specification with a state of kind command.
   - Cause the executor to enter that state.
   - Check that the executor sends the state's command, with the stated parameters, on the bound control stream.
+  - Repeat with an invariant of that state, or of a mode that encloses it, already broken when the executor enters the state, and check that the executor sends no command of the state on the bound control stream before it takes the response of the invariant.

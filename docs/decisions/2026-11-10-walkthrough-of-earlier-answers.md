@@ -3260,3 +3260,19 @@ Owner decision: "Cancel stops the move: finish exits, enter nothing new (Recomme
 - **Tests:** the five tests share one fixture (a mode M with an exit action, a state A in M with a slow exit action, a transition from A to a state B in M that has an entry action); `halt-in-transition` and `halt-in-transition-end` are rewritten, `-no-send` and `-cause` are new. `cause-halt` points to the new cause test; the cause check in `halt-before-invariants` and the third repeat of `transition-end` match the new rule. The two new pairs are listed after `halt-in-transition-end` in the run class and its conformance class.
 - **Unchanged:** `transition-end` (when a transition is complete), the terminal-state halt rules, `halt-and-failure-*`, `halt-no-invariants`.
 - **Effect:** after a cancel arrives no new state is entered and no new command or entry action is sent; the run halts what is still active (common enclosing modes, or states already entered, whose commands are cancelled); the cause is the state the move began from.
+
+## A broken invariant guards entry too (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that `entry-complete` let an executor send a state's command into an enclosing invariant that was already broken, so an invariant could not act as an entry interlock; this also disagreed with the hybrid `tree-suppressed` rule.
+
+Owner's answer: "No: hold commands back (Recommended)".
+
+Changes (all `status: proposed`):
+- `/req/executor-run/command-on-entry` and `/req/executor-run/entry-actions` now end "unless an invariant of that state or of a mode that encloses it is broken at the time it would send the command" (entry actions: "...would perform it").
+- `/conf/executor-run/command-on-entry` and `/conf/executor-run/entry-actions` each gain a repeat with an invariant already broken on entry, watching the control stream.
+- `/conf/executor-run/entry-complete`: B now has an exit action; the test checks that no command of B or of the initial state of M is sent, and that B was entered before the response, as shown by the exit action of B being sent before A is entered.
+- `/req/executor-run/entry-complete` and the hybrid `tree-suppressed` rule are unchanged. The executor still enters every state first, then takes the response, and exit actions still run.
+
+Left open: how a specification asks for an interlock that has no observation (an invariant reading no observation is still treated as broken, so on entry its commands are now withheld).
+
+Gate: stage 1 620 records, no findings; stage 2 exit 0, baseline unchanged.

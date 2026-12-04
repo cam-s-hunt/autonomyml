@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-run/entry-actions
 status: proposed
-statement: An executor SHALL perform each entry action of a state when it enters that state.
+statement: An executor SHALL perform each entry action of a state when it enters that state, unless an invariant of that state or of a mode that encloses it is broken at the time it would perform it.

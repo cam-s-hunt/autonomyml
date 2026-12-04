@@ -7,3 +7,4 @@ steps:
   - Use a capability specification with a state that has entry actions.
   - Cause the executor to enter that state.
   - Check that the executor sends the command of each entry action.
+  - Repeat with an invariant of that state, or of a mode that encloses it, already broken when the executor enters the state, and check that the executor sends the command of no entry action of the state before it takes the response of the invariant.
