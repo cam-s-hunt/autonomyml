@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-start/run-request-schema
+status: proposed
+target: /req/executor-start/run-request-schema
+purpose: Verify that the control stream on which an executor accepts run requests has a parameters schema with the fields `specification` and `binding`, and that the executor reads the two references from them.
+steps:
+  - Identify the control stream on which the executor accepts run requests.
+  - Retrieve its parameters schema.
+  - Check that the schema is a DataRecord.
+  - Check that it has a field named `specification` of type Text and a field named `binding` of type Text.
+  - Send a run request that gives the URI of a valid capability specification in the field `specification` and the URI of a valid capability binding in the field `binding`, and check that the executor accepts it.
+  - Send a run request that gives the two URIs the other way round, and check that the executor rejects it.

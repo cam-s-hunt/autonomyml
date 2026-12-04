@@ -3426,3 +3426,15 @@ Left open: the Part 2 create class (a separate Part 2 class that also brings rep
 Gate: stage 1 628 records, no findings; stage 2 exit 0 after the baseline change below.
 
 Baseline (owner's yes, "Yes, add the one entry"): one entry added to `document/baseline.json`, `X010:MODSPEC_2:/conf/executor-start` (Metanorma says the provision points to a prerequisite outside the document, the same message already accepted for `/req/executor-start`); 54 entries now. Nothing was re-keyed.
+
+## The run request has two named fields (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), `B-standards-grounding.md` item on `/req/executor-start/accept-request` and `D-tests.md` item 38: no record defined the member names of the two references in a run request, so two laboratories could send different requests and a generic client could not tell which document goes where (Part 2 gives each control stream its own parameters schema and no standard roles).
+
+Owner's answer: "Fix two field names (Recommended)". Alternative not chosen: leave unnamed.
+
+Written (`status: proposed`): `/req/executor-start/run-request-schema` ("An executor SHALL accept run requests on a control stream whose parameters schema is a DataRecord with a field named `specification` of type Text and a field named `binding` of type Text, whose values are the URIs of the capability specification and of the capability binding that the run request names.") and `/conf/executor-start/run-request-schema` (retrieve the schema, check the two fields, accept a request with the URIs in place, reject one with them swapped), listed after `accept-request` in the start class and its conformance class. `/conf/executor-start/accept-request` step 2 now names the two fields.
+
+Left open: semantic identifiers for the two fields (no assigned identifiers yet); how a client finds which control stream is the run stream; authentication and roles; whether a swapped request is rejected for a stated reason (the test only checks that it is rejected).
+
+Gate: stage 1 630 records, no findings; stage 2 exit 0, baseline unchanged.

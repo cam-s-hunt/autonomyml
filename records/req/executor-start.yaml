@@ -11,6 +11,7 @@ inherit:
   - http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/req/controlstream
 requirements:
   - /req/executor-start/accept-request
+  - /req/executor-start/run-request-schema
   - /req/executor-start/run-stream-async
   - /req/executor-start/run-stream-cancel
   - /req/executor-start/run-stream-format

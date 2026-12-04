@@ -7,6 +7,7 @@ depends_on:
   - http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/conf/controlstream
 tests:
   - /conf/executor-start/accept-request
+  - /conf/executor-start/run-request-schema
   - /conf/executor-start/run-stream-async
   - /conf/executor-start/run-stream-cancel
   - /conf/executor-start/run-stream-format

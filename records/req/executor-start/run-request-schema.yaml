@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/run-request-schema
+status: proposed
+statement: An executor SHALL accept run requests on a control stream whose parameters schema is a DataRecord with a field named `specification` of type Text and a field named `binding` of type Text, whose values are the URIs of the capability specification and of the capability binding that the run request names.
