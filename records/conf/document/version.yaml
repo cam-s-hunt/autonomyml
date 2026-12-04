@@ -2,8 +2,9 @@ kind: abstract_test
 id: /conf/document/version
 status: proposed
 target: /req/document/version
-purpose: Verify that a document states its version as a text value.
+purpose: Verify that a document states its version as a non-empty text value.
 steps:
   - Locate the statement of the version in the document.
   - Check that the document states a version.
   - Check that the version is a text value.
+  - Check that the version is not empty, and that a document whose version is an empty text does not pass this test.

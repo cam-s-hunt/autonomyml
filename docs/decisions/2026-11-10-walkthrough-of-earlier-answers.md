@@ -3462,3 +3462,15 @@ Changed: one sentence added to the Scope of `document/doc.adoc`, at the end of t
 Left open: a declared property in the specification and a start check for it (needs your decision on member names and on turning `controlStreams` into objects); the same limit applies to the system the binding names.
 
 Gate: stage 1 632 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## A document's version is non-empty, and name uniqueness is the publisher's job (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), `C-requirements-red-team.md` item 13: `/req/document/identity` and `/req/document/version` ask for a URI and a text value, and `/req/executor-start/binding-version` compares them, so two different programs can carry the same identity and version (including an empty version) and the binding's `href`, the retrieved document and the run request can all agree while naming different content.
+
+Owner's answer: "Non-empty version, state the limit (Recommended)". Alternatives not chosen: an optional content digest in the binding's `specification` object (needs the member name, the algorithm form and bytes versus canonical JSON); leave as is.
+
+Changed (`status: proposed`): `/req/document/version` now reads "A document SHALL state its version as a non-empty text value." and `/conf/document/version` and its purpose say so (a document with an empty version does not pass). One sentence added to the Scope of `document/doc.adoc` at the end of the standalone-tree paragraph (no XML line moves): "The identity and version of a document are names that its publisher is responsible for keeping unique; this part does not check that two documents with the same identity and version have the same content."
+
+Left open: a content digest for real pinning.
+
+Gate: stage 1 632 records, no findings; stage 2 exit 0, baseline unchanged.
