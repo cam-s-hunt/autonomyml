@@ -6,4 +6,4 @@ purpose: Verify that an executor accepts a capability specification and a capabi
 steps:
   - Prepare a capability specification that conforms to /req/specification-json and a capability binding that conforms to /req/binding-json, and that otherwise pass every check of the start class.
   - Send a run request that names them.
-  - Check that the executor retrieves both documents and does not reject the request because of their encoding.
+  - Check that the executor does not reject the request because of the encoding of the documents.

@@ -6,6 +6,6 @@ purpose: Verify that, of two observations with the same greatest resultTime, an 
 steps:
   - Prepare a capability specification with a condition that reads the result of a data stream by its local name, and a binding to a data stream.
   - Start a run and publish an observation with a result that makes the condition true.
-  - Publish a second observation with the same resultTime and a result that makes the condition false.
+  - Publish a second observation with the same resultTime and a result that makes the condition false, only after the executor has received the first (for example after it has acted on it), so that the order of receipt is known.
   - Check that the condition is evaluated against the second observation.
-  - Repeat with the observations published in the opposite order, and check that the condition is evaluated against the observation published second.
+  - Repeat with the observations published in the opposite order, again publishing the second only after the executor has received the first, and check that the condition is evaluated against the observation received second.

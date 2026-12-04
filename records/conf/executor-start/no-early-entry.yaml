@@ -7,3 +7,4 @@ steps:
   - Send a run request that the executor must reject.
   - Observe the commands the executor sends on the control streams of the specification.
   - Check that the executor sent none, entered no state and evaluated no node.
+  - Send a valid run request whose checks take long enough to observe, and check that until the last check has passed the executor sends no command, enters no state and evaluates no node.

@@ -7,3 +7,4 @@ steps:
   - Prepare a result schema with a field of each type Boolean, Count, Quantity, Text and Category, and a binding to a data stream that has it.
   - For each field, prepare a capability specification with a condition that compares the field with a literal of the CEL type bool, int, double, string and string respectively, and check that the executor does not reject a run request because of the type of the condition.
   - For each field, repeat with a literal of another CEL type, for example an integer literal for the Quantity, and check that the executor rejects the run request.
+  - For each field, publish an observation with a value that makes the condition true and then one that makes it false, and check that the condition is met for the first and not for the second.

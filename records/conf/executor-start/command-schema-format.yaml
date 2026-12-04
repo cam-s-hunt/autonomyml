@@ -6,3 +6,5 @@ purpose: Verify that an executor takes the schemas of a bound control stream in 
 steps:
   - Prepare a capability specification and a binding to a control stream that lists application/json in its formats.
   - Send a run request that names them, and check from the requests the executor makes that it asks for the schema resource of the control stream with the media type application/json.
+  - Serve a result schema in application/json that gives a field of the control stream the type Quantity, prepare a condition on that field that type-checks only for a Quantity, and check that the executor does not reject the run request because of the type of the condition; serve the schema with that field of type Text instead, and check that the executor rejects the run request.
+  - Prepare a command whose constant parameters are valid only under the served parameters schema, and check that the executor does not reject the run request because of them; serve a parameters schema under which one of the constants is not valid, and check that the executor rejects the run request.

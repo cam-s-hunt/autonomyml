@@ -3157,3 +3157,18 @@ Owner decision: "All six fixes below (Recommended)". Test steps only; no require
   - the document-class identity and version tests, where the location is deliberately left to the encoding class;
   - the run-request parameter naming and SensorML scope items: scope, not test defects.
 - **Open, needing separate cards (requirement wording):** `/req/specification-json/{action-name,action-stream,action-parameters}` say "An action" while the tests and the abstract class cover entry and exit actions; a leaf node with a malformed `children` member (for example `"children": 7`) is not caught by `/req/behavior-tree-json/node-children`, which applies only to a node that has child nodes.
+
+### Second review, Medium and Low items: batch 3 of 4 (start-class tests), 2026-12-04
+
+Owner decision: "All nine fixes below (Recommended)". Test steps only; no requirement wording, identifier or class list changed. Gate stage 1: no findings. Stage 2: exit 0, baseline unchanged (53 entries).
+
+- **Schemas obtained and used** (`/conf/executor-start/data-schema-format`, `command-schema-format`): each now serves a schema that gives a field the type Quantity (a condition that type-checks only for a Quantity is accepted; with the field as Text it is rejected). The control-stream test also serves a parameters schema: a command constant valid only under it is accepted, an invalid one rejected (the `constants-valid` rule already checks constants against that schema).
+- **Size and range:** `size-limit` repeats with a Matrix field; `range-types` checks that each range has exactly two elements.
+- **Runtime values:** `scalar-types`, `array-types`, `geometry-type` and `choice-type` each publish observations and check that the condition is met for a value that satisfies it and not for one that does not. Geometry uses a Point and its first coordinate; DataChoice also checks a map with exactly one key, with each item chosen.
+- **`geometry-type` reference system:** a condition that reads a coordinate-reference-system member is rejected, or, if accepted, reads no observation when evaluated.
+- **`no-early-entry`:** added a valid request with slow checks: no command, no state entered and no node evaluated until the last check has passed.
+- **`unsupported-kind`:** does not apply when the executor supports every kind this standard allows; otherwise the example kind is behavior tree.
+- **`data-stream-tie`:** the second observation is published only after the executor has received the first, so receipt order is known; the check names the observation received second.
+- **`parameters-value`** also repeats for an exit action; **`control-stream-variable`** names the parameters as the second property read.
+- **Extra verdicts removed:** `input-forms` no longer checks that both documents are retrieved; `one-run` no longer requires the status code REJECTED or the first request's disposition; `cancel-in-start-status` now checks that no status code other than CANCELED is reported (it does not require a report).
+- **Not taken:** the REJECTED and no-command extras on the tree and hybrid unsupported-type tests (already skipped in batch 1); `run-stream-cancel` and `result-create` extras (CANCELED status, retrieval): small and tied to the stated operation; `cancel-in-start` "no action" reduced to "no command" (before a run begins no entry or exit action exists).

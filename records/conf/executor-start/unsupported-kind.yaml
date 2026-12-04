@@ -4,6 +4,7 @@ status: proposed
 target: /req/executor-start/unsupported-kind
 purpose: Verify that an executor rejects a run request when the specification has a state of a kind the executor does not support.
 steps:
-  - Use a capability specification with a state of kind behavior tree, for an executor that does not support that kind.
+  - If the executor supports every kind of state that this standard allows, this test does not apply.
+  - Otherwise use a capability specification with a state of a kind that the executor does not support, for example a state of kind behavior tree.
   - Send a run request that names it and a binding for it.
   - Check that the executor rejects the request, and enters no state.

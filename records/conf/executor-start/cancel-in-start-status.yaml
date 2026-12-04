@@ -7,5 +7,5 @@ steps:
   - Prepare a capability specification and a binding whose retrieval or checks take long enough to cancel in the middle.
   - Send a run request that names them.
   - Cancel the command of the run request before the checks have passed.
-  - Check that the status of the command is CANCELED and that the executor reports no other status code.
+  - Check that the executor reports no status code other than CANCELED for the command.
   - Repeat with a run request whose checks all pass, cancelling its command after the last check has passed and before the run begins, and check the same.

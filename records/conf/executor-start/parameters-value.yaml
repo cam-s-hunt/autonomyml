@@ -8,4 +8,4 @@ steps:
   - Start a run and bring it to that state.
   - Read the command that the executor sent.
   - Check that the parameters of the command are the value of the component, and not the component with its type and unit.
-  - Repeat with the parameters of an entry action.
+  - Repeat with the parameters of an entry action and with the parameters of an exit action.

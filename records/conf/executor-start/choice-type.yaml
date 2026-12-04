@@ -8,3 +8,4 @@ steps:
   - Prepare a capability specification with a condition that tests with has() which item is chosen and compares the item with a literal of the CEL type double or string, and check that the executor does not reject a run request because of the type of the condition.
   - Repeat with a literal of another CEL type, and check that the executor rejects the run request.
   - Publish an observation in which the Quantity item is chosen, and check that the condition on the Text item is not met and that the executor does not end the run because the Text item is absent.
+  - Check that the condition on the Quantity item is met for a value that satisfies it and not for one that does not, that a condition that is true only when the map has exactly one key is met, and repeat with the Text item chosen.
