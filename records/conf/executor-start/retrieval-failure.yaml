@@ -1,0 +1,9 @@
+kind: abstract_test
+id: /conf/executor-start/retrieval-failure
+status: proposed
+target: /req/executor-start/retrieval-failure
+purpose: Verify that an executor rejects a run request when it cannot retrieve a document that the request names.
+steps:
+  - Name a capability specification at a location whose server answers with an error response, and a valid capability binding. Send the run request and check that the executor reports the status REJECTED and does not begin a run.
+  - Repeat with a location that cannot be reached, and with a capability binding that cannot be retrieved and a valid capability specification.
+  - After each rejection send a valid run request and check that the executor does not reject it because of the first.

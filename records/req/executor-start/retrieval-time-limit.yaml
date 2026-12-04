@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/retrieval-time-limit
+status: proposed
+statement: An executor SHALL reject a run request for which it has not retrieved the capability specification and the capability binding within 30 seconds of receiving the request.

@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/retrieval-failure
+status: proposed
+statement: An executor SHALL reject a run request when it cannot retrieve the capability specification or the capability binding that the request names.

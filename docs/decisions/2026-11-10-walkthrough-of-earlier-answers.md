@@ -3355,3 +3355,15 @@ Changed: one passage added to the Scope of `document/doc.adoc`, at the end of th
 Left open: a cap on consecutive moves in a later version; executor resource budgets (admission limits, event backlog, latency), which the standard leaves to the executor.
 
 Gate: stage 1 622 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## A failed or stalled retrieval is rejected (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that `/req/executor-start/one-run` keeps the one run slot from the moment a request arrives, while `retrieve-specification` and `retrieve-binding` have no failure rule and no deadline, so one unresponsive server can reject every healthy request.
+
+Owner's answer: "Reject on failure, and on a time limit (Recommended)", with the limit fixed in the standard at 30 seconds. Alternatives not chosen: reject on failure only; leave to the executor.
+
+Written (all `status: proposed`): `/req/executor-start/retrieval-failure` ("An executor SHALL reject a run request when it cannot retrieve the capability specification or the capability binding that the request names.") and `/req/executor-start/retrieval-time-limit` ("...has not retrieved ... within 30 seconds of receiving the request."), each with a test, listed after `retrieve-binding` in the start class and its conformance class. A shorter limit is allowed by the wording. The card also floated a stated per-executor limit member; it was not written and no member was added.
+
+Left open: a deadline for the other start-phase work (local checks); whether 30 seconds is the right number (the owner may change it).
+
+Gate: stage 1 626 records, no findings; stage 2 exit 0, baseline unchanged.

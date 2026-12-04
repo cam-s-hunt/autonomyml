@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-start/retrieval-time-limit
+status: proposed
+target: /req/executor-start/retrieval-time-limit
+purpose: Verify that an executor does not wait more than 30 seconds for the documents that a run request names.
+steps:
+  - Name a capability specification at a location whose server accepts the connection and never completes its response, and a valid capability binding. Send the run request.
+  - Send a second, valid run request 5 seconds later, and check that the executor rejects it while the first is being checked.
+  - Check that the executor reports the status REJECTED for the first request within 30 seconds of receiving it, and does not begin a run.
+  - Send a third, valid run request after that, and check that the executor does not reject it because of the first.
+  - Repeat with the capability binding in place of the capability specification.
