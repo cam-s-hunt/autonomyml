@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-start/result-data
+status: proposed
+target: /req/executor-start/result-data
+purpose: Verify that an executor states the fields of the result of a run in the member `data` of the CommandResult.
+steps:
+  - Start a run and let it end.
+  - Read the CommandResult resources of the run's command.
+  - Check that the member `data` of a CommandResult is a record that has the fields `cause` and `failedCleanUp`.
+  - Check that neither field appears in any other member of the CommandResult.

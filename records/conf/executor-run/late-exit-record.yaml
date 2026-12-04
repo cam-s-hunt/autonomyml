@@ -7,6 +7,6 @@ steps:
   - Use a capability specification with a state that has an exit action with a short time limit, a transition that leaves the state, and a following state from which the run can end normally.
   - Start a run, bring it to the state, and arrange that the command of the exit action does not complete within its time limit.
   - Cause the transition to be taken, and wait until the executor has stopped waiting for the exit action and has entered the following state.
-  - End the run normally and read the CommandResult. Check that `failedCleanUp` holds the name of the exit action and that the ending and the cause are those of the normal ending.
+  - End the run normally and read the member `data` of the CommandResult. Check that `failedCleanUp` holds the name of the exit action and that the ending and the cause are those of the normal ending.
   - Repeat with the status FAILED, with the status COMPLETED and with a cancel by a party other than the executor reported after the time limit and before the run ends, and check the same.
   - Repeat with an exit action that completes within its time limit, and check that its name is not listed.

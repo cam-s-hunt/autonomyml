@@ -16,6 +16,7 @@ requirements:
   - /req/executor-start/run-stream-cancel
   - /req/executor-start/run-stream-format
   - /req/executor-start/result-create
+  - /req/executor-start/result-data
   - /req/executor-start/retrieve-specification
   - /req/executor-start/retrieve-binding
   - /req/executor-start/retrieval-failure

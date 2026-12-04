@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/result-data
+status: proposed
+statement: An executor SHALL state the fields of the result of a run, including the fields `cause` and `failedCleanUp`, in the member `data` of the CommandResult, as an inline result of the CS API, and in no other member of the CommandResult.

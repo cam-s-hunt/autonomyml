@@ -3438,3 +3438,15 @@ Written (`status: proposed`): `/req/executor-start/run-request-schema` ("An exec
 Left open: semantic identifiers for the two fields (no assigned identifiers yet); how a client finds which control stream is the run stream; authentication and roles; whether a swapped request is rejected for a stated reason (the test only checks that it is rejected).
 
 Gate: stage 1 630 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## The result fields live in `data` (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), `B-standards-grounding.md` and `D-tests.md` item 16: Part 2 stores an inline result value in the member `data` of the CommandResult, so `cause` and `failedCleanUp` sit at `data.cause` and `data.failedCleanUp`, but the five requirements and their tests said only "a CommandResult with a field".
+
+Owner's answer: "In `data`, say so once (Recommended)". Alternatives not chosen: reword the five statements; leave as is.
+
+Written (`status: proposed`): `/req/executor-start/result-data` ("An executor SHALL state the fields of the result of a run, including the fields `cause` and `failedCleanUp`, in the member `data` of the CommandResult, as an inline result of the CS API, and in no other member of the CommandResult.") and `/conf/executor-start/result-data`, listed after `result-create` in the start class and its conformance class. Three existing tests (`/conf/executor-run/record-in-result`, `/conf/executor-tree/result-record`, `/conf/executor-run/late-exit-record`) now read the fields from the member `data`. The five requirement statements are unchanged.
+
+Left open: the review's further point that a pre-existing or externally created CommandResult can satisfy the "created at run end" tests (the tests do not isolate the writer or the result set); other result schemas.
+
+Gate: stage 1 632 records, no findings; stage 2 exit 0, baseline unchanged.

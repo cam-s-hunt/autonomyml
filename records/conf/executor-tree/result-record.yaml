@@ -7,4 +7,4 @@ steps:
   - Use a standalone behavior-tree capability specification whose root is an Action that sends a command.
   - Complete a run by a command that completes, another by a command that fails and another by a halt.
   - For each, read the CommandResult resources of the run's command.
-  - Check that a CommandResult has a field `cause` that is the cause of the run.
+  - Check that the member `data` of a CommandResult has a field `cause` that is the cause of the run.

@@ -12,6 +12,7 @@ tests:
   - /conf/executor-start/run-stream-cancel
   - /conf/executor-start/run-stream-format
   - /conf/executor-start/result-create
+  - /conf/executor-start/result-data
   - /conf/executor-start/retrieve-specification
   - /conf/executor-start/retrieve-binding
   - /conf/executor-start/retrieval-failure
