@@ -1,6 +1,7 @@
 {
   "expected": [
     "X010:MODSPEC_2:/req/executor-start",
+    "X010:MODSPEC_2:/conf/executor-start",
     "X010:MODSPEC_1:/per/behavior-tree/node-type",
     "X010:MODSPEC_1:/per/specification/postconditions",
     "X010:MODSPEC_1:/per/specification/target-outside-mode",

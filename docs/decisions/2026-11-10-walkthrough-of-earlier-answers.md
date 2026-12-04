@@ -3412,3 +3412,17 @@ Changed (owner's go-ahead, "Commit and continue" after the plan was stated): a `
 Left open: the three non-conforming example folders (`aerial-uxs`, `ground-rover`, and the like), which were not touched; whether to add a positive-control fixture that the document and executor tests must accept (the review's suggestion); the review's note that SWE's positional (`recordsAsArrays`) encodings are not addressed by the field-path rules.
 
 Gate: stage 1 628 records, no findings; stage 2 exit 0, baseline unchanged (records and document untouched).
+
+## The start class depends on the Part 2 control-stream class only (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), `B-standards-grounding.md` item 1 and `D-tests.md` item 8: `/req/executor-start` inherited the Part 2 control-stream and datastream requirements classes, but `/conf/executor-start` named no Part 2 conformance class and the API under test was unclear; the executor mixes a server role (hosting the control stream on which run requests arrive) and a client role (reading datastreams and sending commands that other services host).
+
+Owner's answer: "Control streams only, name the test (Recommended)". This revises the choice of 2026-11-28 to inherit both classes. Alternatives not chosen: keep both and name both tests; leave as is.
+
+Changes: `/req/executor-start` `inherit` no longer lists `http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/req/datastream`; `/conf/executor-start` gains `depends_on` with `http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/conf/controlstream`, so the conformance annex names the Part 2 test and the API under test is the API on which the executor accepts run requests. The master document's sentence now reads "the executor classes depend on the control stream class of Part 2" (one word group removed; the line count is unchanged).
+
+Left open: the Part 2 create class (a separate Part 2 class that also brings replace and delete; the owner's decision on those is needed) for the command, status and result creation that `accept-request` and `result-create` rely on; a statement of what the executor expects of the services whose datastreams it reads; the exact URI of the Part 2 conformance class was taken from the review's reading of Part 2 Annex A and has not been checked against the Part 2 text by the Architect.
+
+Gate: stage 1 628 records, no findings; stage 2 exit 0 after the baseline change below.
+
+Baseline (owner's yes, "Yes, add the one entry"): one entry added to `document/baseline.json`, `X010:MODSPEC_2:/conf/executor-start` (Metanorma says the provision points to a prerequisite outside the document, the same message already accepted for `/req/executor-start`); 54 entries now. Nothing was re-keyed.

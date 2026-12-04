@@ -3,6 +3,8 @@ id: /conf/executor-start
 title: Executor start
 status: proposed
 target: /req/executor-start
+depends_on:
+  - http://www.opengis.net/spec/ogcapi-connectedsystems-2/1.0/conf/controlstream
 tests:
   - /conf/executor-start/accept-request
   - /conf/executor-start/run-stream-async
