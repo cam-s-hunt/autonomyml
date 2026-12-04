@@ -8,3 +8,4 @@ steps:
   - For each, locate its member named `duration`.
   - Check that its value is a SWE Common Quantity.
   - Check that the unit of the Quantity is seconds.
+  - Check that the Quantity has a member `value` that is a finite number greater than zero, and that a Quantity with no `value`, or with a value that is zero, negative, NaN or infinite, does not satisfy this check.

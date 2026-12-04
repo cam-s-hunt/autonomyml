@@ -7,4 +7,4 @@ steps:
   - Identify the API on which the executor accepts run requests.
   - Retrieve the conformance declaration of the API.
   - Check that its member `conformsTo` lists at least one conformance class of this standard.
-  - Check that the executor conforms to each conformance class of this standard that the member lists, by running the abstract tests of that class and of the classes it depends on.
+  - Check that each conformance class of this standard that the member lists is one that applies to an executor.

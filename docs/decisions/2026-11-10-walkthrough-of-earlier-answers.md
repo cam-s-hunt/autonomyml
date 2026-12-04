@@ -3393,3 +3393,12 @@ Source: third review (Codex gpt-6.2-astra, extra-high effort), the test lens (`_
 Not in this batch (still to do): recursive `conformsTo` tests; duration tests accepting a Quantity with no value; the fault-injection fixtures (an upstream service answers HTTP 400); examples that fail the SWE Common schemas; `depends_on` for the Part 2 classes; start-class tests that depend on execution classes; the review's methodology items (inconclusive verdicts, evidence interfaces), which I will group for you.
 
 Gate: stage 1 628 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## Concrete defects, batch 2 of the third review (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort): `D-tests.md` items 7 and 17, `B-standards-grounding.md` (Quantity schema). Owner's answer: "Both fixes below (Recommended)". All `status: proposed`.
+
+1. Durations with no value. `/req/specification-json/max-age`, `time-limit` and `timeout-duration` now end "...a SWE Common Quantity whose unit is seconds and whose member `value` is a finite number greater than zero." Each test gains "Check that the Quantity has a member `value` that is a finite number greater than zero, and that a Quantity with no `value`, or with a value that is zero, negative, NaN or infinite, does not satisfy this check." So a zero limit (an immediate-stop exit, a zero maximum age) is not allowed; a separate rule for such cases is left open.
+2. `conformsTo` tests no longer call themselves. The last step ("conforms to each conformance class ... by running the abstract tests of that class and of the classes it depends on") is deleted from `/conf/specification-json/conforms-to` and `/conf/binding-json/conforms-to`, and replaced in `/conf/executor-start/conformance-declaration` by "Check that each conformance class of this standard that the member lists is one that applies to an executor." Whether the claim is true is established by running the listed classes' own tests at certification.
+
+Gate: stage 1 628 records, no findings; stage 2 exit 0, baseline unchanged.
