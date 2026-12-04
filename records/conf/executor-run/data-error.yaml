@@ -5,6 +5,7 @@ target: /req/executor-run/data-error
 purpose: Verify that an executor performs the exit actions of the states it is in, innermost first, when a condition reads a field that the schema does not mark optional and the value omits or nulls it.
 steps:
   - Use a capability specification with a condition that reads a field of a record result that the result schema does not mark optional, and with exit actions in the states the run will be in.
+  - A conforming service rejects a result that omits a required field, so supply such results through a test double of the data stream that the executor reads, and check that the executor received the result, for example from the requests that the double records.
   - Start a run and bring it to a state in which the condition is evaluated.
   - Supply a result that omits the field.
   - Check that the executor performs the exit actions of the states it is in, innermost first.

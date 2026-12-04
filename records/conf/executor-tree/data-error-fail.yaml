@@ -5,6 +5,7 @@ target: /req/executor-tree/data-error-fail
 purpose: Verify that a standalone tree run ends with the ending fail when a Condition reads a required field that a current observation omits or sets to null.
 steps:
   - Use a standalone behavior-tree capability specification whose root is a Fallback of a Condition that reads a field of a record result that the result schema does not mark optional, and an Action.
+  - A conforming service rejects a result that omits a required field, so supply such results through a test double of the data stream that the executor reads, and check that the executor received the result, for example from the requests that the double records.
   - Supply a result that omits the field, current when the run starts, and then start a run, so that the Condition reads it when the tree is first evaluated.
   - Check that the run ends with the ending fail and that the executor does not give the Condition the status FAILURE so as to start the Action.
   - Repeat with a result that sets the field to null, supplied before the run starts.

@@ -5,6 +5,7 @@ target: /req/executor-start/composite-no-observation
 purpose: Verify that a condition that reads a whole record or array reads no observation when any part of it has no usable value.
 steps:
   - Use a capability specification with a condition that reads a whole record result, and another that reads only one field of it.
+  - A conforming service rejects a result that omits a required field, so supply such results through a test double of the data stream that the executor reads, and check that the executor received the result, for example from the requests that the double records.
   - Supply a result in which one field is NaN and the others are valid, and repeat with that field a declared nil value.
   - Check that the condition that reads the whole record is treated as reading no observation.
   - Check that the condition that reads only a valid field is not.

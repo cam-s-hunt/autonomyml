@@ -5,6 +5,6 @@ target: /req/executor-run/record-in-result
 purpose: Verify that an executor creates a CommandResult that states the cause and the failed clean-up actions when a run ends.
 steps:
   - Complete a run by reaching a terminal state, another by a halt with a failing exit action, and another by an action failure.
-  - For each, read the CommandResult resources of the run's command.
+  - For each, check before the run ends that the command has no CommandResult, then, after the run ends, read the CommandResult resources of the run's command and check that exactly one has been created and that the executor created it.
   - Check that the member `data` of a CommandResult has a field `cause` that is the cause of the run.
   - Check that the member `data` of that CommandResult has a field `failedCleanUp` that lists the names of the failed clean-up actions, and is empty when none failed.

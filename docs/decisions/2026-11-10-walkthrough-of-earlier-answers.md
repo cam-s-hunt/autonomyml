@@ -3500,3 +3500,16 @@ Listed: the local-name pair after `control-streams` in the specification-JSON cl
 Left open (raised by the review, not decided): frame conversion for Time (the time scale of a `referenceFrame`); ordered categories and `codeSpace`; positional encodings of records and arrays; element paths and size limits for nested arrays; the `has()` function on absent fields; the full CEL environment (macros, overloads, extensions); the "CEL timestamp literal" wording in `/conf/executor-start/time-type`.
 
 Gate: stage 1 638 records, no findings; stage 2 exit 0, baseline unchanged (the term edit kept its line count, so no baseline key moved).
+
+## Test defects, batch 3 of the third review (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), the test lens (`D-tests.md` items 4, 11, 14, 16). Owner's answer: "All four fixes below (Recommended)". No requirement changed; all `status: proposed`.
+
+1. Faulty results cannot be posted to a conforming service (HTTP 400). Six tests (`/conf/executor-run/data-error`, `/conf/executor-run/cause-data-error`, `/conf/executor-tree/data-error-fail`, `/conf/executor-tree/data-error-cause`, `/conf/executor-start/composite-no-observation`, `/conf/executor-start/postcondition-decides`) gain a second step: such results are supplied through a test double of the data stream that the executor reads, and the tester checks that the executor received the result.
+2. `/conf/executor-start/data-stream-variable` gains a repeat with resultTimes that increase, decrease and interleave in one run, checking the choice after each publication (a frozen executor no longer passes).
+3. `/conf/executor-run/cancel-on-leave` uses two entry actions and checks that both commands are cancelled.
+4. `/conf/executor-run/record-in-result` and `/conf/executor-tree/result-record` check that the command has no CommandResult before the run ends and that exactly one, created by the executor, exists after.
+
+Not done (review items grouped for the owner): inconclusive verdicts where delivery order cannot be established (the last-check cancellation window, "as nearly as the test can arrange"); evidence interfaces for counting postcondition evaluations and node statuses; start-class tests that depend on execution classes; separate verdicts per requirement when one scenario is shared; command silence as proof that a run did not start; the entry-barrier test covering the run-start path and the three evaluation kinds. These change how a laboratory runs the suite rather than what the records require.
+
+Gate: stage 1 638 records, no findings; stage 2 exit 0, baseline unchanged.
