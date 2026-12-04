@@ -50,6 +50,7 @@ tests:
   - /conf/executor-start/kinds-supported
   - /conf/executor-start/unsupported-kind
   - /conf/executor-start/observation-age
+  - /conf/executor-start/observation-age-future
   - /conf/executor-start/evaluation-error
   - /conf/executor-start/composite-no-observation
   - /conf/executor-start/postcondition-order

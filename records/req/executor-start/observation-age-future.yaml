@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/observation-age-future
+status: proposed
+statement: An executor SHALL treat an observation of a data stream as no observation when its age is less than minus the maximum age of that stream.

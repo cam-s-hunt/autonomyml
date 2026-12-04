@@ -3367,3 +3367,15 @@ Written (all `status: proposed`): `/req/executor-start/retrieval-failure` ("An e
 Left open: a deadline for the other start-phase work (local checks); whether 30 seconds is the right number (the owner may change it).
 
 Gate: stage 1 626 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## An observation dated too far ahead is no observation (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that `/req/executor-start/observation-age` gives a future-dated observation a negative age, so a forecast issued now about tomorrow passes the freshness check, and a slow executor clock errs the same way.
+
+Owner's answer: "Allow the max age either way (Recommended)". Alternatives not chosen: clamp a future time to age zero; leave as is.
+
+Written (`status: proposed`): `/req/executor-start/observation-age-future` ("An executor SHALL treat an observation of a data stream as no observation when its age is less than minus the maximum age of that stream.") and `/conf/executor-start/observation-age-future`, listed after `observation-age` in the start class and its conformance class. The maximum age doubles as the tolerated clock skew; no number or member was added. The `no-observation` term is unchanged.
+
+Left open: reading forecasts (not possible in version 1); choosing the observation by greatest resultTime when a resultTime is in the future; clock-discontinuity rules.
+
+Gate: stage 1 628 records, no findings; stage 2 exit 0, baseline unchanged.

@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-start/observation-age-future
+status: proposed
+target: /req/executor-start/observation-age-future
+purpose: Verify that an executor treats an observation dated further ahead of its clock than the maximum age as no observation.
+steps:
+  - Use a capability specification with a data stream whose maximum age is a few seconds and a condition that reads it.
+  - Run each case below as a new run on a data stream that has no earlier observation, so that the observation reported is the one that the condition reads.
+  - Report an observation whose phenomenonTime is far in the future, for example a day ahead, and whose resultTime is the current time, and check that the executor treats the condition as reading no observation.
+  - Report an observation whose phenomenonTime is ahead of the executor's clock by less than the maximum age, and check that the executor treats the condition as reading a usable value.
+  - Report an observation with no phenomenonTime and a resultTime far in the future, and check that the executor treats the condition as reading no observation.
+  - Report an observation with no phenomenonTime and a resultTime ahead of the executor's clock by less than the maximum age, and check that the executor treats the condition as reading a usable value.
