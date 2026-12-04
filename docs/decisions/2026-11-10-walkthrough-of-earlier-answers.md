@@ -3474,3 +3474,15 @@ Changed (`status: proposed`): `/req/document/version` now reads "A document SHAL
 Left open: a content digest for real pinning.
 
 Gate: stage 1 632 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## No repeated member names in a specification or binding (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), `C-requirements-red-team.md` item 18: RFC 8259 says member names SHOULD be unique and that parsers differ on duplicates, so a specification with two `initial` members or a binding with two entries for one local name can mean different things on different parsers while passing every check on the one the checker's parser kept.
+
+Owner's answer: "Yes, no repeated names (Recommended)". Alternative not chosen: leave as is.
+
+Changed (`status: proposed`): `/req/specification-json/json-text` and `/req/binding-json/json-text` now end "...whose top-level value is an object and in which no object has two members with the same name." Both tests gain a step that checks the text before conversion to an object model, at any depth, and that a text with a repeated member name does not pass. A standalone tree is a specification document, so it is covered by the specification rule.
+
+Left open: how a tool detects duplicates (a parser mode that reports them, or a scan of the text); nothing says an executor must reject such a document at start beyond the existing rule that it rejects documents that do not conform.
+
+Gate: stage 1 632 records, no findings; stage 2 exit 0, baseline unchanged.

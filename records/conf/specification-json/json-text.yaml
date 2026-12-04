@@ -7,3 +7,4 @@ steps:
   - Parse the capability specification as a JSON text as defined by RFC 8259.
   - Check that it parses without error.
   - Check that the top-level value is an object.
+  - Check, on the text before it is converted to an object model, that no object in it, at any depth, has two members with the same name, and that a text in which an object repeats a member name does not pass this test.
