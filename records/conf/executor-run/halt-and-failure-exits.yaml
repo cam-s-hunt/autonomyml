@@ -9,5 +9,5 @@ steps:
   - While the first exit action of A is in progress, cancel the run's command, and then make the second exit action of A be rejected.
   - Check that the executor performs the remaining exit actions of the states the run is in, innermost first, without sending an exit action a second time.
   - Repeat with the cancel during the transition and the failure in an entry action of B, and check that the executor then performs the exit actions of the states it has entered and of those it has not left, innermost first, without sending an exit action a second time.
-  - Repeat with the command of A cancelled by a party other than the executor, while the first exit action of A is in progress, in place of the rejected exit action, and check the same.
+  - Repeat with the command of the second exit action of A cancelled by a party other than the executor, in place of the rejection, and check the same.
   - Repeat with a condition of A that reads a field of a data stream that the result schema does not mark optional, and a new observation that omits that field while the first exit action of A is in progress, in place of the rejected exit action, and check the same.

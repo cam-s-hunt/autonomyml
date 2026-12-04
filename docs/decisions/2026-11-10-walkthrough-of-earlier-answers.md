@@ -3379,3 +3379,17 @@ Written (`status: proposed`): `/req/executor-start/observation-age-future` ("An 
 Left open: reading forecasts (not possible in version 1); choosing the observation by greatest resultTime when a resultTime is in the future; clock-discontinuity rules.
 
 Gate: stage 1 628 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## Test defects, batch 1 of the third review (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), the test lens (`_bmad-output/review-2026-12-04-codex-astra-xhigh/D-tests.md`, items 2, 3, 13, 15, 20). Owner's answer: "All five fixes below (Recommended)". No requirement changed; all `status: proposed`.
+
+1. `halt-and-failure-{cause,ending,exits,in-transition}`: the repeat "the command of A cancelled by a party other than the executor, while the first exit action of A is in progress" could not work, because the executor has already cancelled A's command on leaving A. It is now "the command of the second exit action of A cancelled by a party other than the executor, in place of the rejection" (an action failure). A command failure cannot occur in that window and is not tested there. (An error of the Architect's, confirmed by the review.)
+2. `/conf/executor-start/command-schema-format`: the step that read a field of the control stream's result schema in a condition is deleted (a condition reads a Command, not a CommandResult); step 2 now also checks that both the parameters schema and the result schema are obtained from the schema resource. (An error of the Architect's, confirmed by the review.)
+3. `/conf/executor-tree/resume`: the final step also checks that the run has not ended before the COMPLETED status is reported, so a Fallback that re-checks its first child fails.
+4. `outcome-after-invariants`, `outcome-after-transitions`, `outcome-before-timeout`: the fixtures no longer require a root that returns SUCCESS in an evaluation where the tree must not be evaluated; they use a status that would make it return SUCCESS, and, for the timeout, a duration already elapsed when the status arrives.
+5. `no-observation`, `invariant-no-observation`, `postcondition-no-observation`: the out-of-band case is now "an observation of a data stream that the executor accepted at start, whose result is given by a link and not inline", consistent with `result-in-schema`, which rejects a stream with only a result link.
+
+Not in this batch (still to do): recursive `conformsTo` tests; duration tests accepting a Quantity with no value; the fault-injection fixtures (an upstream service answers HTTP 400); examples that fail the SWE Common schemas; `depends_on` for the Part 2 classes; start-class tests that depend on execution classes; the review's methodology items (inconclusive verdicts, evidence interfaces), which I will group for you.
+
+Gate: stage 1 628 records, no findings; stage 2 exit 0, baseline unchanged.

@@ -5,6 +5,6 @@ target: /req/executor-hybrid/outcome-before-timeout
 purpose: Verify that the outcome of a behavior tree takes precedence over a timeout.
 steps:
   - Use a capability specification with a state of kind behavior tree whose root is an Action that sends a command, `onSuccess` and `onFailure` naming states, and the other items named below.
-  - Give the state a timeout whose target differs from `onSuccess` and whose duration elapses at the moment the root returns SUCCESS.
+  - Give the state a timeout whose target differs from `onSuccess` and whose duration has already elapsed when the status that makes the root return SUCCESS is received, so that both are eligible in one evaluation.
   - Check that the executor takes the target `onSuccess` and not the target of the timeout.
   - Repeat with the root returning FAILURE and the target `onFailure`, and check the same.

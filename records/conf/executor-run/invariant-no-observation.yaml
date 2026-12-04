@@ -5,5 +5,5 @@ target: /req/executor-run/invariant-no-observation
 purpose: Verify that an invariant that reads a value counted as no observation is treated as broken.
 steps:
   - Use a capability specification with an invariant that holds for a valid value.
-  - "Supply each case of no observation: a value that is stale, a stream that has never reported, a NaN, a declared nil value, and, for a condition that reads a field the schema marks optional, a record that omits the field and a record that sets it to null, an array with more elements than the maximum size that the specification declares, and an observation whose result is held out of band."
+  - "Supply each case of no observation: a value that is stale, a stream that has never reported, a NaN, a declared nil value, and, for a condition that reads a field the schema marks optional, a record that omits the field and a record that sets it to null, an array with more elements than the maximum size that the specification declares, and an observation of a data stream that the executor accepted at start, whose result is given by a link and not inline."
   - For each, check that the executor treats the invariant as broken.

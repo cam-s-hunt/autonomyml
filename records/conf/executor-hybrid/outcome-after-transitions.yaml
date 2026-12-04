@@ -6,6 +6,6 @@ purpose: Verify that a transition takes precedence over the outcome of a behavio
 steps:
   - Use a capability specification with a state of kind behavior tree whose root is an Action that sends a command, `onSuccess` and `onFailure` naming states, and the other items named below.
   - Give the state a transition whose condition reads the status of the command that the Action sends, is met when that command is COMPLETED, and whose target differs from `onSuccess`.
-  - Report the status COMPLETED of the command, so that in one evaluation that condition is met and the root returns SUCCESS.
+  - Report the status COMPLETED of the command, which meets that condition and would make the root return SUCCESS if the behavior tree were evaluated.
   - Check that the executor takes the transition and not the target `onSuccess`.
   - Repeat with the transition on a mode that encloses the state, and check the same.
