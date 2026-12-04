@@ -3343,3 +3343,15 @@ Changed: one sentence added to `document/doc.adoc` after the standalone-tree sen
 Left open: a reactive Sequence or monitored-Action construct for a later version. The review's test finding that the Fallback case of `/conf/executor-tree/resume` can pass for a broken Fallback is a concrete defect, handled in the defect batches.
 
 Gate: stage 1 622 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## Runaway transition cycles are stated, not policed (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that a valid specification (a self-transition whose condition is `true`; `/conf/executor-run/transition-extent` requires re-entry and re-sending the command) can issue commands indefinitely with no new input.
+
+Owner's answer: "Say so, leave to authors (Recommended)". Alternatives not chosen: cap consecutive moves (about 100, needing a fourth failure cause in roughly eight records); one move per input (reverses chained moves and entry evaluation).
+
+Changed: one passage added to the Scope of `document/doc.adoc`, at the end of the standalone-tree paragraph (a separate paragraph would have moved the XML lines and so the baseline keys of 35 compile messages, which needs the owner's yes to re-key): "A specification can contain a cycle of transitions that is taken without waiting for an observation or a command status, for example a transition from a state to itself whose condition is always true; an executor that runs such a specification sends the commands of the states of the cycle each time it enters them. This part states no limit on such a cycle; the author of the specification is responsible for avoiding it." No requirement or test changed.
+
+Left open: a cap on consecutive moves in a later version; executor resource budgets (admission limits, event backlog, latency), which the standard leaves to the executor.
+
+Gate: stage 1 622 records, no findings; stage 2 exit 0, baseline unchanged.
