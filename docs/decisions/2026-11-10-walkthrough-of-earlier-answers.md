@@ -3206,3 +3206,12 @@ The second review rated `/req/executor-run/halt-and-failure-in-transition` High 
 - **Class lists:** the four new requirements and tests follow the original in `/req/executor-run` and `/conf/executor-run`.
 - **`/conf/executor-run/halt-in-transition`:** its pointer now reads "the tests whose identifiers begin /conf/executor-run/halt-and-failure-".
 - **Still open (next card):** whether the trigger "a failure occurs" should name more failures than an exit or entry action (a command failure or a data error during a slow transition).
+
+### Second review, Medium: name the failures in the `halt-and-failure-*` trigger (2026-12-04)
+
+The five `halt-and-failure-*` requirements began "...and a failure occurs before that transition is complete", with "failure" undefined and the tests failing only an exit or entry action. Owner decision: "Name all three failures (Recommended)". Gate stage 1: 614 records, no findings. Stage 2: exit 0, baseline unchanged (53 entries). `status: proposed`.
+
+- **Trigger of each of the five requirements** (same identifiers, duties unchanged): "An executor SHALL, when the command of a run is cancelled while a transition is in progress and an action failure, a command failure or a data error occurs before that transition is complete, ..." (the names the clean-up rules use).
+- **Tests:** the first four (`halt-and-failure-in-transition`, `-exits`, `-ending`, `-cause`) keep the exit-action and entry-action cases and add two repeats in place of the rejected exit action: the command of A cancelled by a party other than the executor during A's first exit action; and a condition of A that reads a field the schema does not mark optional, with a new observation that omits it during that exit action. Their purposes name the three failures. `-failed-action` is unchanged (it applies only to an exit action).
+- **Not added:** a fixture for a command that fails in a state the transition has just entered (hard to catch before the transition completes).
+- **Open (raised to the owner):** the complementary rule `/req/executor-run/halt-in-transition` still says "no failure occurs before it is complete"; not reworded, since the owner's answer named the five requirements only.

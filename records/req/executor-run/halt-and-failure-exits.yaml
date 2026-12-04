@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-run/halt-and-failure-exits
 status: proposed
-statement: An executor SHALL, when the command of a run is cancelled while a transition is in progress and a failure occurs before that transition is complete, perform the exit actions of the states that the run is in, innermost first.
+statement: An executor SHALL, when the command of a run is cancelled while a transition is in progress and an action failure, a command failure or a data error occurs before that transition is complete, perform the exit actions of the states that the run is in, innermost first.
