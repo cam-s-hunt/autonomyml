@@ -43,6 +43,7 @@ requirements:
   - /req/executor-run/halt-end
   - /req/executor-run/exit-time-limit
   - /req/executor-run/late-exit-status
+  - /req/executor-run/late-exit-record
   - /req/executor-run/second-halt
   - /req/executor-run/halt-in-clean-up
   - /req/executor-run/halt-in-clean-up-cause

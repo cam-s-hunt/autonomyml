@@ -3307,3 +3307,15 @@ Changes (all `status: proposed`):
 Left open: whether a handled failure is recorded anywhere (not required); a transition unrelated to the failure whose condition happens to be met in the same evaluation also handles it.
 
 Gate: stage 1 620 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## An exit action that overruns on a transition is recorded (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that a normal transition could hide a failed exit action behind COMPLETED: the exit overruns, the executor moves on, the late FAILED is ignored, and the run can succeed with an empty `failedCleanUp`.
+
+Owner's answer: "Record the overrun (Recommended)". Alternatives not chosen: fail the run on a late FAILED; leave as is.
+
+Written (`status: proposed`): new `/req/executor-run/late-exit-record` ("An executor SHALL record, with the ending of a run, the name of each exit action that reached its time limit while the run left a state by a transition.") and `/conf/executor-run/late-exit-record`, listed after `late-exit-status` in the run class and its conformance class. `/conf/executor-run/late-exit-status` points to it. The earlier decision stands: a late status changes neither the ending nor the cause.
+
+Left open: letting a specification declare that an overrun on a given exit fails the run (needs a new member).
+
+Gate: stage 1 622 records, no findings; stage 2 exit 0, baseline unchanged.

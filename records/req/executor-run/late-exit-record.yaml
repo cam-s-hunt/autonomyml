@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/late-exit-record
+status: proposed
+statement: An executor SHALL record, with the ending of a run, the name of each exit action that reached its time limit while the run left a state by a transition.

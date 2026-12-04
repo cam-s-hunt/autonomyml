@@ -9,4 +9,4 @@ steps:
   - Cause the transition to be taken, and wait until the executor has stopped waiting for the exit action and has entered the following state.
   - Report the status FAILED for the command of the exit action, and check that the executor begins no clean-up, does not leave the following state because of it, and sends no further command.
   - Repeat with the status COMPLETED, and with the command cancelled by a party other than the executor, and check the same.
-  - End the run normally and check that its ending and cause are those of the normal ending and not those of the late status.
+  - End the run normally and check that its ending and cause are those of the normal ending and not those of the late status. The record of the overrun is tested under /conf/executor-run/late-exit-record.
