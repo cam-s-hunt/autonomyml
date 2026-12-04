@@ -8,4 +8,5 @@ steps:
   - Start a run, leave the command of the first Action EXECUTING, and cancel the run's command; let the cancel of the command of the first Action be accepted. Read the CommandResult of the run and check that `failedCleanUp` is an empty array.
   - Repeat with the control stream rejecting the cancel of the command of the first Action, and check that `failedCleanUp` holds the name of the first Action.
   - Repeat with a cancel that cannot be sent, and check the same.
+  - Repeat with a cancel that the control stream neither accepts nor rejects before the run ends, and check that `failedCleanUp` holds the name of the first Action.
   - Repeat with a run that ends without a halt, because the root returns SUCCESS or FAILURE, and check that `failedCleanUp` is an empty array.

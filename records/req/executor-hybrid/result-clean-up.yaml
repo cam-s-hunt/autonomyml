@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-hybrid/result-clean-up
 status: proposed
-statement: An executor SHALL add to the field `failedCleanUp` of the CommandResult of a run, after the names of the exit actions that failed, the name of each node of type Action of the behavior tree of a state for which the cancel of its command, sent when the run left that state, was rejected, as reported before the run ended, or could not be sent.
+statement: An executor SHALL add to the field `failedCleanUp` of the CommandResult of a run, after the names of the exit actions that failed, the name of each node of type Action of the behavior tree of a state for which the cancel of its command, sent when the run left that state, was rejected, as reported before the run ended, could not be sent, or had been sent but had been neither accepted nor rejected when the run ended.

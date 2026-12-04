@@ -10,5 +10,5 @@ steps:
   - Repeat with the state left by a timeout and with the run halted while in the state, and check the same.
   - Repeat with a cancel that is accepted, and check that the name of the Action is not listed.
   - Repeat with the cancel of the command of the Action being impossible to send, and check that `failedCleanUp` holds the name of the Action.
-  - Repeat with the rejection of the cancel reported only after the run has ended, and check that the name of the Action is not added to the CommandResult that was already created.
+  - Repeat with a cancel that the control stream neither accepts nor rejects before the run ends, and check that `failedCleanUp` holds the name of the Action. Then report the rejection of the cancel after the run has ended, and check that the CommandResult that was already created does not change and that the name is listed once.
   - Repeat with a run that visits the state of kind behavior tree twice and leaves it each time with the cancel of the Action rejected, and check that `failedCleanUp` holds the name of the Action of each visit.

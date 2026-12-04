@@ -3276,3 +3276,18 @@ Changes (all `status: proposed`):
 Left open: how a specification asks for an interlock that has no observation (an invariant reading no observation is still treated as broken, so on entry its commands are now withheld).
 
 Gate: stage 1 620 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## A cancel that was never answered is listed as failed clean-up (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that `/req/executor-tree/halt-end` and `/req/executor-hybrid/result-clean-up` let a run end as halted, with an empty `failedCleanUp`, while a cancel was unanswered or was rejected after the run ended, and `/req/executor-start/one-run` then frees the executor.
+
+Owner's answer: "List it in the result (Recommended)".
+
+Changes (all `status: proposed`):
+- `/req/executor-tree/result-clean-up` and `/req/executor-hybrid/result-clean-up` also list the Action whose cancel "had been sent but had been neither accepted nor rejected when the run ended".
+- The tree test gains a repeat with a cancel that gets no answer before the run ends. In the hybrid test the existing late-rejection step now expects the name to be listed (the cancel was unanswered when the run ended) and the already-created CommandResult not to change.
+- Unchanged: `halt-end` (the run still ends as halted), `one-run` (the executor is still free afterwards), and the rule that a CommandResult already created is not changed by a later rejection.
+
+Left open: whether a new run may be refused until the cancel is answered (the option "List it, and hold the executor" was not chosen, so a conflicting operation can still start); the cancel of a state's own command, which has no name field in the result.
+
+Gate: stage 1 620 records, no findings; stage 2 exit 0, baseline unchanged.
