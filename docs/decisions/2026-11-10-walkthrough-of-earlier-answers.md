@@ -3291,3 +3291,19 @@ Changes (all `status: proposed`):
 Left open: whether a new run may be refused until the cancel is answered (the option "List it, and hold the executor" was not chosen, so a conflicting operation can still start); the cancel of a state's own command, which has no name field in the result.
 
 Gate: stage 1 620 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## A transition can recover from a command failure (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that `/req/executor-run/failure-first` made every recovery transition on a failed state command unreachable, although the conforming examples (`waypoint-navigation`, `guarded-waypoint-navigation`, `takeoff-survey-and-rtl`) contain such transitions (for example "takeoff FAILED goes to AbortReturnHome", "RTL FAILED goes to EmergencyLandImmediate").
+
+Owner's answer: "Let a transition recover (Recommended)". Alternatives not chosen: keep run-always-fails and remove the dead transitions from the examples; a per-state list of handled failures (new specification member).
+
+Changes (all `status: proposed`):
+- `/req/executor-run/command-failure` now reads "...or cannot be sent, and it takes no transition in the evaluation in which it detects that, perform the exit actions...". A transition, or the response of an invariant (which is a transition), taken in that evaluation handles the failure: no clean-up, no fail ending.
+- `/req/executor-run/failure-first` now reads "...begins the clean-up for an action failure or a data error." (command failure removed from it).
+- `/conf/executor-run/failure-first` rewritten: the handled case (invariant response wins, then transition only), the unhandled case, and action failure and data error with a met transition still taking none. `/conf/executor-run/command-failure` gains a recovery repeat.
+- Unchanged: entry-action failure, exit-action failure and data error always fail the run (decided 2026-11-13); the examples' README limitation 4 (no fallback after an action failure) stands.
+
+Left open: whether a handled failure is recorded anywhere (not required); a transition unrelated to the failure whose condition happens to be met in the same evaluation also handles it.
+
+Gate: stage 1 620 records, no findings; stage 2 exit 0, baseline unchanged.

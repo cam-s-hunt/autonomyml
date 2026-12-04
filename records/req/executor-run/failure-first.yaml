@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-run/failure-first
 status: proposed
-statement: An executor SHALL NOT take a transition or the response of an invariant in an evaluation in which it begins the clean-up for a failure.
+statement: An executor SHALL NOT take a transition or the response of an invariant in an evaluation in which it begins the clean-up for an action failure or a data error.

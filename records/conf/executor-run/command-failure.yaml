@@ -12,4 +12,5 @@ steps:
   - Repeat with a command that is cancelled directly on its control stream by a party other than the executor.
   - Check that the executor performs the exit actions of the states it is in, innermost first.
   - Cause the executor to cancel the command itself by leaving the state, and check that this is not treated as a failure.
+  - Repeat with a transition of the state whose condition is met by the status FAILED of its command and that names a state B, and check that the executor takes that transition, enters B, performs no exit actions for the failure, and does not end the run with the ending fail. Repeat with an invariant of the state that the same status breaks, whose response names a state A, and check that the executor enters A and not B.
   - Repeat once with the run's command cancelled while the exit actions are in progress, and check that the run then ends as halted (see the test of /req/executor-run/halt-in-clean-up).
