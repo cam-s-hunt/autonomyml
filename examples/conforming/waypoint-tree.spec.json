@@ -7,7 +7,7 @@
   "dataStreams": {
     "pose": {
       "maxAge": {
-        "type": "Quantity",
+        "type": "Quantity", "label": "Maximum age",
         "definition": "https://example.org/autonomyml/def/MaximumAge",
         "uom": {
           "code": "s"
@@ -47,13 +47,13 @@
         "name": "DriveToWaypoint",
         "controlStream": "navigate",
         "parameters": {
-          "type": "Vector",
+          "type": "Vector", "label": "Platform location",
           "definition": "http://www.opengis.net/def/property/OGC/0/PlatformLocation",
           "referenceFrame": "http://www.opengis.net/def/crs/EPSG/0/4326",
           "coordinates": [
             {
               "name": "lat",
-              "type": "Quantity",
+              "type": "Quantity", "label": "Lat",
               "definition": "http://www.opengis.net/def/axis/OGC/1/lat",
               "axisID": "Lat",
               "uom": {
@@ -63,7 +63,7 @@
             },
             {
               "name": "lon",
-              "type": "Quantity",
+              "type": "Quantity", "label": "Lon",
               "definition": "http://www.opengis.net/def/axis/OGC/1/lon",
               "axisID": "Lon",
               "uom": {

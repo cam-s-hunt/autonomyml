@@ -3402,3 +3402,13 @@ Source: third review (Codex gpt-6.2-astra, extra-high effort): `D-tests.md` item
 2. `conformsTo` tests no longer call themselves. The last step ("conforms to each conformance class ... by running the abstract tests of that class and of the classes it depends on") is deleted from `/conf/specification-json/conforms-to` and `/conf/binding-json/conforms-to`, and replaced in `/conf/executor-start/conformance-declaration` by "Check that each conformance class of this standard that the member lists is one that applies to an executor." Whether the claim is true is established by running the listed classes' own tests at certification.
 
 Gate: stage 1 628 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## Conforming examples now pass the SWE Common schemas (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), `B-standards-grounding.md`: all 77 typed components in the five `examples/conforming/*.spec.json` files lacked the `label` that the released `Quantity.json` and `Vector.json` require, so every example failed the SWE Common 3.0 schemas the standard cites. The Architect reproduced the failure by validating each typed component against the released `sweCommon.json` (draft 2020-12), with the schemas fetched from the public OGC schema repository.
+
+Changed (owner's go-ahead, "Commit and continue" after the plan was stated): a `label` added to all 77 components (derived from the component's `definition` or `name`, for example "Maximum age", "Platform location", "Latitude"); in `takeoff-survey-and-rtl.spec.json` the waypoint `DataRecord` and its three Quantity fields also gained the `definition` they need. After the change all typed components in all five files validate. The README under `examples/conforming/` now says what was checked and what was not (components one by one, not whole documents; CEL still not type-checked; identifiers still placeholders). The validation script is not in the repository and is not part of the gate.
+
+Left open: the three non-conforming example folders (`aerial-uxs`, `ground-rover`, and the like), which were not touched; whether to add a positive-control fixture that the document and executor tests must accept (the review's suggestion); the review's note that SWE's positional (`recordsAsArrays`) encodings are not addressed by the field-path rules.
+
+Gate: stage 1 628 records, no findings; stage 2 exit 0, baseline unchanged (records and document untouched).

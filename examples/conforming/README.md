@@ -2,7 +2,9 @@
 
 `waypoint-navigation.spec.json` and `waypoint-navigation.ugv-alpha-01.binding.json` re-express the simple ground-rover example (`../ground-rover/waypoint-navigation.*`) in the shapes decided so far (all `status: proposed` records under `records/`). The earlier examples in the other folders are untouched and do **not** conform. Each file states a `conformsTo` member (the core rule of 2026-11-28) with the relative class identifier it claims, `/conf/specification-json` or `/conf/binding-json`; the full identifiers (URIs) are not available because the namespace is unregistered.
 
-**Not checked:** the documents were checked only by a hand-written structural script (members present, names unique, targets exist, binding keys match the specification). The CEL conditions were not type-checked, the SWE Common components were not validated against the pinned schemas, and the identifiers (`example.org` URIs) are placeholders; none is an assigned identifier.
+**Checked (2026-12-04):** every SWE Common component in the five specifications (77 objects, including the `DataArray` of waypoints and the Vectors) was validated against the released SWE Common 3.0 JSON schemas (`sweCommon.json`, draft 2020-12), after a review found that all five failed because the components had no `label`. The binding files hold no typed components. The validation covers the components one by one, not whole documents, and is not part of the gate.
+
+**Not checked:** the documents were checked only by a hand-written structural script (members present, names unique, targets exist, binding keys match the specification). The CEL conditions were not type-checked, and the identifiers (`example.org` URIs) are placeholders; none is an assigned identifier.
 
 ## What the exercise showed (gaps, not decisions)
 
@@ -17,7 +19,7 @@
 
 ## Guarded example (`guarded-waypoint-navigation.*`, proposal, not validated)
 
-Re-expresses `../ground-rover/guarded-waypoint-navigation.*`. Same checks as above (hand-written structural script only; CEL not type-checked; SWE Common not validated; `example.org` identifiers are placeholders). It uses a mode (`ActiveNavigation`) holding the command state, two mode-level invariants, mode-level transitions, a mode timeout and a mode exit action.
+Re-expresses `../ground-rover/guarded-waypoint-navigation.*`. Same checks as above (hand-written structural script only; CEL not type-checked; `example.org` identifiers are placeholders). It uses a mode (`ActiveNavigation`) holding the command state, two mode-level invariants, mode-level transitions, a mode timeout and a mode exit action.
 
 ### What the exercise showed (gaps, not decisions)
 
@@ -33,7 +35,7 @@ Re-expresses `../ground-rover/guarded-waypoint-navigation.*`. Same checks as abo
 
 ## Aerial example (`takeoff-survey-and-rtl.*`, proposal, not validated)
 
-Re-expresses `../aerial-uxs/takeoff-survey-and-rtl.*`. Same checks as above (structural script only; CEL not type-checked; SWE Common, including the `DataArray` of waypoints, not validated; `example.org` identifiers are placeholders). Three levels of nesting: `AirborneEnvelope` holds `MissionFlight` (holding `Takeoff` and `Survey`), `ReturnHome` and `AbortReturnHome`; `EmergencyLandImmediate` and the two terminal states are at the top level.
+Re-expresses `../aerial-uxs/takeoff-survey-and-rtl.*`. Same checks as above (structural script only; CEL not type-checked; `example.org` identifiers are placeholders). Three levels of nesting: `AirborneEnvelope` holds `MissionFlight` (holding `Takeoff` and `Survey`), `ReturnHome` and `AbortReturnHome`; `EmergencyLandImmediate` and the two terminal states are at the top level.
 
 ### What the exercise showed (gaps, not decisions)
 
@@ -51,7 +53,7 @@ Re-expresses `../aerial-uxs/takeoff-survey-and-rtl.*`. Same checks as above (str
 
 - `waypoint-tree.spec.json` and `waypoint-tree.ugv-alpha-01.binding.json`: a **standalone behavior tree** (top-level `tree`, no `states` or `initial`). The root is a Sequence named `Mission` of a Condition (`PoseValid`) and an Action (`DriveToWaypoint`), with one postcondition. `PoseValid` guards only the start of the drive: a Sequence does not evaluate its earlier children again while a later child is RUNNING, so a pose that becomes unusable mid-drive does not stop it. A guard that must hold throughout an Action is an invariant of a state of kind behavior tree.
 - `two-waypoint-hybrid.spec.json` and `two-waypoint-hybrid.ugv-alpha-01.binding.json`: a **hybrid**. The state `Patrol` is of kind `behaviorTree` (a Sequence of two Actions, `FirstLeg` and `SecondLeg`, on one control stream) with `onSuccess` (`Arrived`), `onFailure` (`SafeHold`), an invariant and a timeout; `SafeHold` is a command state and the other two states are terminal.
-- Each file states `conformsTo` and uses only the four node types the standard defines. They were checked only by a hand-written structural script (names unique, node rules, targets and streams exist, binding keys match); the CEL conditions were not type-checked, the SWE Common components were not validated, and the identifiers are placeholders.
+- Each file states `conformsTo` and uses only the four node types the standard defines. They were checked only by a hand-written structural script (names unique, node rules, targets and streams exist, binding keys match); the CEL conditions were not type-checked, and the identifiers are placeholders.
 
 **What writing them showed (gaps; items 1 and 2 were then decided to be by design, 2026-11-28: a behavior that needs a timeout, invariants or clean-up uses a state of kind behavior tree inside a state machine):**
 

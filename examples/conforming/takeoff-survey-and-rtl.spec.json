@@ -5,7 +5,7 @@
   "dataStreams": {
     "pose": {
       "maxAge": {
-        "type": "Quantity",
+        "type": "Quantity", "label": "Maximum age",
         "definition": "https://example.org/autonomyml/def/MaximumAge",
         "uom": {
           "code": "s"
@@ -41,7 +41,7 @@
     },
     "wind": {
       "maxAge": {
-        "type": "Quantity",
+        "type": "Quantity", "label": "Maximum age",
         "definition": "https://example.org/autonomyml/def/MaximumAge",
         "uom": {
           "code": "s"
@@ -58,7 +58,7 @@
     },
     "battery": {
       "maxAge": {
-        "type": "Quantity",
+        "type": "Quantity", "label": "Maximum age",
         "definition": "https://example.org/autonomyml/def/MaximumAge",
         "uom": {
           "code": "s"
@@ -75,7 +75,7 @@
     },
     "payload": {
       "maxAge": {
-        "type": "Quantity",
+        "type": "Quantity", "label": "Maximum age",
         "definition": "https://example.org/autonomyml/def/MaximumAge",
         "uom": {
           "code": "s"
@@ -140,7 +140,7 @@
           ],
           "timeout": {
             "duration": {
-              "type": "Quantity",
+              "type": "Quantity", "label": "Timeout",
               "definition": "https://example.org/autonomyml/def/Timeout",
               "uom": {
                 "code": "s"
@@ -154,12 +154,12 @@
               "kind": "command",
               "controlStream": "takeoff",
               "parameters": {
-                "type": "DataRecord",
+                "type": "DataRecord", "label": "Takeoff command",
                 "definition": "https://example.org/autonomyml/def/TakeoffCommand",
                 "fields": [
                   {
                     "name": "targetAltitudeAgl",
-                    "type": "Quantity",
+                    "type": "Quantity", "label": "Altitude above ground level",
                     "definition": "https://example.org/autonomyml/def/AltitudeAboveGroundLevel",
                     "uom": {
                       "code": "m"
@@ -176,7 +176,7 @@
               ],
               "timeout": {
                 "duration": {
-                  "type": "Quantity",
+                  "type": "Quantity", "label": "Timeout",
                   "definition": "https://example.org/autonomyml/def/Timeout",
                   "uom": {
                     "code": "s"
@@ -190,34 +190,35 @@
               "kind": "command",
               "controlStream": "trajectory",
               "parameters": {
-                "type": "DataArray",
+                "type": "DataArray", "label": "Waypoint array 3D",
                 "definition": "https://example.org/autonomyml/def/WaypointArray3D",
                 "elementCount": {
-                  "type": "Count",
+                  "type": "Count", "label": "Waypoint count",
                   "value": 3
                 },
                 "elementType": {
                   "name": "waypoint",
-                  "type": "DataRecord",
+                  "type": "DataRecord", "label": "Waypoint",
+                  "definition": "https://example.org/autonomyml/def/Waypoint",
                   "fields": [
                     {
                       "name": "lat",
-                      "type": "Quantity",
-                      "uom": {
+                      "type": "Quantity", "label": "Latitude",
+                      "definition": "http://www.opengis.net/def/axis/OGC/1/lat",                      "uom": {
                         "code": "deg"
                       }
                     },
                     {
                       "name": "lon",
-                      "type": "Quantity",
-                      "uom": {
+                      "type": "Quantity", "label": "Longitude",
+                      "definition": "http://www.opengis.net/def/axis/OGC/1/lon",                      "uom": {
                         "code": "deg"
                       }
                     },
                     {
                       "name": "altitudeAgl",
-                      "type": "Quantity",
-                      "uom": {
+                      "type": "Quantity", "label": "Altitude above ground level",
+                      "definition": "https://example.org/autonomyml/def/AltitudeAgl",                      "uom": {
                         "code": "m"
                       }
                     }
@@ -249,12 +250,12 @@
                   "name": "StartCapture",
                   "controlStream": "camera",
                   "parameters": {
-                    "type": "DataRecord",
+                    "type": "DataRecord", "label": "Camera command",
                     "definition": "https://example.org/autonomyml/def/CameraCommand",
                     "fields": [
                       {
                         "name": "trigger",
-                        "type": "Text",
+                        "type": "Text", "label": "Trigger",
                         "definition": "https://example.org/autonomyml/def/Trigger",
                         "value": "START"
                       }
@@ -267,19 +268,19 @@
                   "name": "StopCapture",
                   "controlStream": "camera",
                   "parameters": {
-                    "type": "DataRecord",
+                    "type": "DataRecord", "label": "Camera command",
                     "definition": "https://example.org/autonomyml/def/CameraCommand",
                     "fields": [
                       {
                         "name": "trigger",
-                        "type": "Text",
+                        "type": "Text", "label": "Trigger",
                         "definition": "https://example.org/autonomyml/def/Trigger",
                         "value": "STOP"
                       }
                     ]
                   },
                   "timeLimit": {
-                    "type": "Quantity",
+                    "type": "Quantity", "label": "Time limit",
                     "definition": "https://example.org/autonomyml/def/TimeLimit",
                     "uom": {
                       "code": "s"
@@ -295,18 +296,18 @@
           "kind": "command",
           "controlStream": "rtl",
           "parameters": {
-            "type": "DataRecord",
+            "type": "DataRecord", "label": "Return to launch command",
             "definition": "https://example.org/autonomyml/def/ReturnToLaunchCommand",
             "fields": [
               {
                 "name": "home",
-                "type": "Vector",
+                "type": "Vector", "label": "Platform location",
                 "definition": "http://www.opengis.net/def/property/OGC/0/PlatformLocation",
                 "referenceFrame": "http://www.opengis.net/def/crs/EPSG/0/4979",
                 "coordinates": [
                   {
                     "name": "lat",
-                    "type": "Quantity",
+                    "type": "Quantity", "label": "Lat",
                     "definition": "http://www.opengis.net/def/axis/OGC/1/lat",
                     "axisID": "Lat",
                     "uom": {
@@ -316,7 +317,7 @@
                   },
                   {
                     "name": "lon",
-                    "type": "Quantity",
+                    "type": "Quantity", "label": "Lon",
                     "definition": "http://www.opengis.net/def/axis/OGC/1/lon",
                     "axisID": "Lon",
                     "uom": {
@@ -326,7 +327,7 @@
                   },
                   {
                     "name": "ellipsoidalHeight",
-                    "type": "Quantity",
+                    "type": "Quantity", "label": "H",
                     "definition": "http://www.opengis.net/def/axis/OGC/1/h",
                     "axisID": "h",
                     "uom": {
@@ -338,7 +339,7 @@
               },
               {
                 "name": "minimumRtlAltitudeAgl",
-                "type": "Quantity",
+                "type": "Quantity", "label": "Minimum rtl altitude",
                 "definition": "https://example.org/autonomyml/def/MinimumRtlAltitude",
                 "uom": {
                   "code": "m"
@@ -359,7 +360,7 @@
           ],
           "timeout": {
             "duration": {
-              "type": "Quantity",
+              "type": "Quantity", "label": "Timeout",
               "definition": "https://example.org/autonomyml/def/Timeout",
               "uom": {
                 "code": "s"
@@ -373,18 +374,18 @@
           "kind": "command",
           "controlStream": "rtl",
           "parameters": {
-            "type": "DataRecord",
+            "type": "DataRecord", "label": "Return to launch command",
             "definition": "https://example.org/autonomyml/def/ReturnToLaunchCommand",
             "fields": [
               {
                 "name": "home",
-                "type": "Vector",
+                "type": "Vector", "label": "Platform location",
                 "definition": "http://www.opengis.net/def/property/OGC/0/PlatformLocation",
                 "referenceFrame": "http://www.opengis.net/def/crs/EPSG/0/4979",
                 "coordinates": [
                   {
                     "name": "lat",
-                    "type": "Quantity",
+                    "type": "Quantity", "label": "Lat",
                     "definition": "http://www.opengis.net/def/axis/OGC/1/lat",
                     "axisID": "Lat",
                     "uom": {
@@ -394,7 +395,7 @@
                   },
                   {
                     "name": "lon",
-                    "type": "Quantity",
+                    "type": "Quantity", "label": "Lon",
                     "definition": "http://www.opengis.net/def/axis/OGC/1/lon",
                     "axisID": "Lon",
                     "uom": {
@@ -404,7 +405,7 @@
                   },
                   {
                     "name": "ellipsoidalHeight",
-                    "type": "Quantity",
+                    "type": "Quantity", "label": "H",
                     "definition": "http://www.opengis.net/def/axis/OGC/1/h",
                     "axisID": "h",
                     "uom": {
@@ -416,7 +417,7 @@
               },
               {
                 "name": "minimumRtlAltitudeAgl",
-                "type": "Quantity",
+                "type": "Quantity", "label": "Minimum rtl altitude",
                 "definition": "https://example.org/autonomyml/def/MinimumRtlAltitude",
                 "uom": {
                   "code": "m"
@@ -437,7 +438,7 @@
           ],
           "timeout": {
             "duration": {
-              "type": "Quantity",
+              "type": "Quantity", "label": "Timeout",
               "definition": "https://example.org/autonomyml/def/Timeout",
               "uom": {
                 "code": "s"
@@ -453,12 +454,12 @@
       "kind": "command",
       "controlStream": "land",
       "parameters": {
-        "type": "DataRecord",
+        "type": "DataRecord", "label": "Land command",
         "definition": "https://example.org/autonomyml/def/LandCommand",
         "fields": [
           {
             "name": "mode",
-            "type": "Text",
+            "type": "Text", "label": "Mode",
             "definition": "https://example.org/autonomyml/def/Mode",
             "value": "LAND_VERTICAL"
           }
@@ -472,7 +473,7 @@
       ],
       "timeout": {
         "duration": {
-          "type": "Quantity",
+          "type": "Quantity", "label": "Timeout",
           "definition": "https://example.org/autonomyml/def/Timeout",
           "uom": {
             "code": "s"

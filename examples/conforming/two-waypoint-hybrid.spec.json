@@ -7,7 +7,7 @@
   "dataStreams": {
     "pose": {
       "maxAge": {
-        "type": "Quantity",
+        "type": "Quantity", "label": "Maximum age",
         "definition": "https://example.org/autonomyml/def/MaximumAge",
         "uom": {
           "code": "s"
@@ -31,7 +31,7 @@
     },
     "velocity": {
       "maxAge": {
-        "type": "Quantity",
+        "type": "Quantity", "label": "Maximum age",
         "definition": "https://example.org/autonomyml/def/MaximumAge",
         "uom": {
           "code": "s"
@@ -65,13 +65,13 @@
             "name": "FirstLeg",
             "controlStream": "navigate",
             "parameters": {
-              "type": "Vector",
+              "type": "Vector", "label": "Platform location",
               "definition": "http://www.opengis.net/def/property/OGC/0/PlatformLocation",
               "referenceFrame": "http://www.opengis.net/def/crs/EPSG/0/4326",
               "coordinates": [
                 {
                   "name": "lat",
-                  "type": "Quantity",
+                  "type": "Quantity", "label": "Lat",
                   "definition": "http://www.opengis.net/def/axis/OGC/1/lat",
                   "axisID": "Lat",
                   "uom": {
@@ -81,7 +81,7 @@
                 },
                 {
                   "name": "lon",
-                  "type": "Quantity",
+                  "type": "Quantity", "label": "Lon",
                   "definition": "http://www.opengis.net/def/axis/OGC/1/lon",
                   "axisID": "Lon",
                   "uom": {
@@ -97,13 +97,13 @@
             "name": "SecondLeg",
             "controlStream": "navigate",
             "parameters": {
-              "type": "Vector",
+              "type": "Vector", "label": "Platform location",
               "definition": "http://www.opengis.net/def/property/OGC/0/PlatformLocation",
               "referenceFrame": "http://www.opengis.net/def/crs/EPSG/0/4326",
               "coordinates": [
                 {
                   "name": "lat",
-                  "type": "Quantity",
+                  "type": "Quantity", "label": "Lat",
                   "definition": "http://www.opengis.net/def/axis/OGC/1/lat",
                   "axisID": "Lat",
                   "uom": {
@@ -113,7 +113,7 @@
                 },
                 {
                   "name": "lon",
-                  "type": "Quantity",
+                  "type": "Quantity", "label": "Lon",
                   "definition": "http://www.opengis.net/def/axis/OGC/1/lon",
                   "axisID": "Lon",
                   "uom": {
@@ -137,7 +137,7 @@
       ],
       "timeout": {
         "duration": {
-          "type": "Quantity",
+          "type": "Quantity", "label": "Timeout",
           "definition": "https://example.org/autonomyml/def/Timeout",
           "uom": {
             "code": "s"
@@ -151,12 +151,12 @@
       "kind": "command",
       "controlStream": "hold",
       "parameters": {
-        "type": "DataRecord",
+        "type": "DataRecord", "label": "Hold command",
         "definition": "https://example.org/autonomyml/def/HoldCommand",
         "fields": [
           {
             "name": "mode",
-            "type": "Text",
+            "type": "Text", "label": "Hold mode",
             "definition": "https://example.org/autonomyml/def/HoldMode",
             "value": "BRAKE_HOLD"
           }
@@ -170,7 +170,7 @@
       ],
       "timeout": {
         "duration": {
-          "type": "Quantity",
+          "type": "Quantity", "label": "Timeout",
           "definition": "https://example.org/autonomyml/def/Timeout",
           "uom": {
             "code": "s"
