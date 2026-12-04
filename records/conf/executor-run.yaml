@@ -41,6 +41,8 @@ tests:
   - /conf/executor-run/halt-in-clean-up-cause
   - /conf/executor-run/halt-in-transition
   - /conf/executor-run/halt-in-transition-end
+  - /conf/executor-run/halt-in-transition-no-send
+  - /conf/executor-run/halt-in-transition-cause
   - /conf/executor-run/halt-and-failure-in-transition
   - /conf/executor-run/halt-and-failure-exits
   - /conf/executor-run/halt-and-failure-ending

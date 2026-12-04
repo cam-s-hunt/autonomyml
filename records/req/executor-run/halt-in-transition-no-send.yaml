@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/halt-in-transition-no-send
+status: proposed
+statement: An executor SHALL, when the command of a run is cancelled while a transition other than a transition into a terminal state is in progress, send no command of a state or of an entry action that it has not yet sent.

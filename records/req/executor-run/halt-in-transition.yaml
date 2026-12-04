@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-run/halt-in-transition
 status: proposed
-statement: An executor SHALL, when the command of a run is cancelled while a transition other than a transition into a terminal state is in progress and no action failure, command failure or data error occurs before it is complete, complete that transition.
+statement: An executor SHALL, when the command of a run is cancelled while a transition other than a transition into a terminal state is in progress and no action failure, command failure or data error occurs before it is complete, perform each exit action of that transition that it has not yet performed, once, and enter no state that it has not yet entered.

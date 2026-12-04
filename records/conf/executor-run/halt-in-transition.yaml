@@ -2,13 +2,14 @@ kind: abstract_test
 id: /conf/executor-run/halt-in-transition
 status: proposed
 target: /req/executor-run/halt-in-transition
-purpose: Verify that a run whose command is cancelled during a transition completes the transition.
+purpose: Verify that a run whose command is cancelled during a transition performs the exit actions of the transition that remain, once each, and enters no state that it has not yet entered.
 steps:
-  - Use a capability specification with a transition that leaves a nested state with a slow exit action and enters a state that has entry actions.
-  - Start a run, bring it to the nested state and cause the transition to be taken.
-  - While the exit action of the transition is in progress, cancel the run's command.
-  - Check that the executor completes the exit actions of the states being left and enters the states being entered; the halt that follows is tested under /conf/executor-run/halt-in-transition-end.
-  - Repeat with the cancel sent after a state has been entered and before the command of one of its entry actions has been sent, and check the same.
-  - Repeat with the cancel sent as soon as the last exit action of the transition has completed and before any state is entered, as nearly as the test can arrange, and check the same.
+  - Use a capability specification with a mode M that has an exit action, a state A nested in M with a slow exit action, and a transition from A to a state B in M that has an entry action.
+  - Start a run, bring it to A and cause the transition to be taken.
+  - While the exit action of A is in progress, cancel the run's command.
+  - Check that the executor performs each exit action of A that it had not yet performed, once, and does not enter B.
+  - Repeat with a transition from A to a state B in another mode, and check that the executor does not enter B or the mode that encloses it.
+  - Repeat with the cancel sent after B has been entered and before the command of one of its entry actions has been sent, and check that the executor enters no further state.
+  - Repeat with the cancel sent as soon as the last exit action of A has completed and before B is entered, as nearly as the test can arrange, and check that the executor does not enter B.
   - Check that the transition used is not a transition into a terminal state; that case is tested under /conf/executor-run/halt-before-terminal.
   - Check that no action failure, command failure or data error occurs during the transition; the case in which one occurs is tested under the tests whose identifiers begin /conf/executor-run/halt-and-failure-.

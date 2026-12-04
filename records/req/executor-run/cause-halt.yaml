@@ -1,4 +1,4 @@
 kind: requirement
 id: /req/executor-run/cause-halt
 status: proposed
-statement: An executor SHALL, for a run that is halted while it is in a state or after it has completed a transition, record as the cause of the run the name of the innermost state the run is in when it begins to halt the run.
+statement: An executor SHALL, for a run that is halted while it is in a state, record as the cause of the run the name of the innermost state the run is in when it begins to halt the run.

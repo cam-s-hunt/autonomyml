@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/halt-in-transition-cause
+status: proposed
+statement: An executor SHALL, when the command of a run is cancelled while a transition other than a transition into a terminal state is in progress, record as the cause of the run the name of the innermost state the run was in when that transition began.

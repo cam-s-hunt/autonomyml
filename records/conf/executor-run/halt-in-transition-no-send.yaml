@@ -1,0 +1,12 @@
+kind: abstract_test
+id: /conf/executor-run/halt-in-transition-no-send
+status: proposed
+target: /req/executor-run/halt-in-transition-no-send
+purpose: Verify that a run whose command is cancelled during a transition sends no command of a state or of an entry action that it had not yet sent.
+steps:
+  - Use a capability specification with a mode M that has an exit action, a state A nested in M with a slow exit action, and a transition from A to a state B in M that has an entry action.
+  - Start a run, bring it to A and cause the transition to be taken.
+  - While the exit action of A is in progress, cancel the run's command.
+  - Check that, after the cancel, the executor sends no command of B and no command of an entry action of B.
+  - Repeat with the cancel sent after B has been entered and before the command of one of its entry actions has been sent, and check that the executor sends no command of an entry action of B after the cancel.
+  - Repeat with the cancel sent as soon as the last exit action of A has completed and before B is entered, as nearly as the test can arrange, and check that the executor sends no command of B and no command of an entry action of B.

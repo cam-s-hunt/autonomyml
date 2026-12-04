@@ -7,5 +7,5 @@ steps:
   - Use a capability specification with a transition from a state A to a state B of kind command, where B has an entry action whose command does not complete until the test completes it, and a slow exit action on A.
   - Cause the transition to be taken and wait until the commands of B and of its entry action have been sent, leaving them uncompleted.
   - Cancel the command of the run, and check that the executor performs the halt in state B, performing the exit actions of B and ending the run as halted with the name of B as the cause.
-  - Repeat with the cancel sent while the exit action of A is still open, and check that the executor completes the transition, sending the commands of B and of its entry action, before it performs the halt in state B.
+  - Repeat with the cancel sent while the exit action of A is still open, and check that the executor does not enter B and sends no command of B or of its entry action, performs the exit actions of A that remain, and ends the run as halted (the cancel during a transition is tested under /conf/executor-run/halt-in-transition).
   - Repeat with the command of the entry action rejected after it has been sent, and check that the executor treats the rejection as a failure in state B and not as a failure during the transition.

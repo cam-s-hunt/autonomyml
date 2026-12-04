@@ -48,6 +48,8 @@ requirements:
   - /req/executor-run/halt-in-clean-up-cause
   - /req/executor-run/halt-in-transition
   - /req/executor-run/halt-in-transition-end
+  - /req/executor-run/halt-in-transition-no-send
+  - /req/executor-run/halt-in-transition-cause
   - /req/executor-run/halt-and-failure-in-transition
   - /req/executor-run/halt-and-failure-exits
   - /req/executor-run/halt-and-failure-ending
