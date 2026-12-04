@@ -3215,3 +3215,11 @@ The five `halt-and-failure-*` requirements began "...and a failure occurs before
 - **Tests:** the first four (`halt-and-failure-in-transition`, `-exits`, `-ending`, `-cause`) keep the exit-action and entry-action cases and add two repeats in place of the rejected exit action: the command of A cancelled by a party other than the executor during A's first exit action; and a condition of A that reads a field the schema does not mark optional, with a new observation that omits it during that exit action. Their purposes name the three failures. `-failed-action` is unchanged (it applies only to an exit action).
 - **Not added:** a fixture for a command that fails in a state the transition has just entered (hard to catch before the transition completes).
 - **Open (raised to the owner):** the complementary rule `/req/executor-run/halt-in-transition` still says "no failure occurs before it is complete"; not reworded, since the owner's answer named the five requirements only.
+
+### `halt-in-transition` uses the same three failure names (2026-12-04)
+
+Follow-on to the previous entry. Owner decision: "Yes, reword exactly as shown (Recommended)". Gate stage 1: 614 records, no findings. Stage 2: exit 0, baseline unchanged (53 entries). `status: proposed`.
+
+- **Reworded `/req/executor-run/halt-in-transition`** (same identifier): "An executor SHALL, when the command of a run is cancelled while a transition other than a transition into a terminal state is in progress and no action failure, command failure or data error occurs before it is complete, complete that transition."
+- **Test:** the last step is now "Check that no action failure, command failure or data error occurs during the transition; the case in which one occurs is tested under the tests whose identifiers begin /conf/executor-run/halt-and-failure-."
+- **Effect:** the cancel-during-transition rules now share one failure boundary: complete the transition when none of the three occurs, and follow the `halt-and-failure-*` rules when one does.
