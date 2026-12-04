@@ -9,3 +9,4 @@ steps:
   - Report the status COMPLETED for both commands in turn, and check that the Sequence has the status SUCCESS, shown by the run ending with the ending succeed.
   - Repeat with the command of the first child failing, and check that the Sequence has the status FAILURE, shown by the run ending with the ending fail.
   - Repeat with the command of the second child failing after the first completed, and check the same.
+  - Where the executor supports states of kind behavior tree, repeat with the same tree as the tree of a state of kind behavior tree, and check the same, shown by the transitions to the states named by `onSuccess` and `onFailure`.

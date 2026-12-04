@@ -4,6 +4,6 @@ status: proposed
 target: /req/executor-tree/action-running
 purpose: Verify that an Action has the status RUNNING while its command is not finished.
 steps:
-  - Use a standalone behavior-tree capability specification whose root is an Action that sends a command.
-  - Start a run and report the status EXECUTING for the command.
-  - Check that the Action has the status RUNNING, shown by the run continuing and by the parent of the Action not moving on, for example a Sequence not sending the next command.
+  - Use a standalone behavior-tree capability specification whose root is a Sequence of two Actions, each sending a command on its own control stream.
+  - Start a run and, after the command of the first Action has been sent and before any status is reported for it, check that the Action has the status RUNNING, shown by the run continuing and by the Sequence not sending the command of the second Action.
+  - Report the status EXECUTING for the command and check the same.

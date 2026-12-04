@@ -8,3 +8,4 @@ steps:
   - Start a run and report the status FAILED for the command.
   - Read the status of the run's command and check that the status code is FAILED.
   - Repeat with a run that ends because a postcondition was broken.
+  - Repeat with a run that ends because a Condition reads a required field that an observation supplied before the run starts omits, and check the same.

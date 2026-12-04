@@ -3122,3 +3122,20 @@ Reviewers saw only the records, gate config, owner description and checklist (co
 - **Changed:** `begin-initial` now reads "An executor SHALL begin a run of a capability specification that defines a state machine in the initial state of that capability specification." The test's purpose and first step say "that defines a state machine".
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
 - **Status:** every High item from the second review is now either fixed (findings 1 to 23), settled earlier, or recorded as open (extension-node causes, left to profiles). Not yet taken: the Medium and Low items and the test-fidelity batch.
+
+### Second review, Medium and Low items: batch 1 of 4 (tree and hybrid tests), 2026-12-03
+
+Owner chose "Four batches by area, concrete defects only (Recommended)", then "All nine fixes below (Recommended)" for batch 1. All changes are test-only; no requirement wording, identifier or class list changed.
+
+1. `/conf/executor-hybrid/tree-not-run-failure`: added a Fallback root (first Action rejected, second completes: `onSuccess`, not `onFailure`) and a root Condition that does not hold with no failed command (`onFailure`, no failure clean-up).
+2. `/conf/executor-hybrid/result-clean-up`: added a cancel that cannot be sent, a rejection reported after the run ended (not added), and two visits with a failed cancel each (both names listed).
+3. `/conf/executor-tree/action-running`: the root is now a Sequence of two Actions; the second is not sent between the first's send and any status, nor after EXECUTING.
+4. `/conf/executor-tree/start-evaluation` and `/conf/executor-hybrid/tree-start`: added a Sequence whose first child is a Condition that does not hold (no command sent, which shows the start is at the root).
+5. `sequence-order` and `fallback-order`: also release the second child and check that the third is then sent.
+6. `resume`: complete the Action in both variants and check the run ends with the ending succeed.
+7. `executor-tree/report-failed`: added the data-error route (field omitted by an observation supplied before the run starts); `executor-run/end-fail`: added the data-error route; `executor-run/cause-data-error`: added the field-set-to-null case.
+8. `executor-tree/action-failure`: removed the extra "and not by a clean-up of the run".
+9. `sequence-status`, `fallback-status`, `resume`, `condition-status`: added "where the executor supports states of kind behavior tree, repeat with the same tree in a state", shown by the `onSuccess`/`onFailure` transitions.
+
+- **Skipped as weak or extension-only:** multiple running Actions (needs an extension type), the "only then" reading of "the first time" in `action-send`, the REJECTED and no-command extras on the two unsupported-type tests, the positive CANCELED in `halt-status`.
+- **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.

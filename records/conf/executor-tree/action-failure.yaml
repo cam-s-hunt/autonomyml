@@ -6,5 +6,5 @@ purpose: Verify that an Action has the status FAILURE when its command does not 
 steps:
   - Use a standalone behavior-tree capability specification whose root is an Action that sends a command.
   - Start a run and report the status REJECTED for the command.
-  - Check that the Action has the status FAILURE, shown by the run ending with the ending fail and not by a clean-up of the run.
+  - Check that the Action has the status FAILURE, shown by the run ending with the ending fail.
   - Repeat with a command that fails, with a command that cannot be sent, and with a command cancelled directly on its control stream by a party other than the executor.

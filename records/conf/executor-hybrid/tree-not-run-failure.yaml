@@ -8,3 +8,5 @@ steps:
   - Bring the run to the state and make the command of the Action rejected.
   - Check that the executor does not perform the clean-up of a failure and does not end the run with the ending fail because of it, and that it takes the transition to the state named by `onFailure`.
   - Repeat with a command that fails, with a command that cannot be sent, and with a command cancelled directly on its control stream by a party other than the executor, and check the same.
+  - Repeat with a state of kind behavior tree whose root is a Fallback of two Actions, the command of the first rejected and the command of the second completing, and check that the executor takes the transition to the state named by `onSuccess` and not the one named by `onFailure`.
+  - Repeat with a state of kind behavior tree whose root is a Condition that does not hold, with no command rejected or failed, and check that the executor takes the transition to the state named by `onFailure` and does not perform the clean-up of a failure.

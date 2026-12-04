@@ -9,3 +9,5 @@ steps:
   - Make the Condition no longer hold by a new observation, and check that the executor does not cancel the command of the Action and that the Action stays RUNNING.
   - Check that the Condition is not evaluated again, for example by a Condition that would end the run with the ending fail if it were.
   - Repeat with a Fallback whose first child is a Condition that does not hold and whose second child is an Action, and make the Condition hold by a new observation, and check the same.
+  - Report the status COMPLETED of the command of the Action, in each of the two variants, and check that the run ends with the ending succeed, which shows that the earlier child was not evaluated again.
+  - Where the executor supports states of kind behavior tree, repeat with the same tree as the tree of a state of kind behavior tree, and check the same, shown by the transitions to the states named by `onSuccess` and `onFailure`.

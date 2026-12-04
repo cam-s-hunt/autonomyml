@@ -9,3 +9,4 @@ steps:
   - Check that the executor sends the command of the first child only.
   - Make the command of the first child fail, and check that the executor then sends the command of the second child and not that of the third.
   - Repeat with the first child completing, and check that the executor sends no command of the second or third child.
+  - Repeat the first two checks, then make the command of the second child fail, and check that the executor then sends the command of the third child.

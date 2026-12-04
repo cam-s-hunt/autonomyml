@@ -8,3 +8,4 @@ steps:
   - Cause a run to reach the condition and the data stream to supply a result that omits the field.
   - Read the record of the run.
   - Check that its cause is the local name of the data stream.
+  - Repeat with a result that sets the field to null, and check the same.

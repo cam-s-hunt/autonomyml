@@ -8,3 +8,4 @@ steps:
   - Start a run with the condition holding, and check that the Condition has the status SUCCESS, shown by the Action not being started and the run ending with the ending succeed.
   - Repeat with the condition not holding, and check that the Condition has the status FAILURE, shown by the Action being started.
   - Repeat with the stream having no observation, and check the same.
+  - Where the executor supports states of kind behavior tree, repeat with the same tree as the tree of a state of kind behavior tree, and check the same, shown by the transitions to the states named by `onSuccess` and `onFailure`.
