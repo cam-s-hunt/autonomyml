@@ -3331,3 +3331,15 @@ Changed: one sentence in `document/doc.adoc` (the owner's file, changed on the o
 Left open: a translation guide for SCXML authors; the review's wider point that an SCXML processor gains no interchange guarantee from the constructs.
 
 Gate: stage 1 622 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## The tree's memory semantics are stated, not changed (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), finding that `/req/executor-tree/resume` lets a Condition before a long-running Action stop guarding once the Action starts (`waypoint-tree`: `PoseValid` before `DriveToWaypoint`), unlike reactive nodes in Nav2 and BehaviorTree.CPP.
+
+Owner's answer: "Say so plainly (Recommended)". Alternatives not chosen: reactive node types; making Sequence and Fallback reactive.
+
+Changed: one sentence added to `document/doc.adoc` after the standalone-tree sentence ("A node of type Sequence or Fallback remembers the child that is running and does not evaluate the children before it again, so a Condition before a running Action is not checked again while the Action runs; a guard that must hold throughout an Action is an invariant of the state of kind behavior tree that contains the tree."), and one sentence in `examples/conforming/README.md` on `waypoint-tree`. No requirement or test changed. The version-1 semantics stay memory semantics; the continuous guard lives in the state machine.
+
+Left open: a reactive Sequence or monitored-Action construct for a later version. The review's test finding that the Fallback case of `/conf/executor-tree/resume` can pass for a broken Fallback is a concrete defect, handled in the defect batches.
+
+Gate: stage 1 622 records, no findings; stage 2 exit 0, baseline unchanged.

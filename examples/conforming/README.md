@@ -49,7 +49,7 @@ Re-expresses `../aerial-uxs/takeoff-survey-and-rtl.*`. Same checks as above (str
 
 ## Tree and hybrid examples (added 2026-11-28; proposal, not validated)
 
-- `waypoint-tree.spec.json` and `waypoint-tree.ugv-alpha-01.binding.json`: a **standalone behavior tree** (top-level `tree`, no `states` or `initial`). The root is a Sequence named `Mission` of a Condition (`PoseValid`) and an Action (`DriveToWaypoint`), with one postcondition.
+- `waypoint-tree.spec.json` and `waypoint-tree.ugv-alpha-01.binding.json`: a **standalone behavior tree** (top-level `tree`, no `states` or `initial`). The root is a Sequence named `Mission` of a Condition (`PoseValid`) and an Action (`DriveToWaypoint`), with one postcondition. `PoseValid` guards only the start of the drive: a Sequence does not evaluate its earlier children again while a later child is RUNNING, so a pose that becomes unusable mid-drive does not stop it. A guard that must hold throughout an Action is an invariant of a state of kind behavior tree.
 - `two-waypoint-hybrid.spec.json` and `two-waypoint-hybrid.ugv-alpha-01.binding.json`: a **hybrid**. The state `Patrol` is of kind `behaviorTree` (a Sequence of two Actions, `FirstLeg` and `SecondLeg`, on one control stream) with `onSuccess` (`Arrived`), `onFailure` (`SafeHold`), an invariant and a timeout; `SafeHold` is a command state and the other two states are terminal.
 - Each file states `conformsTo` and uses only the four node types the standard defines. They were checked only by a hand-written structural script (names unique, node rules, targets and streams exist, binding keys match); the CEL conditions were not type-checked, the SWE Common components were not validated, and the identifiers are placeholders.
 
