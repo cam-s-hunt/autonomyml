@@ -1,0 +1,8 @@
+kind: abstract_test
+id: /conf/behavior-tree-json/leaf-no-children-member
+status: proposed
+target: /req/behavior-tree-json/leaf-no-children-member
+purpose: Verify that a node of type Condition or Action has no member named `children`.
+steps:
+  - Identify each node of type Condition or Action.
+  - For each, check that it has no member named `children`, including one whose value is an empty array, null, a number or any other value.

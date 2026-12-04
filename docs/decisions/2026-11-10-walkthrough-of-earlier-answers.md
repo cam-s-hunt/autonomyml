@@ -3232,3 +3232,14 @@ The review (Medium) noted that three JSON requirements said "An action SHALL ...
 - **`/req/specification-json/action-stream`:** "An entry action or an exit action SHALL state the control stream on which it sends its command in a member named `controlStream`, a string that is the local name of a declared control stream."
 - **`/req/specification-json/action-parameters`:** "An entry action or an exit action SHALL state the parameters of its command in a member named `parameters`, in the same form as in a state of kind command."
 - **Not decided:** whether a state of kind command should also carry a `name` (no record asks for one).
+
+### A leaf node has no `children` member (second review), 2026-12-04
+
+The review (Medium) noted that an Action or Condition node with a malformed `children` member (`7`, `[]`, `null`) passed both `/req/behavior-tree/leaf-children` (no child nodes) and `/req/behavior-tree-json/node-children` (which applies only to a node that has child nodes). Owner decision: "Yes, add the requirement and test as shown (Recommended)". Gate stage 1: 616 records, no findings. Stage 2: exit 0, baseline unchanged (53 entries). `status: proposed`.
+
+- **New `/req/behavior-tree-json/leaf-no-children-member`:** "A node of type Condition or Action SHALL NOT have a member named `children`."
+- **New `/conf/behavior-tree-json/leaf-no-children-member`:** identify each node of type Condition or Action; check that it has no member named `children`, including one whose value is an empty array, null, a number or any other value.
+- **Class lists:** both added after `node-children` in `/req/behavior-tree-json` and `/conf/behavior-tree-json`.
+- **Effect:** stricter than the abstract rule, in the JSON form only. A Sequence or Fallback with such a member was already caught by `/req/behavior-tree/branch-children`.
+- **Not decided:** how an executor treats a document that fails this rule (the executor classes take their input forms from the document classes).
+- **Second review: every item taken or recorded.** Findings 1 to 23 (High), the four batches of Medium and Low items, the `halt-and-failure-*` split and its trigger, `halt-in-transition`, the JSON action wording and this rule. Reopenable by the owner: the binding tests' precondition (2026-11-28).
