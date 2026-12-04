@@ -3172,3 +3172,22 @@ Owner decision: "All nine fixes below (Recommended)". Test steps only; no requir
 - **`parameters-value`** also repeats for an exit action; **`control-stream-variable`** names the parameters as the second property read.
 - **Extra verdicts removed:** `input-forms` no longer checks that both documents are retrieved; `one-run` no longer requires the status code REJECTED or the first request's disposition; `cancel-in-start-status` now checks that no status code other than CANCELED is reported (it does not require a report).
 - **Not taken:** the REJECTED and no-command extras on the tree and hybrid unsupported-type tests (already skipped in batch 1); `run-stream-cancel` and `result-create` extras (CANCELED status, retrieval): small and tied to the stated operation; `cancel-in-start` "no action" reduced to "no command" (before a run begins no entry or exit action exists).
+
+### Second review, Medium and Low items: batch 4 of 4 (state-machine and shared-observation tests), 2026-12-04
+
+Owner decision: "All five fixes below (Recommended)". Test steps only; no requirement wording, identifier or class list changed. Gate stage 1: no findings. Stage 2: exit 0, baseline unchanged (53 entries).
+
+- **`/conf/executor-run/invariants-on-expiry`:** the observation that makes the invariant hold is reported before the run is brought to the state, so the invariant holds on entry and the observation can then age out.
+- **`/conf/executor-start/observation-age`:** each of the four timestamp cases is a new run on a data stream with no earlier observation, so the observation under test is the one read.
+- **`/conf/executor-start/evaluation-error`:** the state-machine part now uses three specifications (a transition only; an invariant only; a postcondition on the specification with a terminal state), each checked for its own outcome; none ends the run as a data error. The behavior-tree part is unchanged.
+- **`/conf/executor-run/transition-extent`:** added a transition from outside two nested modes to a non-initial state in the inner mode (both modes and the target entered outermost first, no initial state entered); the self-transition step no longer requires cancelling the command or restarting the timeout (the `cancel-on-leave` and `timeout` rules).
+- **`/conf/executor-start/composite-no-observation`:** NaN and a declared nil value are separate fixtures; a field the schema does not mark optional is tested both omitted and set to null as a data error.
+- **Not taken (weak, unobservable by design or already settled):**
+  - `transitions-first` "check before" is observable only through the outcome;
+  - the negative postcondition steps in `end-succeed` and `cause` test the boundary of the requirement's own condition;
+  - the positive CANCELED steps (`end-halted`) and the "as nearly as the test can arrange" races (an "inconclusive" verdict) are left as in batch 1;
+  - the extra-verdict items across the failure and halt tests (retain the shared scenario, assign assertions): stylistic.
+- **Open, needing separate cards (requirement wording):**
+  - split `/req/executor-run/halt-and-failure-in-transition`, which carries five independent verdicts (the review rated it High);
+  - its trigger "a failure occurs" is broader than the failures its test fixtures cover (an exit or entry action); a command failure or a data error during a slow transition has no failed action to name.
+- **Medium and Low items: all four batches done.** Raised for separate cards: `/req/specification-json/{action-name,action-stream,action-parameters}` ("An action"), the leaf `children` member, and the two items above. Reopenable by the owner: the binding tests' precondition (2026-11-28).

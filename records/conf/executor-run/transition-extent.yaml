@@ -6,6 +6,7 @@ purpose: Verify which states an executor leaves and enters when a transition is 
 steps:
   - Use a capability specification with modes nested two deep, a command state with exit actions and entry actions in each, and transitions of the kinds below, each state's entry, exit and command being observable.
   - Take a transition between two states with the same enclosing mode, and check that the executor leaves the source, does not leave or enter the enclosing mode, and enters the target.
-  - Take a transition whose target is its own source state, and check that the executor leaves the state, performing its exit actions and cancelling its command, and enters it again, performing its entry actions, sending its command and restarting its timeout.
+  - Take a transition whose target is its own source state, and check that the executor leaves the state, performing its exit actions, and enters it again, performing its entry actions and sending its command.
   - Take a transition from a state nested in a mode to that mode, and check that the executor leaves the state and the mode and enters the mode again, with the initial state of the mode, and does not leave or enter any mode that encloses the target.
+  - Take a transition from a state outside two nested modes to a state in the inner mode that is not its initial state, the run being in neither mode, and check that the executor enters the outer mode, the inner mode and the target, outermost first, and enters no initial state of those modes.
   - Take a transition of a mode, while one of its children is current, to a state outside the mode, and check that the executor leaves the child and the mode.
