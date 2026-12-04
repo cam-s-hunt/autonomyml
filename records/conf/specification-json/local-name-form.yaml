@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/specification-json/local-name-form
+status: proposed
+target: /req/specification-json/local-name-form
+purpose: Verify that each local name of a capability specification can be read as a variable of a condition.
+steps:
+  - Collect the local names of the datastreams and the control streams that the capability specification declares.
+  - Check that each begins with a letter or an underscore and continues with letters, digits or underscores.
+  - Check that no local name is a reserved word of the Common Expression Language.
+  - Check that a capability specification with a local name `pump-a`, and one with a local name `in`, does not pass this test.

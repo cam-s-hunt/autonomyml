@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-start/time-infinite
+status: proposed
+target: /req/executor-start/time-infinite
+purpose: Verify that an executor treats an infinite Time or an open TimeRange as no observation.
+steps:
+  - Use a capability specification with a condition that reads a field of type Time and a condition that reads a field of type TimeRange, each on a data stream whose result schema declares them.
+  - Report a finite Time and a TimeRange with two finite bounds, and check that the executor treats each condition as reading a usable value.
+  - Report an infinite Time, and check that the executor treats the condition as reading no observation.
+  - Report a TimeRange whose upper bound is infinite, and one whose lower bound is infinite, and check the same.

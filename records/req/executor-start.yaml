@@ -45,6 +45,8 @@ requirements:
   - /req/executor-start/time-type
   - /req/executor-start/time-unit
   - /req/executor-start/range-types
+  - /req/executor-start/count-range
+  - /req/executor-start/time-infinite
   - /req/executor-start/array-types
   - /req/executor-start/choice-type
   - /req/executor-start/geometry-type

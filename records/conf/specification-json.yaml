@@ -18,6 +18,7 @@ tests:
   - /conf/specification-json/field-path
   - /conf/specification-json/field-unit-or-size
   - /conf/specification-json/control-streams
+  - /conf/specification-json/local-name-form
   - /conf/specification-json/command-stream
   - /conf/specification-json/command-parameters
   - /conf/specification-json/entry-actions

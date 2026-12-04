@@ -24,6 +24,7 @@ requirements:
   - /req/specification-json/field-path
   - /req/specification-json/field-unit-or-size
   - /req/specification-json/control-streams
+  - /req/specification-json/local-name-form
   - /req/specification-json/command-stream
   - /req/specification-json/command-parameters
   - /req/specification-json/entry-actions

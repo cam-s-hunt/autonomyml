@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/specification-json/local-name-form
+status: proposed
+statement: A local name SHALL be a string that begins with a letter or an underscore, continues with letters, digits or underscores, and is not a reserved word of the Common Expression Language.

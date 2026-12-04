@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-start/count-range
+status: proposed
+target: /req/executor-start/count-range
+purpose: Verify that an executor treats a Count outside the range of a signed 64-bit integer as no observation.
+steps:
+  - Use a capability specification with a condition that reads a field of type Count and a condition that reads a field of type CountRange, each on a data stream whose result schema declares them.
+  - Report values equal to the largest and to the smallest signed 64-bit integer, and check that the executor treats each condition as reading a usable value.
+  - Report a Count one above the largest and one below the smallest signed 64-bit integer, and check that the executor treats the condition as reading no observation.
+  - Repeat with a CountRange of which one bound is outside the range, and check the same.

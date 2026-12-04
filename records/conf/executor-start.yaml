@@ -41,6 +41,8 @@ tests:
   - /conf/executor-start/time-type
   - /conf/executor-start/time-unit
   - /conf/executor-start/range-types
+  - /conf/executor-start/count-range
+  - /conf/executor-start/time-infinite
   - /conf/executor-start/array-types
   - /conf/executor-start/choice-type
   - /conf/executor-start/geometry-type

@@ -3486,3 +3486,17 @@ Changed (`status: proposed`): `/req/specification-json/json-text` and `/req/bind
 Left open: how a tool detects duplicates (a parser mode that reports them, or a scan of the text); nothing says an executor must reject such a document at start beyond the existing rule that it rejects documents that do not conform.
 
 Gate: stage 1 632 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## Three CEL mapping gaps closed (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), `B-standards-grounding.md` items 15, 21 and 22. Owner's answer: "All three fixes below (Recommended)". All `status: proposed`.
+
+1. `/req/specification-json/local-name-form` ("A local name SHALL be a string that begins with a letter or an underscore, continues with letters, digits or underscores, and is not a reserved word of the Common Expression Language.") and `/conf/specification-json/local-name-form` (a name such as `pump-a` or `in` does not pass). The five conforming examples already comply.
+2. `/req/executor-start/count-range` ("An executor SHALL treat a value of a field of type Count, or a bound of a field of type CountRange, that lies outside the range of a signed 64-bit integer as no observation.") and its test.
+3. `/req/executor-start/time-infinite` ("An executor SHALL treat a value of a field of type Time, or a bound of a field of type TimeRange, that is infinite as no observation.") and its test.
+
+Listed: the local-name pair after `control-streams` in the specification-JSON classes; the two start pairs after `range-types` in the start class and its conformance class. The definition of the term `no observation` gained, in place on the same line, "or is a Count outside the range of a signed 64-bit integer, or is infinite". The earlier future-dated case (`observation-age-future`) is still not in the term definition; the term's "older than the maximum age" is read with it.
+
+Left open (raised by the review, not decided): frame conversion for Time (the time scale of a `referenceFrame`); ordered categories and `codeSpace`; positional encodings of records and arrays; element paths and size limits for nested arrays; the `has()` function on absent fields; the full CEL environment (macros, overloads, extensions); the "CEL timestamp literal" wording in `/conf/executor-start/time-type`.
+
+Gate: stage 1 638 records, no findings; stage 2 exit 0, baseline unchanged (the term edit kept its line count, so no baseline key moved).

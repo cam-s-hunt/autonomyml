@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-start/count-range
+status: proposed
+statement: An executor SHALL treat a value of a field of type Count, or a bound of a field of type CountRange, that lies outside the range of a signed 64-bit integer as no observation.
