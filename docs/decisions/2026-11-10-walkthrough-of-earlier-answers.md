@@ -3450,3 +3450,15 @@ Written (`status: proposed`): `/req/executor-start/result-data` ("An executor SH
 Left open: the review's further point that a pre-existing or externally created CommandResult can satisfy the "created at run end" tests (the tests do not isolate the writer or the result set); other result schemas.
 
 Gate: stage 1 632 records, no findings; stage 2 exit 0, baseline unchanged.
+
+## The binding's limit is stated: structure, not meaning (2026-12-04)
+
+Source: third review (Codex gpt-6.2-astra, extra-high effort), `C-requirements-red-team.md` item 3: `/req/binding/data-streams` and `/req/binding/control-streams` ask for "a stream of the system it is for", and the tests check only the kind of stream, so a binding that maps `inletPressure` to the outlet-pressure stream, or `leftValve` to the right valve's other control stream, passes every check.
+
+Owner's answer: "State the limit (Recommended)". Alternatives not chosen: add declared properties now (optional `observedProperty` and `controlledProperty` members, `controlStreams` changed to objects, a start check against Part 2's `observedProperties` and `controlledProperties`); leave as is.
+
+Changed: one sentence added to the Scope of `document/doc.adoc`, at the end of the standalone-tree paragraph so that no XML line moves: "A capability binding names the stream for each local name that the specification declares; this part checks that the stream exists and has the kind, schema and units that the specification needs, and does not check that it measures or controls the property the author meant, so the author of the binding is responsible for mapping each local name to the intended stream." No requirement or test changed.
+
+Left open: a declared property in the specification and a start check for it (needs your decision on member names and on turning `controlStreams` into objects); the same limit applies to the system the binding names.
+
+Gate: stage 1 632 records, no findings; stage 2 exit 0, baseline unchanged.
