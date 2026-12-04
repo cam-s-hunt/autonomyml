@@ -1,0 +1,11 @@
+kind: abstract_test
+id: /conf/executor-run/halt-and-failure-cause
+status: proposed
+target: /req/executor-run/halt-and-failure-cause
+purpose: Verify that a run whose command is cancelled during a transition in which an action then fails records as its cause the innermost state the run was in when the transition began.
+steps:
+  - Use a capability specification with a state A that has two exit actions, nested in a mode that has an exit action, a transition from A to a state B that has an entry action, and an exit action of A that the test can make slow.
+  - Start a run, bring it to A, and cause the transition to be taken.
+  - While the first exit action of A is in progress, cancel the run's command, and then make the second exit action of A be rejected.
+  - Check that the cause of the run is the name of A.
+  - Repeat with the cancel during the transition and the failure in an entry action of B, and check that the cause of the run is the name of A.

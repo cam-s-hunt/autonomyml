@@ -1,0 +1,10 @@
+kind: abstract_test
+id: /conf/executor-run/halt-and-failure-failed-action
+status: proposed
+target: /req/executor-run/halt-and-failure-failed-action
+purpose: Verify that a run whose command is cancelled during a transition in which an exit action then fails records the name of that action among the failed clean-up actions.
+steps:
+  - Use a capability specification with a state A that has two exit actions, nested in a mode that has an exit action, a transition from A to a state B that has an entry action, and an exit action of A that the test can make slow.
+  - Start a run, bring it to A, and cause the transition to be taken.
+  - While the first exit action of A is in progress, cancel the run's command, and then make the second exit action of A be rejected.
+  - Check that the failed clean-up actions include the name of the rejected exit action.

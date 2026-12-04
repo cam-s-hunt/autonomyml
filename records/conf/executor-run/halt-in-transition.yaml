@@ -11,4 +11,4 @@ steps:
   - Repeat with the cancel sent after a state has been entered and before the command of one of its entry actions has been sent, and check the same.
   - Repeat with the cancel sent as soon as the last exit action of the transition has completed and before any state is entered, as nearly as the test can arrange, and check the same.
   - Check that the transition used is not a transition into a terminal state; that case is tested under /conf/executor-run/halt-before-terminal.
-  - Check that no action fails during the transition; the case in which an action fails is tested under /conf/executor-run/halt-and-failure-in-transition.
+  - Check that no action fails during the transition; the case in which an action fails is tested under the tests whose identifiers begin /conf/executor-run/halt-and-failure-.

@@ -3191,3 +3191,18 @@ Owner decision: "All five fixes below (Recommended)". Test steps only; no requir
   - split `/req/executor-run/halt-and-failure-in-transition`, which carries five independent verdicts (the review rated it High);
   - its trigger "a failure occurs" is broader than the failures its test fixtures cover (an exit or entry action); a command failure or a data error during a slow transition has no failed action to name.
 - **Medium and Low items: all four batches done.** Raised for separate cards: `/req/specification-json/{action-name,action-stream,action-parameters}` ("An action"), the leaf `children` member, and the two items above. Reopenable by the owner: the binding tests' precondition (2026-11-28).
+
+### Second review, High: split `halt-and-failure-in-transition` into five (2026-12-04)
+
+The second review rated `/req/executor-run/halt-and-failure-in-transition` High because one sentence carried five independent duties and one test could not say which failed. Owner decision: "Split into five, as shown (Recommended)", with the identifiers and wording on the card. Same trigger and same total meaning; no behavior changed. `status: proposed`. Gate stage 1: 614 records, no findings. Stage 2: exit 0, baseline unchanged (53 entries).
+
+- **Trigger of each** (unchanged): "An executor SHALL, when the command of a run is cancelled while a transition is in progress and a failure occurs before that transition is complete, ..."
+- **`/req/executor-run/halt-and-failure-in-transition`** (identifier kept): "...enter no further state."
+- **New `/req/executor-run/halt-and-failure-exits`:** "...perform the exit actions of the states that the run is in, innermost first."
+- **New `/req/executor-run/halt-and-failure-ending`:** "...end the run as halted."
+- **New `/req/executor-run/halt-and-failure-cause`:** "...record as its cause the name of the innermost state the run was in when that transition began."
+- **New `/req/executor-run/halt-and-failure-failed-action`:** "...record the name of the failed action among the failed clean-up actions if it is an exit action."
+- **Tests:** each `/conf/executor-run/...` test uses the same fixture (a state A with two exit actions in a mode with an exit action, a transition to B with an entry action; cancel during A's first exit; second exit rejected) and checks only its own duty. The entry-action repeat (failure in an entry action of B) is kept for the first three and the cause test; the failed-action test has no repeat (the duty applies only to an exit action). The positive CANCELED check was dropped from the ending test (it belongs to `end-halted`).
+- **Class lists:** the four new requirements and tests follow the original in `/req/executor-run` and `/conf/executor-run`.
+- **`/conf/executor-run/halt-in-transition`:** its pointer now reads "the tests whose identifiers begin /conf/executor-run/halt-and-failure-".
+- **Still open (next card):** whether the trigger "a failure occurs" should name more failures than an exit or entry action (a command failure or a data error during a slow transition).

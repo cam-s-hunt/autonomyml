@@ -1,0 +1,4 @@
+kind: requirement
+id: /req/executor-run/halt-and-failure-cause
+status: proposed
+statement: An executor SHALL, when the command of a run is cancelled while a transition is in progress and a failure occurs before that transition is complete, record as its cause the name of the innermost state the run was in when that transition began.

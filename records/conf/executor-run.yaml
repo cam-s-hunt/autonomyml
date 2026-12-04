@@ -42,6 +42,10 @@ tests:
   - /conf/executor-run/halt-in-transition
   - /conf/executor-run/halt-in-transition-end
   - /conf/executor-run/halt-and-failure-in-transition
+  - /conf/executor-run/halt-and-failure-exits
+  - /conf/executor-run/halt-and-failure-ending
+  - /conf/executor-run/halt-and-failure-cause
+  - /conf/executor-run/halt-and-failure-failed-action
   - /conf/executor-run/halt-before-terminal
   - /conf/executor-run/halt-before-terminal-no-postcondition
   - /conf/executor-run/halt-before-terminal-cause

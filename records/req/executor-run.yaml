@@ -49,6 +49,10 @@ requirements:
   - /req/executor-run/halt-in-transition
   - /req/executor-run/halt-in-transition-end
   - /req/executor-run/halt-and-failure-in-transition
+  - /req/executor-run/halt-and-failure-exits
+  - /req/executor-run/halt-and-failure-ending
+  - /req/executor-run/halt-and-failure-cause
+  - /req/executor-run/halt-and-failure-failed-action
   - /req/executor-run/halt-before-terminal
   - /req/executor-run/halt-before-terminal-no-postcondition
   - /req/executor-run/halt-before-terminal-cause
