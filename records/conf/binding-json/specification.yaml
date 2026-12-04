@@ -8,3 +8,5 @@ steps:
   - Check that the member is present.
   - Check that its value is an object.
   - Check that the object has members named `href`, `uniqueId` and `version`.
+  - Retrieve the capability specification at `href`.
+  - Check that the value of `uniqueId` is the identity, and the value of `version` the version, of that capability specification.

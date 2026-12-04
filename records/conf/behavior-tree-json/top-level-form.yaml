@@ -4,7 +4,7 @@ status: proposed
 target: /req/behavior-tree-json/top-level-form
 purpose: Verify that a capability specification that defines a behavior tree states it in the top-level member named `tree` and has no top-level member named `states` or `initial`.
 steps:
-  - Identify each capability specification that defines a behavior tree.
+  - Identify each capability specification that defines a behavior tree. A capability specification that has behavior trees only inside states of kind behavior tree defines a state machine, not a behavior tree, and is not identified here.
   - For each, locate its top-level member named `tree`.
   - Check that its value is an object, which is the root node.
   - Check that the capability specification has no top-level member named `states` and none named `initial`.

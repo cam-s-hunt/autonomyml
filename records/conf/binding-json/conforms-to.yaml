@@ -6,5 +6,5 @@ purpose: Verify that a capability binding states the conformance classes it clai
 steps:
   - Locate the top-level member named `conformsTo` of the capability binding.
   - Check that its value is an array of strings.
-  - Check that each string is the identifier of a conformance class of this standard.
-  - Check that the capability binding conforms to each conformance class that it lists, by running the abstract tests of that class and of the classes it depends on.
+  - Check that each string is the identifier of a conformance class.
+  - Check that the capability binding conforms to each conformance class of this standard that it lists, by running the abstract tests of that class and of the classes it depends on.

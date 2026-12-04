@@ -6,3 +6,4 @@ purpose: Verify that the version of a capability binding is stated in the top-le
 steps:
   - Locate the top-level member named `version` of the capability binding.
   - Check that the member is present.
+  - Check that its value is the statement of the version that the tests of the document class locate and check, and not another value elsewhere in the document.

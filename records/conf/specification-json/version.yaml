@@ -6,3 +6,4 @@ purpose: Verify that the version of a capability specification is stated in the 
 steps:
   - Locate the top-level member named `version` of the capability specification.
   - Check that the member is present.
+  - Check that its value is the statement of the version that the tests of the document class locate and check, and not another value elsewhere in the document.

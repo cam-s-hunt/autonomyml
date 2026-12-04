@@ -3139,3 +3139,21 @@ Owner chose "Four batches by area, concrete defects only (Recommended)", then "A
 
 - **Skipped as weak or extension-only:** multiple running Actions (needs an extension type), the "only then" reading of "the first time" in `action-send`, the REJECTED and no-command extras on the two unsupported-type tests, the positive CANCELED in `halt-status`.
 - **Checks:** stage 1 clean; stage 2 in a copy exits 0, baseline unchanged.
+
+### Second review, Medium and Low items: batch 2 of 4 (document and JSON-form tests), 2026-12-04
+
+Owner decision: "All six fixes below (Recommended)". Test steps only; no requirement wording, identifier or class list changed. Gate stage 1: no findings. Stage 2: exit 0, baseline unchanged (53 entries).
+
+- **`/conf/specification-json/transitions`:** added "Check that the array is in the order in which the transitions are to be considered." (the step its siblings already have).
+- **`/conf/specification-json/identity`, `/version` and `/conf/binding-json/identity`, `/version`:** each now also checks that the member's value is the statement of the identity (or version) that the document-class tests locate and check, not another value elsewhere in the document.
+- **`/conf/binding-json/specification`:** retrieves the specification at `href` and checks that `uniqueId` and `version` are that specification's identity and version.
+- **`/conf/specification-json/postconditions`:** "an array of objects" is now "an array" (as the requirement says; the members have their own tests).
+- **`/conf/specification-json/field-path`:** identifies only fields of a result that is not a single scalar value; a scalar result needs no `path` and nothing is checked for it.
+- **`/conf/specification-json/conforms-to` and `/conf/binding-json/conforms-to`:** each string must be the identifier of a conformance class (as the requirement says); the document must conform to each class of this standard that it lists.
+- **`/conf/behavior-tree/exclusive` and `/conf/behavior-tree-json/top-level-form`:** a tree stated only inside a state of kind behavior tree belongs to the state machine and is not a second definition; `exclusive` also accepts such a hybrid as defining a state machine only.
+- **Not taken:**
+  - the binding tests' precondition (the referenced specification must conform before the test applies): it revises the owner's answer of 2026-11-28, so it is left for the owner to reopen;
+  - the three weaker JSON-mapping items (`type-names`, `outcome-targets`, `mode-members`): instance validation, not a comparison with a known model;
+  - the document-class identity and version tests, where the location is deliberately left to the encoding class;
+  - the run-request parameter naming and SensorML scope items: scope, not test defects.
+- **Open, needing separate cards (requirement wording):** `/req/specification-json/{action-name,action-stream,action-parameters}` say "An action" while the tests and the abstract class cover entry and exit actions; a leaf node with a malformed `children` member (for example `"children": 7`) is not caught by `/req/behavior-tree-json/node-children`, which applies only to a node that has child nodes.

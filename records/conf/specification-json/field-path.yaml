@@ -4,6 +4,7 @@ status: proposed
 target: /req/specification-json/field-path
 purpose: Verify that each declared field states its path in its member named `path`.
 steps:
-  - Identify each declared field.
-  - For each, locate its member named `path`, unless the result is a single scalar value.
+  - Identify each declared field of a result that is not a single scalar value.
+  - For each, locate its member named `path`.
   - Check that its value is a string of the names of nested fields joined by dots.
+  - A result that is a single scalar value needs no member named `path`, and nothing is checked for it here.
