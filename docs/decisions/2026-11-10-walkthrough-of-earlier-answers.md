@@ -3223,3 +3223,12 @@ Follow-on to the previous entry. Owner decision: "Yes, reword exactly as shown (
 - **Reworded `/req/executor-run/halt-in-transition`** (same identifier): "An executor SHALL, when the command of a run is cancelled while a transition other than a transition into a terminal state is in progress and no action failure, command failure or data error occurs before it is complete, complete that transition."
 - **Test:** the last step is now "Check that no action failure, command failure or data error occurs during the transition; the case in which one occurs is tested under the tests whose identifiers begin /conf/executor-run/halt-and-failure-."
 - **Effect:** the cancel-during-transition rules now share one failure boundary: complete the transition when none of the three occurs, and follow the `halt-and-failure-*` rules when one does.
+
+### JSON action rules name entry and exit actions (second review), 2026-12-04
+
+The review (Medium) noted that three JSON requirements said "An action SHALL ...", while "action" is defined broadly (it includes the command of a state of kind command and the Action nodes of a tree, which have their own JSON rules) and the tests look only at entry and exit actions. Owner decision: "Yes, reword all three exactly as shown (Recommended)". Gate stage 1: 614 records, no findings. Stage 2: exit 0, baseline unchanged (53 entries). `status: proposed`. Tests unchanged.
+
+- **`/req/specification-json/action-name`:** "An entry action or an exit action SHALL state its name in a member named `name`, a string."
+- **`/req/specification-json/action-stream`:** "An entry action or an exit action SHALL state the control stream on which it sends its command in a member named `controlStream`, a string that is the local name of a declared control stream."
+- **`/req/specification-json/action-parameters`:** "An entry action or an exit action SHALL state the parameters of its command in a member named `parameters`, in the same form as in a state of kind command."
+- **Not decided:** whether a state of kind command should also carry a `name` (no record asks for one).
